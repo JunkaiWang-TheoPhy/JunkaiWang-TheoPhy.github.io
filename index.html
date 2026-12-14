@@ -24,12 +24,14 @@ body.flying,body.flying *,body.blackhole-capture,body.blackhole-capture *{cursor
 @media(max-width:360px){.node .name{font-size:9px}.center .desc{font-size:10px}}
 </style></head><body><div id="ship" hidden aria-hidden="true"></div><canvas id="sky" aria-hidden="true"></canvas><main id="home"><header><div class="mark"><i></i><span>J. Wang &nbsp; / &nbsp; Personal universe / II</span></div><div class="nav"><a href="about/" target="_blank" rel="noopener">Academic site ↗</a><a href="https://github.com/junkaiwang-theophy" target="_blank" rel="noopener">GitHub ↗</a><button id="motion" aria-label="Toggle animation">Pause</button></div></header>
 <style>
-#rsi-open{position:absolute;z-index:5;left:4vw;top:70px;display:flex;align-items:center;gap:10px;padding:9px 0;border:none;background:none;color:#234c83;font:15px Georgia,serif;cursor:pointer}
-#rsi-open:before{content:'';width:7px;height:7px;border-radius:50%;background:#315789;box-shadow:0 0 0 4px #31578914}
-#rsi-open:hover{text-decoration:underline;text-underline-offset:5px}
-@media(max-width:700px){#rsi-open{top:47px;font-size:14px;min-height:40px}}
-@media(max-width:380px){#rsi-open span{display:none}}
+:is(#rsi-open,#blog-open){position:absolute;z-index:5;top:70px;display:flex;align-items:center;gap:10px;padding:9px 0;border:none;background:none;color:#234c83;font:15px Georgia,serif;cursor:pointer}
+:is(#rsi-open,#blog-open):before{content:'';width:7px;height:7px;border-radius:50%;background:#315789;box-shadow:0 0 0 4px #31578914}
+:is(#rsi-open,#blog-open):hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:700px){:is(#rsi-open,#blog-open){top:47px;font-size:14px;min-height:40px}}
+@media(max-width:380px){:is(#rsi-open,#blog-open) span{display:none}}
 </style>
+<style>#rsi-open{left:4vw}#blog-open{right:4vw}</style>
+<a id="blog-open" href="blog/">Blog <span aria-hidden="true">↗</span></a>
 <a id="rsi-open" href="rsi-science/index.html">RSI-Science <span aria-hidden="true">↗</span></a>
 <div class="side">A FIELD OF QUESTIONS</div><div class="side right">A WORLD IN MOTION</div><div class="center"><div class="eyebrow">Junkai Wang</div><h1>An&nbsp;&nbsp;&nbsp;Aspirant<br><em>of&nbsp;&nbsp;&nbsp;Nature.</em></h1><div class="desc">Discover. Understand. Create.</div></div><div id="nodes"></div><footer class="bottom"><span>01 — 10 / WORLDS</span><span id="status" aria-live="polite">MOVE TO PERTURB THE FIELD · CLICK TO EXPLORE</span><span>EST. 2026</span></footer></main><noscript><ul><li><a href="worlds/rsi.html">RSI</a></li><li><a href="worlds/rsi-science.html">RSI × Science</a></li><li><a href="worlds/benchmarks.html">Benchmarks &amp; AI Data</a></li><li><a href="worlds/quantum-information.html">Quantum Information</a></li><li><a href="worlds/quantum-gravity.html">Quantum Gravity</a></li><li><a href="worlds/formalization.html">Mathematical Formalization</a></li><li><a href="worlds/cosmology.html">Cosmology &amp; Space Science</a></li><li><a href="worlds/humanities.html">Scientific Humanities</a></li><li><a href="worlds/builder.html">AI Builder</a></li><li><a href="worlds/infra.html">Open Source &amp; AI Infra</a></li></ul></noscript><section id="detail" aria-label="Research world"><button class="back" id="back">← &nbsp; Universe</button><div class="hero"><div class="hero-copy"><div class="tag" id="tag"></div><h2 id="title"></h2><p id="subtitle"></p></div></div><div class="detail-body"><h3>Directions of inquiry</h3><div class="topics" id="topics"></div><p class="hint">A conceptual research index — not a list of completed projects.</p><div class="detail-foot"><a href="about/" target="_blank" rel="noopener">Academic archive ↗</a><button id="next">Next world →</button></div></div></section><script>
 const worlds=[
