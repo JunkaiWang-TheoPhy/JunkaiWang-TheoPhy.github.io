@@ -1,4 +1,21 @@
-const c=document.querySelector('canvas'),g=c.getContext('2d'),box=c.parentElement,kind=Number(document.body.dataset.kind),accent=getComputedStyle(document.body).getPropertyValue('--accent').trim();let W=0,H=0,D=1,T=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,amount=.62,mouse={x:-999,y:-999},lastMouse={x:-999,y:-999},trail=[];const pause=document.querySelector('#pause'),range=document.querySelector('#intensity');pause.textContent=paused?'Play':'Pause';pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Play':'Pause'};range.oninput=()=>amount=+range.value/100;function resize(){W=box.clientWidth;H=box.clientHeight;D=Math.min(devicePixelRatio||1,2);c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)}new ResizeObserver(resize).observe(box);resize();c.onpointermove=e=>{let r=c.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top}};c.onpointerleave=()=>mouse={x:-999,y:-999};let seed=kind*91+19;function rnd(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}const P=Array.from({length:6500},()=>[rnd(),rnd(),rnd(),rnd(),rnd()]);const tau=2*Math.PI;function dot(x,y,r,a,col=accent){let dx=x-mouse.x,dy=y-mouse.y,d=Math.hypot(dx,dy);if(!paused&&d<100){let f=(1-d/100)**2*35*amount;x+=(dx*.35-dy*.7)/(d+1)*f;y+=(dy*.35+dx*.7)/(d+1)*f;a=Math.min(1,a+.3)}g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,tau);g.fill();g.globalAlpha=1}function line(x,y,X,Y,a=.2,col=accent){g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=.8;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.globalAlpha=1}function label(x,y,s){g.font='10px monospace';g.fillStyle=accent;g.globalAlpha=.7;g.fillText(s,x,y);g.globalAlpha=1}
+const c=document.querySelector('canvas'),g=c.getContext('2d'),box=c.parentElement,kind=Number(document.body.dataset.kind),accent=getComputedStyle(document.body).getPropertyValue('--accent').trim();let W=0,H=0,D=1,T=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,amount=.62,mouse={x:-999,y:-999},lastMouse={x:-999,y:-999},trail=[];const pause=document.querySelector('#pause'),range=document.querySelector('#intensity');pause.textContent=paused?'Play':'Pause';pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Play':'Pause'};range.oninput=()=>amount=+range.value/100;
+function resize(){
+ const rect=c.getBoundingClientRect();
+ W=box.clientWidth;H=box.clientHeight;
+ if(!W||!H)return;
+ // Render in design units and sample the actual displayed canvas at screen density.
+ D=Math.min(2,devicePixelRatio*rect.width/W);
+ c.width=Math.round(W*D);c.height=Math.round(H*D);
+ g.setTransform(c.width/W,0,0,c.height/H,0,0);
+}
+new ResizeObserver(resize).observe(box);
+addEventListener('resize',resize);
+resize();
+c.onpointermove=e=>{
+ const r=c.getBoundingClientRect();
+ mouse={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+};
+c.onpointerleave=()=>mouse={x:-999,y:-999};let seed=kind*91+19;function rnd(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}const P=Array.from({length:6500},()=>[rnd(),rnd(),rnd(),rnd(),rnd()]);const tau=2*Math.PI;function dot(x,y,r,a,col=accent){let dx=x-mouse.x,dy=y-mouse.y,d=Math.hypot(dx,dy);if(!paused&&d<100){let f=(1-d/100)**2*35*amount;x+=(dx*.35-dy*.7)/(d+1)*f;y+=(dy*.35+dx*.7)/(d+1)*f;a=Math.min(1,a+.3)}g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,tau);g.fill();g.globalAlpha=1}function line(x,y,X,Y,a=.2,col=accent){g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=.8;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.globalAlpha=1}function label(x,y,s){g.font='10px monospace';g.fillStyle=accent;g.globalAlpha=.7;g.fillText(s,x,y);g.globalAlpha=1}
 // Lorenz RK4 trajectory, nondimensional standard parameters. Used for artistic study of dynamics, not as a model of RSI.
 let L=[],v=[.1,0,0];const F=([x,y,z])=>[10*(y-x),x*(28-z)-y,x*y-8*z/3],plus=(a,b,h)=>a.map((x,i)=>x+b[i]*h);for(let i=0;i<16000;i++){let a=F(v),b=F(plus(v,a,.003)),d=F(plus(v,b,.003)),e=F(plus(v,d,.006));v=v.map((x,j)=>x+.001*(a[j]+2*b[j]+2*d[j]+e[j]));if(i>800)L.push(v.slice())}
 const clusters=Array.from({length:12},(_,i)=>[.72*Math.cos(i*2.4),.72*Math.sin(i*2.4)]);
