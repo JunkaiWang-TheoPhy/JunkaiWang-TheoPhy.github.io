@@ -1,4 +1,5 @@
 ---
+layout: research-note
 title: "What Should a Research Note Preserve?"
 date: 2026-08-30
 permalink: /blog/first-note/

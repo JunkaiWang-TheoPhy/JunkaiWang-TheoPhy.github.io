@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RSI Science Bench — Junkai Wang</title>
+<title>RSI Science Bench — Junkai Wang</title><link rel="stylesheet" href="../assets/css/reading-scale.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f8f7f2;color:#222e39;font:17px/1.6 Arial,sans-serif}
@@ -13,7 +13,7 @@ a{color:#214f86;text-underline-offset:5px}
 a:hover{color:#9b542e}
 nav a,footer a{text-decoration:none}
 small,nav,footer,figcaption{font:12px/1.5 monospace;letter-spacing:1.4px;text-transform:uppercase}
-header{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:6vh 0;border-block:1px solid #c9c9bc}
+header{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:calc(6vh / var(--reading-scale, 1)) 0;border-block:1px solid #c9c9bc}
 small{color:#914d29}
 h1,h2{font:normal clamp(50px,7vw,104px)/.99 Georgia,serif;letter-spacing:-.055em;margin:24px 0}
 em{color:#254f88}

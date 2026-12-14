@@ -1,0 +1,8 @@
+/* Keep the reading measure and artwork proportional on wide screens.
+   Narrower windows retain each page's own reflow and text enlargement. */
+@media screen and (min-width: 1504px) {
+  body {
+    --reading-scale: calc(100vw / 1504px);
+    zoom: var(--reading-scale);
+  }
+}
