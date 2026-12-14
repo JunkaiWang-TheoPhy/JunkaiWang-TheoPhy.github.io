@@ -27,10 +27,18 @@ h2{font-size:clamp(32px,4vw,54px);margin:0}
 p:last-child{margin-bottom:0}
 .mail{display:inline-block;overflow-wrap:anywhere;font:clamp(18px,2vw,26px) Georgia,serif}
 @media(max-width:720px){header,section{grid-template-columns:1fr;gap:24px;padding:32px 0}figure{max-width:360px;margin:auto}nav,footer{font-size:10px;letter-spacing:.7px}body{font-size:16px}}
+#blog{scroll-margin-top:24px}
+#blog h3{font:normal clamp(28px,3vw,39px)/1.13 Georgia,serif;letter-spacing:-.025em;margin:10px 0 16px;color:#254f88}
+#blog small{letter-spacing:1px}
+#blog details{margin:0 0 18px;max-width:56ch}
+#blog summary{cursor:pointer;color:#214f86;font-size:15px}
+#blog details p{margin:12px 0;line-height:1.8}
+#blog article{min-width:0}
+@media(max-width:370px){nav{font-size:9px;letter-spacing:.2px}}
 </style>
 </head>
 <body>
-<nav><a href="../index.html">← Junkai Wang</a><a href="#join">Get involved ↓</a></nav>
+<nav><a href="../index.html">← Junkai Wang</a><a href="#blog">Blog ↓</a><a href="#join">Get involved ↓</a></nav>
 <main>
 <header>
 <div><small>Research collaboration</small>
@@ -51,6 +59,19 @@ p:last-child{margin-bottom:0}
 <p>Two models of a material can fit the first few seconds of an experiment equally well and disagree about what happens a minute later. What evidence would make a researcher switch models?</p>
 <p>We study recursive self-improvement (RSI) by tracing how agents revise their methods. Our goal is to test whether a lesson changes the next measurement, model choice or validation step, and whether that decision improves a prediction on an independent system.</p>
 </div></section>
+<section id="blog" aria-labelledby="blog-title">
+<h2 id="blog-title">Blog</h2>
+<article id="gluing-and-gravity">
+<small>Research note · <time datetime="2026-12-14">14 Dec 2026</time></small>
+<h3>Can gluing determine gravity?</h3>
+<p>Two theories agree on the momentum conjugate to the spin connection. Yet in four dimensions, their predictions for the radius of anti-de Sitter space differ by a factor of √2. Which measurement could tell them apart?</p>
+<p>Reading Chethan Krishnan’s proposal for quantum gravity, I follow the discrepancy back to a volume term. It’s a test I’d like to give an AI researcher: once two models agree on the first observable, can it choose a second one that separates them?</p>
+<details lang="zh-CN"><summary>中文简介</summary>
+<p><strong>拼接能决定引力吗？从一个差了 √2 的 AdS 半径说起</strong></p>
+<p>两套四维引力理论给出了相同的自旋联络共轭动量，预测的反德西特空间半径却相差 √2 倍。读 Chethan Krishnan 的论文时，我把这个差别追到了作用量中的体积项。这个例子也适合考一考 AI 研究者。两套理论在第一次测量中打成平手，它能选出让预测分出高下的下一次测量吗？</p></details>
+<a href="https://arxiv.org/html/2610.03652v2#A1.SS2">Krishnan · Appendix A.2 ↗</a>
+</article>
+</section>
 <section id="join"><h2>Build it with us</h2><div>
 <p><strong>Contribute a problem.</strong> Send a short description of a research decision you face, what data you have, and how you would check the answer. We can help turn it into a runnable task.</p>
 <p><strong>Review a task.</strong> Tell me your field and which methods you know well. We need reviewers who can spot unrealistic assumptions, weak comparisons and overlooked solutions.</p>
