@@ -50,6 +50,15 @@ address small{display:block;margin-bottom:3px}
 <figcaption>Illustration · Two fits, different forecasts</figcaption>
 </figure>
 </header>
+<section id="join"><h2>Build it with us</h2><div>
+<p><strong>Propose a problem.</strong> Start with a few sentences about a paper, a project or a failed experiment. What can the agent observe? What must it decide? How would you catch a convincing but wrong answer?</p>
+<p><strong>Review a task.</strong> Help us check assumptions, identify the strongest available reference method and design an independent test. We support implementation, environment setup and agent trials.</p>
+<p>Send your field and GitHub username to Junkai Wang by email or WeChat for an invitation to the private repository.</p>
+<address>
+<div><small>Email</small><a class="mail" href="mailto:Junkaiwang.THU@outlook.com?subject=RSI%20Science%20Bench%20collaboration">Junkaiwang.THU@outlook.com ↗</a></div>
+<div><small>WeChat ID</small><span class="mail">WangTheoPhys</span></div>
+</address>
+</div></section>
 <section><h2>What we measure</h2><div>
 <p>Two models of a material can fit the first few seconds of an experiment equally well and disagree about what happens a minute later. What evidence would make a researcher switch models?</p>
 <p>We study recursive self-improvement (RSI) by tracing how agents revise their methods. Our goal is to test whether a lesson changes the next measurement, model choice or validation step, and whether that decision improves a prediction on an independent system.</p>
@@ -60,26 +69,9 @@ address small{display:block;margin-bottom:3px}
 <p>An elastic model predicts an immediate recovery. A viscoelastic model allows the material to keep changing after the load is gone. To choose between them, an agent might fit the first part of the curve and check its forecast against the last few available measurements.</p>
 <p>We compare the submitted curve with measurements held back from the agent. We report the root mean square error in microstrain for each material, then average across materials so that each counts equally.</p>
 </div></section>
-<section><h2>How we test<br><em>improvement</em></h2><div>
-<p>Suppose the agent discovers that checking the last few measurements helps it catch a poor forecast. Will it use that check on a new material? Will it notice when the check is misleading?</p>
-<p>We save the original research procedure (R0) and the revision the agent makes after seeing its results (R1). Before showing the next problem, we freeze the revision. We then compare three approaches on the same new cases.</p>
-<p><strong>Keep the lesson.</strong> Run the revised procedure and record which model it chooses.<br>
-<strong>Remove the lesson.</strong> Take out just the new check and see whether the choice and forecast change.<br>
-<strong>Search again.</strong> Give a strong alternative the same evidence and total budget to explore other models.</p>
-<p>In later rounds, R1 can revise its own procedure to produce R2, and so on. We track prediction error, failures and cost at each round, including cases where an earlier method worked better.</p>
-</div></section>
 <section><h2>Work in progress</h2><div>
-<p>We have 30 problems in development across seven disciplines. Early agent trials show why we track individual decisions. In one adsorption study, a revised selection rule switched models, yet the two high-pressure forecasts were nearly identical.</p>
+<p>Researchers across seven disciplines are developing and testing problems for the benchmark. Early agent trials show why we track individual decisions. In one adsorption study, a revised selection rule switched models, yet the two high-pressure forecasts were nearly identical.</p>
 <p>We’re looking for problems where a different research choice can change a measurable outcome, and for experts who can tell us when a familiar method should still win.</p>
-</div></section>
-<section id="join"><h2>Build it with us</h2><div>
-<p><strong>Propose a problem.</strong> Start with a few sentences about a paper, a project or a failed experiment. What can the agent observe? What must it decide? How would you catch a convincing but wrong answer?</p>
-<p><strong>Review a task.</strong> Help us check assumptions, identify the strongest available reference method and design an independent test. We support implementation, environment setup and agent trials.</p>
-<p>Send your field and GitHub username to Junkai Wang by email or WeChat for an invitation to the private repository.</p>
-<address>
-<div><small>Email</small><a class="mail" href="mailto:Junkaiwang.THU@outlook.com?subject=RSI%20Science%20Bench%20collaboration">Junkaiwang.THU@outlook.com ↗</a></div>
-<div><small>WeChat ID</small><span class="mail">WangTheoPhys</span></div>
-</address>
 </div></section>
 </main>
 <footer><a href="../index.html">← Back to home</a><a href="../worlds/rsi-science.html">RSI × Science ↗</a></footer>
