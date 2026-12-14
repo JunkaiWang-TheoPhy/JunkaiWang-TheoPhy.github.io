@@ -1,4 +1,4 @@
-const c=document.querySelector('canvas'),g=c.getContext('2d'),box=c.parentElement,kind=Number(document.body.dataset.kind),accent=getComputedStyle(document.body).getPropertyValue('--accent').trim();let W=0,H=0,D=1,T=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,amount=.62,mouse={x:-999,y:-999},lastMouse={x:-999,y:-999},trail=[];const pause=document.querySelector('#pause'),range=document.querySelector('#intensity');pause.textContent=paused?'Play':'Pause';pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Play':'Pause'};range.oninput=()=>amount=+range.value/100;
+const c=document.querySelector('canvas'),g=c.getContext('2d'),box=c.parentElement,kind=Number(document.body.dataset.kind),accent=getComputedStyle(document.body).getPropertyValue('--accent').trim();let W=0,H=0,D=1,T=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,amount=.62,mouse={x:-999,y:-999},lastMouse={x:-999,y:-999},trail=[];
 function resize(){
  const rect=c.getBoundingClientRect();
  W=box.clientWidth;H=box.clientHeight;
