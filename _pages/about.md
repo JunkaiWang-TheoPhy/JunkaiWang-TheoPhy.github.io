@@ -1,10 +1,9 @@
 ---
-permalink: /
+permalink: /about/
 # title: "PSI & PSI START"
 title: "An Apprentice of Nature"
 author_profile: true
 redirect_from:
-  - /about/
   - /about.html
 ---
 
