@@ -27,44 +27,10 @@ body.flying,body.flying *,body.blackhole-capture,body.blackhole-capture *{cursor
 #rsi-open{position:absolute;z-index:5;left:4vw;top:70px;display:flex;align-items:center;gap:10px;padding:9px 0;border:none;background:none;color:#234c83;font:15px Georgia,serif;cursor:pointer}
 #rsi-open:before{content:'';width:7px;height:7px;border-radius:50%;background:#315789;box-shadow:0 0 0 4px #31578914}
 #rsi-open:hover{text-decoration:underline;text-underline-offset:5px}
-#rsi-info{width:min(460px,92vw);max-height:88svh;padding:clamp(24px,4vw,40px);background:#faf9f4;color:#282a27;border:1px solid #cecfc5;border-radius:14px;box-shadow:0 22px 90px #18253626;font:15px/1.6 Arial,sans-serif}
-#rsi-info::backdrop{background:#1825363b;backdrop-filter:blur(5px)}
-body #rsi-info,body #rsi-info *{cursor:auto!important}
-body #rsi-info :is(button,a){cursor:pointer!important}
-#rsi-info h2{font:normal clamp(26px,5vw,36px)/1.15 Georgia,serif;margin:15px 0;color:#214775}
-#rsi-info h3{font:600 16px Arial;margin:22px 0 6px}
-#rsi-info p{margin:6px 0 12px}
-#rsi-info a{color:#214775;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
-#rsi-info button{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:25px}
-#rsi-info small{font:11px monospace;letter-spacing:2px;color:#76553e}
 @media(max-width:700px){#rsi-open{top:47px;font-size:14px;min-height:40px}}
 @media(max-width:380px){#rsi-open span{display:none}}
 </style>
-<button id="rsi-open" type="button" aria-haspopup="dialog" aria-controls="rsi-info">RSI-Science <span aria-hidden="true">↗</span></button>
-<dialog id="rsi-info" aria-labelledby="rsi-title">
-<button type="button" aria-label="Close">×</button>
-<small>OPEN COLLABORATION</small>
-<h2 id="rsi-title">RSI Science Bench</h2>
-<p>Can an AI researcher tell when a lesson from one experiment stops working in the next?</p>
-<p>We study how experience changes what an agent measures, which model it chooses, and how well it predicts unseen results.</p>
-<h3>Contribute a problem</h3>
-<p>Bring a question from your research, a dataset, or a method you’d like to test. We can help build the environment and check the results.</p>
-<p>Want to review a task? Tell me your field and what you’d like to contribute.</p>
-<a href="mailto:WangTheoPhys@outlook.com?subject=RSI%20Science%20Bench%20collaboration">WangTheoPhys@outlook.com ↗</a>
-</dialog>
-<script>
-(()=>{
- const trigger=document.getElementById('rsi-open'), panel=document.getElementById('rsi-info');
- trigger.onclick=()=>panel.showModal();
- panel.querySelector('button').onclick=()=>panel.close();
- panel.addEventListener('click',e=>{
-   if(e.target!==panel)return;
-   const r=panel.getBoundingClientRect();
-   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
- });
- panel.onclose=()=>trigger.focus({preventScroll:true});
-})();
-</script>
+<a id="rsi-open" href="rsi-science/index.html">RSI-Science <span aria-hidden="true">↗</span></a>
 <div class="side">A FIELD OF QUESTIONS</div><div class="side right">A WORLD IN MOTION</div><div class="center"><div class="eyebrow">Junkai Wang</div><h1>An&nbsp;&nbsp;&nbsp;Aspirant<br><em>of&nbsp;&nbsp;&nbsp;Nature.</em></h1><div class="desc">Discover. Understand. Create.</div></div><div id="nodes"></div><footer class="bottom"><span>01 — 10 / WORLDS</span><span id="status" aria-live="polite">MOVE TO PERTURB THE FIELD · CLICK TO EXPLORE</span><span>EST. 2026</span></footer></main><noscript><ul><li><a href="worlds/rsi.html">RSI</a></li><li><a href="worlds/rsi-science.html">RSI × Science</a></li><li><a href="worlds/benchmarks.html">Benchmarks &amp; AI Data</a></li><li><a href="worlds/quantum-information.html">Quantum Information</a></li><li><a href="worlds/quantum-gravity.html">Quantum Gravity</a></li><li><a href="worlds/formalization.html">Mathematical Formalization</a></li><li><a href="worlds/cosmology.html">Cosmology &amp; Space Science</a></li><li><a href="worlds/humanities.html">Scientific Humanities</a></li><li><a href="worlds/builder.html">AI Builder</a></li><li><a href="worlds/infra.html">Open Source &amp; AI Infra</a></li></ul></noscript><section id="detail" aria-label="Research world"><button class="back" id="back">← &nbsp; Universe</button><div class="hero"><div class="hero-copy"><div class="tag" id="tag"></div><h2 id="title"></h2><p id="subtitle"></p></div></div><div class="detail-body"><h3>Directions of inquiry</h3><div class="topics" id="topics"></div><p class="hint">A conceptual research index — not a list of completed projects.</p><div class="detail-foot"><a href="about/" target="_blank" rel="noopener">Academic archive ↗</a><button id="next">Next world →</button></div></div></section><script>
 const worlds=[
 ['RSI','Recursive aesthetics','#b44d3f','A study of intelligence that can improve the mechanisms of its own improvement.',['Recursive learning','Self-improving agents','Open-ended optimization']],

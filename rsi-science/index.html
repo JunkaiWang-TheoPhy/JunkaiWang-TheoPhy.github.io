@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSI Science Bench — Junkai Wang</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f2;color:#222e39;font:17px/1.6 Arial,sans-serif}
+main,nav,footer{width:min(1120px,88%);margin:auto}
+nav,footer{display:flex;align-items:center;justify-content:space-between;padding:25px 0}
+a{color:#214f86;text-underline-offset:5px}
+a:hover{color:#9b542e}
+nav a,footer a{text-decoration:none}
+small,nav,footer,figcaption{font:12px/1.5 monospace;letter-spacing:1.4px;text-transform:uppercase}
+header{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:6vh 0;border-block:1px solid #c9c9bc}
+small{color:#914d29}
+h1,h2{font:normal clamp(50px,7vw,104px)/.99 Georgia,serif;letter-spacing:-.055em;margin:24px 0}
+em{color:#254f88}
+p{max-width:56ch;margin:0 0 20px}
+header p{font:clamp(21px,2vw,30px)/1.35 Georgia,serif;max-width:32ch}
+figure{margin:0;text-align:center}
+svg{width:100%;display:block}
+figcaption{font-size:10px;color:#636960}
+section{display:grid;grid-template-columns:1fr 1.4fr;gap:6%;padding:50px 0;border-bottom:1px solid #c9c9bc}
+h2{font-size:clamp(32px,4vw,54px);margin:0}
+p:last-child{margin-bottom:0}
+.mail{display:inline-block;overflow-wrap:anywhere;font:clamp(18px,2vw,26px) Georgia,serif}
+@media(max-width:720px){header,section{grid-template-columns:1fr;gap:24px;padding:32px 0}figure{max-width:360px;margin:auto}nav,footer{font-size:10px;letter-spacing:.7px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<nav><a href="../index.html">← Junkai Wang</a><a href="#join">Get involved ↓</a></nav>
+<main>
+<header>
+<div><small>Research collaboration</small>
+<h1>RSI Science<br><em>Bench</em></h1>
+<p>Can an AI researcher tell when a lesson from one experiment stops working in the next?</p></div>
+<figure>
+<svg viewBox="0 0 480 315" role="img" aria-label="Two response curves fit the same early observations but diverge beyond the measurement window.">
+<g stroke="#dadbd2" stroke-width="1"><path d="M32 65H453M32 135H453M32 205H453M32 275H453"/><path d="M219 28V275" stroke="#77796c" stroke-dasharray="3 5"/></g>
+<g fill="none" stroke-width="2.5"><path stroke="#245491" d="M32 265 Q80 150 153 131 T219 116 Q318 91 450 42"/><path stroke="#ae6942" stroke-dasharray="6 5" d="M32 265 Q80 150 153 131 T219 116 Q300 103 450 103"/></g>
+<g id="particles"></g>
+<g fill="#273a51" stroke="#f8f7f2" stroke-width="2"><circle cx="38" cy="252" r="5"/><circle cx="60" cy="211" r="5"/><circle cx="94" cy="166" r="5"/><circle cx="125" cy="143" r="5"/><circle cx="154" cy="130" r="5"/><circle cx="183" cy="123" r="5"/><circle cx="209" cy="118" r="5"/></g>
+<g font-family="monospace" font-size="12" fill="#515950" letter-spacing="1"><text x="32" y="297">OBSERVED</text><text x="230" y="297">UNSEEN</text></g>
+</svg>
+<figcaption>Illustration · Two fits, different forecasts</figcaption>
+</figure>
+</header>
+<section><h2>What we measure</h2><div>
+<p>Two models of a material can fit the first few seconds of an experiment equally well and disagree about what happens a minute later. What evidence would make a researcher switch models?</p>
+<p>We study recursive self-improvement (RSI) by tracing how agents revise their methods. Our goal is to test whether a lesson changes the next measurement, model choice or validation step, and whether that decision improves a prediction on an independent system.</p>
+</div></section>
+<section id="join"><h2>Build it with us</h2><div>
+<p><strong>Contribute a problem.</strong> Send a short description of a research decision you face, what data you have, and how you would check the answer. We can help turn it into a runnable task.</p>
+<p><strong>Review a task.</strong> Tell me your field and which methods you know well. We need reviewers who can spot unrealistic assumptions, weak comparisons and overlooked solutions.</p>
+<a class="mail" href="mailto:WangTheoPhys@outlook.com?subject=RSI%20Science%20Bench%20collaboration">WangTheoPhys@outlook.com ↗</a>
+</div></section>
+</main>
+<footer><a href="../index.html">← Back to home</a><a href="../worlds/rsi-science.html">RSI × Science ↗</a></footer>
+<script>
+const cloud=document.getElementById('particles');
+let seed=42;
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+for(const path of document.querySelectorAll('path[stroke]')){
+ if(path.parentNode.id||path.parentNode.getAttribute('fill')!=='none')continue;
+ const length=path.getTotalLength();
+ for(let i=0;i<780;i++){
+  const point=path.getPointAtLength(random()*length);
+  const spread=5+Math.max(0,point.x-219)*.13;
+  const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  dot.setAttribute('cx',point.x+(random()-.5)*10);
+  dot.setAttribute('cy',point.y+(random()+random()-1)*spread);
+  dot.setAttribute('r',random()*1.3+.3);
+  dot.setAttribute('fill',path.getAttribute('stroke'));
+  dot.setAttribute('opacity',.15+random()*.65);
+  cloud.appendChild(dot);
+ }
+}
+</script>
+</body></html>
