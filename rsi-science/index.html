@@ -37,11 +37,11 @@ p:last-child{margin-bottom:0}
 <h1>RSI Science<br><em>Bench</em></h1>
 <p>Can an AI researcher tell when a lesson from one experiment stops working in the next?</p></div>
 <figure>
-<svg viewBox="0 0 480 315" role="img" aria-label="Two response curves fit the same early observations but diverge beyond the measurement window.">
+<svg viewBox="0 0 480 315" role="img" aria-label="Both curves fit the early observations. The blue forecast accelerates while the brown forecast continues to rise very slowly.">
 <g stroke="#dadbd2" stroke-width="1"><path d="M32 65H453M32 135H453M32 205H453M32 275H453"/><path d="M219 28V275" stroke="#77796c" stroke-dasharray="3 5"/></g>
-<g fill="none" stroke-width="2.5"><path stroke="#245491" d="M32 265 Q80 150 153 131 T219 116 Q318 91 450 42"/><path stroke="#ae6942" stroke-dasharray="6 5" d="M32 265 Q80 150 153 131 T219 116 Q300 103 450 103"/></g>
+<g fill="none" stroke-width="3"><path stroke="#245491" d="M32 265 C76 187 143 172 219 166 C284 160.87 362 128 450 26"/><path stroke="#ae6942" stroke-dasharray="9 4" d="M32 265 C76 187 143 172 219 166 C295 160 372 158 450 156"/></g>
 <g id="particles"></g>
-<g fill="#273a51" stroke="#f8f7f2" stroke-width="2"><circle cx="38" cy="252" r="5"/><circle cx="60" cy="211" r="5"/><circle cx="94" cy="166" r="5"/><circle cx="125" cy="143" r="5"/><circle cx="154" cy="130" r="5"/><circle cx="183" cy="123" r="5"/><circle cx="209" cy="118" r="5"/></g>
+<g fill="#273a51" stroke="#f8f7f2" stroke-width="2"><circle cx="38" cy="255" r="5"/><circle cx="60" cy="225" r="5"/><circle cx="94" cy="199" r="5"/><circle cx="125" cy="182" r="5"/><circle cx="154" cy="174" r="5"/><circle cx="183" cy="170" r="5"/><circle cx="209" cy="167" r="5"/></g>
 <g font-family="monospace" font-size="12" fill="#515950" letter-spacing="1"><text x="32" y="297">OBSERVED</text><text x="230" y="297">UNSEEN</text></g>
 </svg>
 <figcaption>Illustration · Two fits, different forecasts</figcaption>
@@ -67,7 +67,7 @@ for(const path of document.querySelectorAll('path[stroke]')){
  const length=path.getTotalLength();
  for(let i=0;i<780;i++){
   const point=path.getPointAtLength(random()*length);
-  const spread=5+Math.max(0,point.x-219)*.13;
+  const spread=4+Math.max(0,point.x-219)*(path.hasAttribute("stroke-dasharray") ? 0.024 : 0.07);
   const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
   dot.setAttribute('cx',point.x+(random()-.5)*10);
   dot.setAttribute('cy',point.y+(random()+random()-1)*spread);
