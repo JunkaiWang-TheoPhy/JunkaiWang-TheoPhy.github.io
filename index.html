@@ -181,7 +181,8 @@ function silverStarship(cx,cy,S,focus){
 function onPlinth([x,y]){
  if(y<.19 || y<.27+.22*x)return false;
  if(y>.75)return true;
- const back=y<.70?-.122-.40*(y-.27):-.06;
+ // The seat projects beneath the thigh, then recedes behind the calf.
+ const back = y < .70 ? .08 - .97 * Math.max(0, y - .30) : -.06;
  const front=y<.65?.412-.70*(y-.25):.162;
  return x<back || x>front;
 }
