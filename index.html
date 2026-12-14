@@ -177,15 +177,13 @@ function silverStarship(cx,cy,S,focus){
  g.restore();
 }
 
-// The rock rises behind the legs. Keep both shins and feet in the figure.
+// A single blue silhouette for the legs in profile, above the brown rock.
 function onPlinth([x,y]){
  if(y<.19 || y<.27+.22*x)return false;
  if(y>.75)return true;
- const rear=-.05-.40*(y-.27);
- const front=.32-.70*Math.min(y-.25,.39);
- const shin=y<.65 && Math.abs(x-rear)<.072;
- const foot=y>=.65 && y<.70 && x>-.29 && x<-.12;
- return !(shin || foot || Math.abs(x-front)<(y<.65?.092:.115));
+ const back=y<.70?-.122-.40*(y-.27):-.06;
+ const front=y<.65?.412-.70*(y-.25):.162;
+ return x<back || x>front;
 }
 const plinth=referenceGlyphs[7].filter(onPlinth);
 const thinker=referenceGlyphs[7].filter(p=>!onPlinth(p));
