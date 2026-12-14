@@ -7,9 +7,10 @@ HOME / 首页艺术指导
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>An Aspirant of Nature — Junkai Wang</title><style>
 :root{--ink:#282a27;--muted:#77786e;--paper:#f8f7f2;--accent:#96866e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,a{font:inherit;color:inherit}button{cursor:pointer}a{text-decoration:none}#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#home{height:100svh;min-height:620px;position:relative;overflow:hidden;transition:opacity .65s}header{position:absolute;left:4vw;right:4vw;top:30px;display:flex;justify-content:space-between;align-items:center;z-index:4;font-size:10px;letter-spacing:2px;text-transform:uppercase}header a:hover{color:#9b654c}.nav{display:flex;gap:24px;align-items:center}.nav button,.back{background:none;border:0;padding:5px 0;letter-spacing:1.4px;font-size:10px}.nav button:hover,.back:hover{text-decoration:underline}.mark{display:flex;align-items:center;gap:12px}.mark i{height:23px;width:23px;display:inline-block;border:1px solid #79796f;border-radius:50%;position:relative}.mark i:after{content:'';position:absolute;inset:5px;border:1px solid #79796f;border-radius:50%}.center{position:absolute;left:50%;top:49%;width:340px;text-align:center;transform:translate(-50%,-50%);pointer-events:none;z-index:2}.eyebrow{font-size:10px;letter-spacing:3.6px;text-transform:uppercase;color:#72776e}.center h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(39px,4.4vw,76px);letter-spacing:-.065em;line-height:.98;margin:18px -30px 20px}.center h1 em{font-weight:400;letter-spacing:-.055em}.center .desc{font-family:Georgia,serif;font-size:14px;color:#77776d;line-height:1.6}.node{position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:190px;height:150px;padding:0 0 4px;z-index:3;outline-offset:5px}.node .num{font:9px monospace;letter-spacing:1.5px;color:#8c897d;opacity:.7}.node .name{font-size:12px;font-weight:500;letter-spacing:.1px;line-height:1.25;margin-top:4px;white-space:nowrap;text-shadow:0 0 8px #f8f7f2,0 0 4px #f8f7f2}.node:hover .name,.node:focus-visible .name{color:var(--c)}.node:hover .num{opacity:1}.node:focus-visible{outline:1px solid var(--c);border-radius:50%}.bottom{position:absolute;bottom:26px;left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:end;z-index:4;font-size:9px;letter-spacing:1.7px;color:#77776f}.bottom span:nth-child(2){text-align:center;max-width:50%;line-height:1.6}.side{position:absolute;top:50%;left:20px;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font:9px monospace;letter-spacing:2px;color:#93958a}.side.right{left:auto;right:20px;transform:translateY(-50%)}#detail{display:none;position:relative;z-index:5;min-height:100svh;--tone:#9b4e39;--font:Georgia,serif}#detail.open{display:block}#detail .back{position:fixed;left:4vw;top:27px;z-index:7;background:var(--paper);padding:9px 13px;border-radius:30px;border:1px solid #bcbab060}#detail .hero{position:relative;min-height:76svh;display:flex;align-items:flex-end;padding:10vw 8vw 7vh;overflow:hidden}#detail .hero-copy{position:relative;max-width:900px;pointer-events:none}#detail .hero h2{font-family:var(--font);font-size:clamp(55px,9vw,150px);line-height:.89;letter-spacing:-.065em;font-weight:400;margin:24px 0;color:var(--ink)}#detail .hero p{font-family:Georgia,serif;max-width:550px;font-size:clamp(17px,2vw,24px);line-height:1.4;color:#676960}.tag{font:10px monospace;letter-spacing:3px;color:var(--tone);text-transform:uppercase}.detail-body{background:var(--paper);position:relative;padding:6vw 8vw 5vw;border-top:1px solid #aaa69b55}.detail-body h3{font:400 34px Georgia,serif;letter-spacing:-1px;margin:0 0 24px}.topics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #aaa69b55}.topic{padding:24px 20px 40px 0;border-bottom:1px solid #aaa69b55}.topic small{font:10px monospace;color:var(--tone)}.topic h4{font:400 23px var(--font);margin:15px 0 0;line-height:1.2}.detail-foot{display:flex;justify-content:space-between;margin-top:55px;font-size:11px;letter-spacing:1px}.detail-foot button{background:none;border:0;text-align:right}.detail-foot button:hover{text-decoration:underline}.hint{color:#8b887e;font:11px Georgia,serif;margin-top:25px}.hidden{display:none!important}@media(max-width:700px){#home{height:100svh;min-height:760px}.center{width:200px;top:48%}.center h1{font-size:38px;margin:13px -10px}.center .desc{font-size:12px}.node{width:120px;height:104px}.node .name{font-size:10px;white-space:normal;max-width:120px}.node .num{font-size:8px}.nav{gap:12px}.nav a:nth-child(2){display:none}header{font-size:8px;top:20px;letter-spacing:1px}.bottom{font-size:8px;bottom:16px;letter-spacing:1px}.side{display:none}.topics{grid-template-columns:1fr}.detail-body{padding:30px 7vw}.detail-foot{gap:18px}.eyebrow{font-size:9px;letter-spacing:2px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 #ship{
- position:fixed;left:-22px;top:-8px;width:22px;height:16px;z-index:100;
+ position:fixed;left:-14px;top:-5px;width:14px;height:10px;z-index:100;
  pointer-events:none;transform-origin:100% 50%;background:#72bce8;
- clip-path:polygon(100% 50%,46% 66%,9% 100%,18% 65%,0 63%,0 37%,18% 35%,9% 0,46% 34%);
+ will-change:transform;
+ clip-path:path("M14 5 C14 3.8 10 3.3 8 3.2 L3.3 .35 Q1 -.6 1.8 1.6 L2.6 3.4 H1 Q0 3.4 0 5 Q0 6.6 1 6.6 H2.6 L1.8 8.4 Q1 10.6 3.3 9.65 L8 6.8 C10 6.7 14 6.2 14 5Z");
 }
 body.flying,body.flying *,body.blackhole-capture,body.blackhole-capture *{cursor:none!important}@media(max-width:700px){
  .center{top:50%;width:48vw}
@@ -39,7 +40,7 @@ function anchor(i){let mobile=W<=700,h=home.clientHeight;let a=(-90+i*36)*Math.P
 worlds.forEach((d,i)=>{let b=document.createElement('button');b.className='node';b.style.setProperty('--c',d[2]);b.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="name">'+d[0]+'</span>';b.onpointerenter=b.onfocus=()=>{if(i===3 && hover!==3)catWalking=Math.random()<.5;hover=i;status.textContent=d[1].toUpperCase()+' / '+d[0].toUpperCase()};b.onpointerleave=b.onblur=()=>{hover=-1;status.textContent='MOVE TO PERTURB THE FIELD · CLICK TO EXPLORE'};b.onclick=()=>location.href="worlds/"+["rsi", "rsi-science", "benchmarks", "quantum-information", "quantum-gravity", "formalization", "cosmology", "humanities", "builder", "infra"][i]+".html";document.getElementById('nodes').appendChild(b);nodes.push(b)});
 const motion=document.getElementById('motion');motion.textContent=paused?'Play':'Pause';motion.onclick=()=>{paused=!paused;motion.textContent=paused?'Play':'Pause'};
 const ship=document.getElementById('ship');
-let heading=-Math.PI/4;
+let heading=-Math.PI/4, targetHeading=heading, shipX=0, shipY=0;
 function leaveField(){
  mouse.active=false;
  trail.length=0;
@@ -49,16 +50,8 @@ function leaveField(){
 addEventListener('pointermove',e=>{
  if(e.pointerType==='touch'){leaveField();return}
  const x=e.clientX,y=e.clientY+scrollY;
- if(mouse.active){
-   const dx=x-mouse.tx,dy=y-mouse.ty;
-   if(dx*dx+dy*dy>=1)heading=Math.atan2(dy,dx);
- }else{mouse.x=x;mouse.y=y}
+ if(!mouse.active){mouse.x=shipX=x;mouse.y=shipY=y}
  mouse.tx=x;mouse.ty=y;mouse.active=true;
- if(!paused&&!captured){
-   // Anchor the wake to the engine, with the nose exactly on the pointer.
-   trail.push({x:x-21*Math.cos(heading),y:y-21*Math.sin(heading),time:performance.now()});
-   if(trail.length>80)trail.shift();
- }
 });
 document.addEventListener('pointerleave',leaveField);
 addEventListener('blur',leaveField);
@@ -67,22 +60,36 @@ function drawShip(now){
  const flying=mouse.active&&!paused&&!captured;
  ship.hidden=!flying;
  document.body.classList.toggle('flying',flying);
- if(!flying){trail.length=0;return}
- ship.style.transform=`translate(${mouse.tx}px,${mouse.ty-scrollY}px) rotate(${heading}rad)`;
- while(trail.length && now-trail[0].time>340)trail.shift();
+ if(!flying){trail.length=0;shipX=mouse.tx;shipY=mouse.ty;return}
+ // Exponential easing keeps turns consistent across refresh rates.
+ const dx=mouse.tx-shipX,dy=mouse.ty-shipY;
+ const distance=Math.hypot(dx,dy);
+ if(distance>1)targetHeading=Math.atan2(dy,dx);
+ const turn=targetHeading-heading;
+ heading+=Math.atan2(Math.sin(turn),Math.cos(turn))*(1-Math.exp(-dt/.055));
+ const follow=distance<.1?1:Math.max(1-Math.exp(-dt/.022),1-12/distance);
+ shipX+=dx*follow;shipY+=dy*follow;
+ ship.style.transform=`translate(${shipX}px,${shipY-scrollY}px) rotate(${heading}rad)`;
+
+ // Space the exhaust by distance so slow movements still leave distinct dots.
+ const x=shipX-17*Math.cos(heading),y=shipY-17*Math.sin(heading);
+ while(trail.length && now-trail[0].time>390)trail.shift();
+ const prev=trail.at(-1);
+ if(distance>1){
+   if(!prev)trail.push({x,y,time:now});
+   else{
+     const vx=x-prev.x,vy=y-prev.y,len=Math.hypot(vx,vy);
+     for(let d=6;d<=len;d+=6)
+       trail.push({x:prev.x+vx*d/len,y:prev.y+vy*d/len,time:now});
+   }
+ }
+ if(trail.length>16)trail.splice(0,trail.length-16);
  g.save();
- g.strokeStyle='#72bce8';
- g.lineCap='round';
- let length=0;
- for(let i=trail.length-1;i>0;i--){
-   const a=trail[i],b=trail[i-1];
-   const step=Math.hypot(a.x-b.x,a.y-b.y);
-   if(length+step>130)break;
-   length+=step;
-   const fade=(1-length/130)*(1-Math.max(0,now-b.time)/340);
-   g.globalAlpha=.8*fade;
-   g.lineWidth=.35+2.8*fade;
-   g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+ g.fillStyle='#72bce8';
+ for(let i=0;i<trail.length;i++){
+   const dot=trail[i], strength=(1-(now-dot.time)/390)*(1-(trail.length-1-i)/16);
+   g.globalAlpha=.87*strength;
+   g.beginPath();g.arc(dot.x,dot.y,.55+1.4*strength,0,2*Math.PI);g.fill();
  }
  g.restore();
 }
