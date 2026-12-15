@@ -93,3 +93,17 @@ addEventListener('resize',loadNearEnd);
 addEventListener('pageshow',()=>{if(history.state?.limit>limit){limit=history.state.limit;show()}});
 
 loadNearEnd();
+
+const copyWeChat = byId('copy-wechat');
+copyWeChat.addEventListener('click', async () => {
+  const id = copyWeChat.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(id.textContent);
+    copyWeChat.textContent = 'Copied';
+  } catch {
+    const selection = window.getSelection();
+    selection.selectAllChildren(id);
+    copyWeChat.textContent = 'Copy manually';
+  }
+  setTimeout(() => { copyWeChat.textContent = 'Copy'; }, 2200);
+});
