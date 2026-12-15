@@ -1,20 +1,49 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How much of an ensemble can a subregion distinguish? · Research Notes</title>
+<title>Where Is a Quantum Bit Hidden? · Research Notes</title>
 <link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
 <body><main class="paper">
 <nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
 <p class="meta">Quantum &amp; many-body　/　Quantum information</p>
 <img class="plate-art" src="../../art/ripples.webp" alt="">
-<h1>How much of an ensemble can a subregion distinguish?</h1>
-<div>
-<p>Two orthogonal Bell states sit in a four-dimensional space. Write them as |Φ⁺⟩ = (|00⟩ + |11⟩)/√2 and |Φ⁻⟩ = (|00⟩ − |11⟩)/√2. A global observer who can measure the full pair faces a simple discrimination problem: the states are orthogonal, so one measurement separates them with certainty. The Holevo information of the ensemble {½, ½} is one bit, the maximum allowed by its entropy. A local observer restricted to one qubit sees a very different object.</p>
-<p>Tracing out the second qubit gives the reduced state of the first for both Bell states:</p>
-<div class="eq">ρ<sub>A</sub> = ½(|0⟩⟨0| + |1⟩⟨1|) = I/2.</div>
-<p>The two reduced states are identical, so no measurement on qubit A alone can distinguish which Bell state was prepared. The Holevo information χ = S(ρ<sub>A</sub>) − Σ<sub>i</sub> p<sub>i</sub> S(ρ<sub>A</sub><sup>i</sup>) is zero, since every conditional state is maximally mixed and their average is too. The two bits of correlation that make the Bell states orthogonal are entirely nonlocal; each local marginal carries none of the label.</p>
-<p>Now let the subregion grow. If the observer can access both qubits jointly, the global Holevo information returns to one bit. There is no gradual transition: a subregion holding only one qubit detects nothing, while access to the whole pair makes the label fully available. For a larger system, the same question asks how much of an ensemble of global states is visible to a region, and the answer is governed by the entanglement structure at the region&#x27;s boundary rather than by the region&#x27;s volume.</p>
-<p>That distinction matters when one asks whether gravitational microstates can be distinguished by an outside observer. A black hole&#x27;s horizon acts like a boundary that hides the interior; an observer who only sees the exterior has access to a reduced description, and states that differ only in interior rearrangements may have identical exterior reductions, exactly as the two Bell states have identical local marginals. The analogy is structural, and it should be pressed cautiously: gravity is not a fixed finite-dimensional quantum system, the ensemble and its probabilities are not given in advance, and the boundary of a region in quantum gravity is not a tensor-factor cut of a known Hilbert space. Treating the horizon as a literal qubit would overstate the comparison.</p>
-<p>What survives the caution is the lesson about access. Orthogonality is a global fact; distinguishability is a regional one. A question about whether two microstates can be told apart has no answer until one specifies who is measuring and what they can reach, and the Holevo information makes that dependence quantitative: it measures how much of the ensemble&#x27;s label survives projection onto the observer&#x27;s algebra, and it vanishes whenever the ensemble&#x27;s reductions coincide.</p>
+<h1>Where Is a Quantum Bit Hidden?</h1>
+<div><p><em>How Much of an Ensemble Can a Subregion Distinguish?</em></p>
+<p>I send Alice and Bob a message. Alice’s notebook reads <strong>+ − − + −</strong>. Bob’s reads <strong>+ + − − +</strong>. Neither can make anything of it. Put the notebooks side by side and mark a zero wherever the signs agree, a one wherever they differ. The message is <strong>01011</strong>.</p>
+<p>There is a perfectly classical way to arrange this trick. Toss a coin for Alice and give Bob the same result for zero, the opposite result for one. The interesting question comes when I give them quantum systems instead of marks on paper. Could Alice, by some ingenious choice of measurement, get the message without Bob?</p>
+<h2>A sign between two possibilities</h2>
+<p>For each letter I prepare one of two Bell states with equal probability. Alice gets the first qubit, Bob the second.</p>
+<div class="eq">|Φ⁺⟩ = (|00⟩ + |11⟩)/√2<br>|Φ⁻⟩ = (|00⟩ − |11⟩)/√2</div>
+<p>I use Φ⁺ for zero and Φ⁻ for one. The sign is a relative phase. Flip the sign of the entire state and nothing observable changes. Flip the sign of just the second term and the two states have zero overlap. A suitably chosen measurement can tell them apart with certainty.</p>
+<p>The obvious measurement fails. Read both qubits in the computational basis and you get 00 or 11 with equal probabilities for either letter. Even putting the notebooks together will not help if those are the numbers they wrote down.</p>
+<p>Instead, have each observer measure in the X basis, whose two vectors are |+⟩ = (|0⟩ + |1⟩)/√2 and |−⟩ = (|0⟩ − |1⟩)/√2. Expand our two states in that basis and watch which terms cancel.</p>
+<div class="eq">|Φ⁺⟩ = (|++⟩ + |−−⟩)/√2<br>|Φ⁻⟩ = (|+−⟩ + |−+⟩)/√2</div>
+<figure style="margin:2em 0">
+<svg viewBox="0 0 480 278" role="img" aria-label="X measurements of Phi plus yield plus plus or minus minus. Phi minus gives plus minus or minus plus. Each allowed outcome has probability one half." style="width:100%;display:block;background:#f8efdc" font-family="Georgia,serif" text-anchor="middle" fill="#183936" font-size="19">
+<defs><pattern id="ink" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<g id="grid"><path d="M-74 85H74V233H-74Z M0 85V233 M-74 159H74" stroke="#183936" fill="none"/><text x="-37" y="76">+</text><text x="37" y="76">−</text><text x="-89" y="128">+</text><text x="-89" y="204">−</text><text y="55" font-size="15">Bob</text><text transform="translate(-105 159) rotate(-90)" font-size="15">Alice</text></g>
+<g id="coin"><circle r="30"/><circle r="30" fill="url(#ink)"/><circle r="26" fill="none" stroke="#f8efdc"/><text y="8" fill="white" font-size="25">½</text></g></defs>
+<g transform="translate(128 0)"><text y="30">Φ⁺</text><use href="#grid"/><g fill="#24695c"><use href="#coin" x="-37" y="122"/><use href="#coin" x="37" y="196"/></g><text y="261">Same signs · 0</text></g>
+<g transform="translate(362 0)"><text y="30">Φ⁻</text><use href="#grid"/><g fill="#ad4926"><use href="#coin" x="37" y="122"/><use href="#coin" x="-37" y="196"/></g><text y="261">Opposite signs · 1</text></g>
+</svg>
+<figcaption style="font:14px/1.6 system-ui;margin-top:10px">Each occupied square carries half the probability. Add across any row or down any column and you get the same answer in both panels. Only the pairing changes.</figcaption>
+</figure>
+<p>Now we have the notebooks. The qubits never need to meet again. Two local measurements and a classical conversation suffice. Until that conversation takes place, Alice has no way of knowing whether Bob saw the same sign.</p>
+<h2>Could Alice choose a cleverer measurement?</h2>
+<p>Write out the density matrix of either pair. The sign occurs only in the cross terms |00⟩⟨11| and its adjoint. Tracing over Bob multiplies the first by ⟨1|0⟩ and the second by ⟨0|1⟩. Both vanish. What Alice holds in either case is</p>
+<div class="eq">ρ<sub>A</sub>⁺ = ρ<sub>A</sub>⁻ = 𝟙/2.</div>
+<p>For every possible measurement outcome with effect E, the probability is Tr(Eρ<sub>A</sub>). Equal density matrices give equal probabilities for every E. That settles all of Alice’s possible experiments at once, including any she might invent tomorrow.</p>
+<h2>How much of the label survives?</h2>
+<p>Suppose I have a whole ensemble of preparations indexed by i, chosen with probabilities p<sub>i</sub>. Let R be the region you control, and let ρ<sub>R</sub><sup>i</sup> be what you receive when I pick i. Average those states to get ρ̄<sub>R</sub>. With logarithms to base two, the Holevo information in bits is</p>
+<div class="eq" style="white-space:normal">χ(R) = S(ρ̄<sub>R</sub>) − ∑<sub>i</sub> p<sub>i</sub> S(ρ<sub>R</sub><sup>i</sup>).</div>
+<p>Imagine being told the label after receiving the system. The first term is the entropy before you hear it. The second is the average entropy once you know it. Their difference bounds the classical information about the label obtainable from a measurement. For general ensembles the best measurement can fall short of this bound.</p>
+<p><strong>Alice alone.</strong> The average state has entropy one. Each conditional state also has entropy one. Hence χ(A) = 1 − 1 = 0. Bob gets exactly the same answer.</p>
+<p><strong>The pair.</strong> Each conditional state is pure. In the average, the opposite cross terms cancel, leaving an equal mixture of |00⟩ and |11⟩. Hence χ(AB) = 1 − 0 = 1. Our notebook protocol attains the bound.</p>
+<p>There is a small trap in the title. We hid <em>one classical bit</em> in two qubits. An arbitrary unknown qubit is a harder thing to hide. Try encoding it as α|Φ⁺⟩ + β|Φ⁻⟩. Put α = β = 1/√2 and the state becomes |00⟩. Change β to −1/√2 and it becomes |11⟩. Alice can tell those two preparations apart perfectly. Our trick conceals the choice of Bell sign while leaking information about superpositions of those choices.</p>
+<h2>From two notebooks to a piece of space</h2>
+<p>Give Alice a larger region and she can always ignore the extra degrees of freedom. Correspondingly, the Holevo information cannot decrease under inclusion of regions. How fast it grows depends on the encoding. Had I used |00⟩ and |11⟩ as my original alphabet, Alice would already have the full bit. Same geometry, same number of qubits, different answer.</p>
+<p>This is what interests me about black hole microstates. In a holographic description one can specify an ensemble of boundary states representing the hole, choose a boundary interval and compare the entropy of the mixture on that interval with the mean entropy of its members. The difference asks how much of the microstate label is available there. Enlarge the interval and repeat.</p>
+<p>The <a href="../two-competing-entropy-curves-and-an-island/">Page curve</a> follows an entropy as radiation accumulates. Here we need two entropies at every step. A notebook full of perfectly random signs has plenty of entropy. Whether it contains any of my message depends on which other notebook you can open.</p>
+<p><small>Further reading</small><br><a href="https://arxiv.org/abs/1705.07943">Bao and Ooguri, On Distinguishability of Black Hole Microstates</a></p>
 </div>
 <footer><a href="../../?topic=Quantum%20information#archive">More on Quantum information →</a></footer>
 </main></body></html>

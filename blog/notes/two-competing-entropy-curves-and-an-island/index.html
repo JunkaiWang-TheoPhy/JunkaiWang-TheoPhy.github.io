@@ -1,20 +1,50 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Two competing entropy curves and an island · Research Notes</title>
+<title>Where Does the Information Go in a Black Hole? · Research Notes</title>
 <link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
 <body><main class="paper">
 <nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
 <p class="meta">Gravity &amp; spacetime　/　Black holes</p>
 <img class="plate-art" src="../../art/horizon-disc.webp" alt="">
-<h1>Two competing entropy curves and an island</h1>
+<h1>Where Does the Information Go in a Black Hole?</h1>
 <div>
-<p>Track the entropy of radiation collected far from an evaporating black hole. Suppose the semiclassical answer without an island rises approximately linearly, S₀(t) = at. A second candidate includes an interior region I along with the radiation R.</p>
-<p>In units with ℏ = 1 the generalized entropy assigned to this candidate is</p>
-<div class="eq">Sgen(I) = Area(∂I)/(4G) + Smatter(R ∪ I).</div>
-<p>The union matters. A Hawking quantum in R and its partner in I can be nearly pure together even when either one has substantial entropy by itself. Including the partner can lower the matter contribution. The surface carries a cost, however, and early in evaporation that cost may be large.</p>
-<p>For a toy estimate suppose the second extremized candidate is S₁(t) = S* − bt with a and b positive. The two straight lines meet at t = S*/(a + b). With S* = 120 entropy units and rates 2 and 1 per unit time, the switch occurs at t = 40, when both candidates equal 80.</p>
-<p>Taking the smaller value produces a rising branch followed by a falling one. Changing either rate moves the turnover. This simple graph explains why the transition can occur before the area term becomes small.</p>
-<p>The difficult step in a gravitational calculation precedes the graph. One has to find the candidate surfaces by extremizing generalized entropy and check which saddles are admissible. Two straight lines cannot establish that an island exists.</p>
+<p>Imagine a collector with an absurdly good memory. Every quantum that escapes from an evaporating black hole goes into a quantum memory on her desk. She never measures what she collects. She simply gives each arrival a new slot.</p>
+<p>One afternoon she adds a quantum and the entropy of the collection <em>falls</em>. What could the newcomer possibly know about the contents of her desk?</p>
+<h2>One more quantum, one bit less</h2>
+<p>Try it with two slots. Put half of a Bell pair in the first. Its state is maximally mixed, with one bit of entropy. Now put its partner in the second. The pair is in a definite pure state. The entropy of the two slots together is zero.</p>
+<p>Call the early radiation R and the newcomer B. The change in the collector’s entropy is the quantum conditional entropy</p>
+<div class="eq">S(B|R) = S(RB) − S(R).</div>
+<p>For our pair it is minus one bit. That minus sign is what I want to see in a theory of evaporation. A late quantum can look perfectly thermal on its own and still reduce the uncertainty of the whole collection.</p>
+<h2>The partner on the wrong side</h2>
+<p>Hawking’s calculation gives us a reason to worry about where that partner is. In the simplest picture, a newly emitted mode is entangled with a partner behind the horizon. Trace over the interior and the outgoing mode looks thermal. If each fresh pair is independent of the earlier pairs, the collector’s entropy keeps rising.</p>
+<p>Start instead with a collapsing star in a pure state. Suppose evaporation is unitary and complete, with no remnant or other system left to purify the radiation. The final collection must be pure. Its entropy starts at zero and ends at zero. Somewhere the slope must change sign.</p>
+<p>Page’s insight gives a sense of when. In a typical pure state of two large systems, the smaller one is nearly maximally mixed. Early on, the radiation is the smaller system. Late on, the remaining hole has fewer available states. The two entropies agree by purity, so the shrinking capacity of the hole eventually limits the entropy of the radiation. The resulting rise and fall is the Page curve. Its precise shape depends on the dynamics.</p>
+<h2>Which region belongs in the calculation?</h2>
+<p>In models where a gravitating region radiates into a bath without gravity, one can ask for the entropy of a specified part R of that bath. Keep the collector’s desk exactly where it is. In the gravitational calculation, allow an additional region I, an <em>island</em>, to enter the matter entropy.</p>
+<p>In units with ℏ = 1, using natural logarithms for the gravitational formula, each candidate has a generalized entropy</p>
+<div class="eq" style="white-space:normal">S<sub>gen</sub>(I) = Area(∂I)/(4G<sub>N</sub>) + S<sub>matter</sub>(R ∪ I).</div>
+<p>First vary the island boundary until this sum is stationary. Then compare the admissible stationary answers with one another and with the empty island. At leading semiclassical order the smallest value gives S(R). The order matters. Picking a patch of interior by hand simply because it contains the right partners would make the calculation far too easy.</p>
+<p>The union in the formula does the work we saw in the two slots. If the island includes the partners of many outgoing modes, those pairs can contribute very little to the entropy of the union. There is a price for including them, the area of the island boundary in gravitational units. Early in evaporation that price can be enormous.</p>
+<figure style="margin:2em 0">
+<svg viewBox="0 0 480 310" role="img" aria-label="Entropy versus time. The rising and falling candidates meet at time 40 and entropy 80. The bold lower branch is the Page curve." style="display:block;width:100%;background:#f8efdc;color:#183936" fill="currentColor" font-family="Georgia,serif" font-size="17">
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0V6" stroke="#287362" opacity=".45" stroke-width="2"/></pattern></defs>
+<path d="M55 250L183 122L439 250Z" fill="url(#hatch)"/>
+<path d="M55 37V250H454" stroke="currentColor" fill="none"/>
+<path d="M55 122H183V250" fill="none" stroke="#74654e" stroke-dasharray="3 4"/>
+<g stroke-width="3" stroke-dasharray="6 5"><path d="M55 58L183 122" stroke="#246d60"/><path d="M183 122L262 43" stroke="#b04b25"/></g>
+<path d="M55 250L183 122" stroke="#b04b25" stroke-width="5"/><path d="M183 122L439 250" stroke="#246d60" stroke-width="5"/>
+<circle cx="183" cy="122" r="6"/><text x="16" y="63">120</text><text x="25" y="128">80</text><text x="49" y="272">0</text><text x="173" y="272">40</text><text x="421" y="272">120</text>
+<text x="55" y="25">Entropy</text><text x="391" y="296">Time</text><text x="272" y="50" fill="#a74321">No island</text><text x="312" y="163" fill="#226152">Island</text><text x="198" y="115">Page time</text>
+</svg>
+<figcaption style="font:14px/1.6 system-ui;margin-top:10px">The solid line follows the smaller of two candidate entropies. Dashed segments show the losing alternatives. The scales here are illustrative.</figcaption>
+</figure>
+<p>Take two already extremized answers, 2t and 120 − t. At t = 30 the empty island wins, 60 against 90. At t = 40 the answers coincide at 80. By t = 50 the island wins, 70 against 100. In those last ten units of time the collector acquired more radiation and lost ten units of entropy. The area cost was still substantial when the switch occurred.</p>
+<p>The drawing assumes that both candidates exist. Finding the surfaces and establishing which gravitational contributions to include is the difficult part. A more careful calculation can also smooth the sharp corner in the drawing.</p>
+<h2>What can the collector read?</h2>
+<p>No particle had to travel outwards through the horizon when the curves crossed. In the island description, part of the interior can be encoded in the radiation. Counting that interior as an additional independent copy of the same quantum information would double count it.</p>
+<p>Give the collector a harder assignment. Yesterday I dropped one of two possible messages into the hole. Which one? A Page curve alone supplies neither the measurement she should perform nor a guarantee that she can implement it before the stars burn out. Even two pure states, each with entropy zero, could be identical or perfectly distinguishable.</p>
+<p>To ask how much of my message she can read, we need a family of possible preparations and a specification of what she can reach. We can do the whole calculation <a href="../how-much-of-an-ensemble-can-a-subregion-distinguish/">with two qubits on her desk</a>.</p>
+<p><small>Further reading</small><br><a href="https://arxiv.org/abs/hep-th/9305007">Don Page, Average Entropy of a Subsystem</a><br><a href="https://arxiv.org/abs/2006.06872">Almheiri et al., The entropy of Hawking radiation</a></p>
 </div>
 <footer><a href="../../?topic=Black%20holes#archive">More on Black holes →</a></footer>
 </main></body></html>
