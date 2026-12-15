@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page.title | escape }}</title>
 <link rel="stylesheet" href="{{ '/assets/css/reading-scale.css' | relative_url }}">
-<style>body > p:first-child { margin-top: 0; }</style>
+<link rel="stylesheet" href="{{ '/blog/journal.css' | relative_url }}">
 </head>
 <body>
-{{ content }}
+<main class="paper">
+<nav><a href="{{ '/blog/' | relative_url }}">← Research Notes</a><time>{{ page.date | date: "%Y-%m-%d" }}</time></nav>
+<p class="meta">Research practice　/　Methods</p>
+<img class="plate-art" src="{{ '/blog/art/notebook.webp' | relative_url }}" alt="">
+<h1>{{ page.title | escape }}</h1>
+<div>{{ content }}</div>
+<footer><a href="{{ '/blog/' | relative_url }}?topic=Methods">More on methods →</a></footer>
+</main>
 </body>
 </html>

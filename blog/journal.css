@@ -49,3 +49,7 @@ article h2{font-size:25px}#archive>h2{font-size:34px}nav span{font-size:9px;text
 nav{font-size:12px}nav a{white-space:nowrap}.paper{font-size:17px}
 }
 .guide{color:var(--muted);margin:-8px 0 20px}
+
+.paper .plate-art{float:right;width:30%;margin:1.3rem 0 1.2rem 1.8rem;aspect-ratio:1.53;object-fit:cover}
+.paper h1+*,.translation .body{clear:both}
+@media(max-width:620px){.paper .plate-art{float:none;display:block;width:100%;aspect-ratio:2.6;margin:1.2rem 0}}

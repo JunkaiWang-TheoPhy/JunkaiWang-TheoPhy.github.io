@@ -91,23 +91,3 @@ addEventListener('resize',loadNearEnd);
 addEventListener('pageshow',()=>{if(history.state?.limit>limit){limit=history.state.limit;show()}});
 
 loadNearEnd();
-
-// A precessing elliptical orbit sampled at successive angular offsets.
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
-function orbit(){
- const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(3,devicePixelRatio*canvas.getBoundingClientRect().width/w);
- canvas.width=w*d;canvas.height=h*d;
- ctx.setTransform(d,0,0,d,w*d/2,h*d/2);
- const scale=Math.min(w/480,h/315);
- ctx.scale(scale,scale);ctx.rotate(-.34);
- for(let i=0;i<48;i++){
-  const a=i*Math.PI/48;
-  ctx.strokeStyle=i%6?'#2a655a66':'#133f38ab';ctx.lineWidth=.83;
-  ctx.save();ctx.scale(1,.65);ctx.beginPath();ctx.ellipse(0,0,206,49,a,0,Math.PI*2);ctx.stroke();ctx.restore();
- }
- ctx.fillStyle='#b85830';
- for(const [x,y,r] of [[0,0,14],[186,0,5],[-108,71,3],[-54,-103,3]]){
-  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
- }
-}
-new ResizeObserver(orbit).observe(canvas);
