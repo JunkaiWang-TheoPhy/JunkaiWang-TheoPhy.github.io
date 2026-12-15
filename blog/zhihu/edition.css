@@ -1,0 +1,30 @@
+.translation{max-width:760px}
+.translation .mast{display:block;padding:2.5rem 0 1.25rem;border-bottom:1px solid var(--line);margin-bottom:2.1rem}
+.translation h1{font-size:clamp(32px,4vw,50px);line-height:1.1;margin:.5em 0}
+.translation h2,.translation h3{font:normal 1.55em/1.23 Georgia,serif;letter-spacing:-.025em;margin:1.65em 0 .55em}
+.translation h3{font-size:1.28em}
+.translation .source,.translation .meta{font:13px/1.6 system-ui,sans-serif;letter-spacing:.03em;margin:0}
+.translation a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.translation .body p{margin:0 0 1.18em}
+.translation .body p:empty{display:none}
+.translation blockquote{border-left:2px solid #99afa1;padding-left:1.2em;margin:1.25em 0;color:#42524c}
+.translation img{display:block;max-width:100%;height:auto;margin:auto}
+.translation figure{margin:2em auto;max-width:100%}
+.translation figcaption,.translation .plate,.translation .assets{font:14px/1.65 system-ui,sans-serif;color:#455b56;margin:.65em 0 1.6em}
+.translation .plate{font:17px/1.7 Georgia,serif;padding:1em;border-block:1px solid var(--line)}
+.translation hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.translation .formula,.translation .tex-source{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;overflow-wrap:normal;padding:.16em .05em}
+.translation .katex{font-size:1.06em}
+.translation .formula:has(.katex-display){display:block}
+.translation .katex-display{margin:.6em 0}
+.translation .formula svg{max-width:none}
+.translation .tex-source{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.translation sup a{font:12px system-ui;text-decoration:none}
+.translation ol,.translation ul{padding-left:1.6em}
+.translation .refs{font:15px/1.7 system-ui,sans-serif}
+.translation .refs li{margin:.65em 0;scroll-margin:2rem}
+.translation :target{background:#f3efda}
+.translation .assets a{display:inline-block;margin-right:1em}
+.translation nav{flex-wrap:wrap}
+.translation .body{min-width:0}
+@media(max-width:580px){.translation .mast{display:block;padding-top:1.65rem}.translation .body{font-size:17px}}

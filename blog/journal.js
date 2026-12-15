@@ -32,7 +32,7 @@ function refresh(append=false){
  for(const card of cards){
   const d=card.dataset;
   const match=(!field||d.field===field)&&(!topic.value||d.topic===topic.value)&&(!year.value||dateOf(card)===year.value)
-   &&(!kind.value||(kind.value==='local'?!d.kind.startsWith('Zhihu'):kind.value===d.kind))
+   &&(!kind.value||kind.value===d.kind)
    &&words.every(w=>card.textContent.toLowerCase().includes(w));
   card.hidden=!match||++count>limit;
  }
