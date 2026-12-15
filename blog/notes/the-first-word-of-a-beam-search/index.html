@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The first word of a beam search · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-16</time></nav>
+<p class="meta">Artificial intelligence　/　AI systems</p>
+<img class="plate-art" src="../../art/falcon.webp" alt="">
+<h1>The first word of a beam search</h1>
+<div>
+<p>Consider a toy language with three possible complete sentences, all two tokens long. Their probabilities are 0.36 for “snow falls”, 0.24 for “snow melts” and 0.40 for “rain stops”.</p>
+<p>The first token “snow” has probability 0.60. A greedy decoder takes it, then picks “falls” with conditional probability 0.60. The resulting sentence has probability 0.36.</p>
+<p>A beam of width two keeps both weather forecasts alive. After the second step it can compare all three completed paths, and “rain stops” wins. A sampling decoder has a different job. Over many draws it should still begin with “snow” about six times in ten.</p>
+<p>Here all paths have the same length and end deterministically. No length penalty or stopping rule is needed to produce the disagreement. The split occurs because several continuations share the same opening word.</p>
+</div>
+<footer><a href="../../?topic=AI%20systems#archive">More on AI systems →</a></footer>
+</main></body></html>

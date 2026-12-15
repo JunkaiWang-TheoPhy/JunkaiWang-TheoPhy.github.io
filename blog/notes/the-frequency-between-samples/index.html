@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The frequency between samples · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-16</time></nav>
+<p class="meta">Artificial intelligence　/　AI for physics</p>
+<img class="plate-art" src="../../art/mountain.webp" alt="">
+<h1>The frequency between samples</h1>
+<div>
+<p>Suppose a camera records one frame per second. Two candidate trajectories are cos(2πt/5) and cos(12πt/5), with t in seconds. At every integer n their arguments differ by 2πn. A training set of a million consecutive frames would give both fits zero error.</p>
+<p>At half a second the first oscillator sits near 0.809. The second sits near −0.809. For this pair, one extra exposure halfway through the first interval settles the matter.</p>
+<p>There is a physical price to choosing the wrong fit. With the mass fixed, a harmonic oscillator has spring constant mω². A factor of six in frequency becomes a factor of 36 in the inferred stiffness.</p>
+<p>Holding out every tenth frame tests the same ambiguity again. To distinguish these two hypotheses, change the exposure time or measure a velocity away from a turning point.</p>
+</div>
+<footer><a href="../../?topic=AI%20for%20physics#archive">More on AI for physics →</a></footer>
+</main></body></html>
