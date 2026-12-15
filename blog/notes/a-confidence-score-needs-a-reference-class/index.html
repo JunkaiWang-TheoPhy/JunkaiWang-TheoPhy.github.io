@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A confidence score needs a reference class · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　Scientific reasoning</p>
+<img class="plate-art" src="../../art/moth.webp" alt="">
+<h1>A confidence score needs a reference class</h1>
+<div>
+<p>A model gives a confidence of 0.9 on a thousand items and gets 720 right. In that bin it is overconfident by 18 percentage points. In another thousand cases it assigns 0.6 and gets 620 right. There it is underconfident by two points.</p>
+<p>Across the two bins its accuracy is 67 percent. Its average confidence is 75 percent. Taking the absolute difference of those two numbers gives eight percentage points. Averaging the absolute errors within the two bins gives ten. The distinction is whether the two errors can cancel.</p>
+<p>Now suppose the same model is allowed to abstain whenever it assigns a confidence below 0.8. Its accuracy on answered questions rises to 72 percent. Coverage falls to half. The retained answers are precisely the ones on which its confidence is most misleading.</p>
+<p>Even this calculation assumes tomorrow’s questions resemble today’s within each bin. A confidence of 0.9 might be well calibrated on routine algebra and wildly optimistic on proofs. Changing the mix of algebra and proofs can change accuracy at the same reported confidence.</p>
+<p>When deciding which solutions need a second reader, I would keep the bin counts, the subject labels and the fraction sent for review. A single average loses the information needed to spend the next hour of checking wisely.</p>
+</div>
+<footer><a href="../../?topic=Scientific%20reasoning#archive">More on Scientific reasoning →</a></footer>
+</main></body></html>

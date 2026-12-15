@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A phase from walking around a rectangle · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Mathematics　/　Algebra &amp; representations</p>
+<img class="plate-art" src="../../art/crystal.webp" alt="">
+<h1>A phase from walking around a rectangle</h1>
+<div>
+<p>Walk a signal through a sequence of translations and modulations; a residual phase appears, fixed by the enclosed area. In the Schrödinger picture, a translation by a shifts a wavefunction, while a modulation by b multiplies it by a phase that grows linearly with position. Both are unitary, both reversible, and each by itself looks like an ordinary symmetry. Composing them in different orders exposes the obstruction.</p>
+<p>Define Tₐψ(x) = ψ(x − a) and M<sub>bψ</sub>(x) = e<sup>2πibx</sup>ψ(x), assuming ψ is smooth and rapidly decaying so every product makes sense. Shifting first and modulating next gives M<sub>bT</sub>ₐψ(x) = e<sup>2πibx</sup>ψ(x − a). Reversing the order gives TₐM<sub>bψ</sub>(x) = e<sup>2πib(x − a)</sup>ψ(x − a). Their ratio is a scalar depending only on the two parameters.</p>
+<p>M<sub>bT</sub>ₐ = e<sup>2πiab</sup> TₐM<sub>b</sub></p>
+<p>The exponent is the essential datum. A concrete case makes it visible: take a = 1 and b = 1/2, so 2πiab = π. The two composite operators then differ by a factor of −1 on every function. No state escapes this sign. It is a property of the pair of generators, not of any particular waveform.</p>
+<p>Now draw the four-step path: translate by a, modulate by b, translate back by −a, modulate back by −b. Each step is unitary, and the closed loop returns every vector to itself up to the same factor e<sup>2πiab</sup>. The product ab is exactly the signed area of the rectangle traced in the plane whose axes carry translation and modulation. Doubling the height doubles that area and squares the phase; halving it takes a square root. The phase therefore records geometry, with the parallelogram in the parameter plane acting as the bookkeeper.</p>
+<p>This is the central extension in miniature. One may add a third operator Z that commutes with everything and equals e<sup>2πi</sup> times the identity, which is just the identity, or more usefully keep the phase as a formal central coordinate. Lifting translations and modulations into a larger group multiplies pairs as (a, b; θ)(a′, b′, θ′) = (a + a′, b + b′; θ + θ′ + ab′ − a′b), with the last term measuring the signed area swept between the two increments and θ taken modulo 1. The commutator of two lifts picks up the central part. The extension is nontrivial because no consistent choice of phases can remove it: if it could, alternating TₐM<sub>b</sub> and M<sub>bT</sub>ₐ around a large rectangle would force e<sup>2πinab</sup> to equal 1 for every integer n.</p>
+<p>The assumption that matters is that a and b are real and that the operators act on functions of a single real variable; then the exponent is unambiguous. Change the conventions, such as absorbing 2π into either symbol, and the numerical factor moves, while the area phase itself remains. What survives every convention is that a loop with nonzero area acquires a definite rotation of phase, and no rearrangement of generators can make that rotation vanish. The rectangle is the simplest witness: its boundary is closed, its interior is not empty, and the accumulated phase is the area it encloses.</p>
+</div>
+<footer><a href="../../?topic=Algebra%20%26%20representations#archive">More on Algebra &amp; representations →</a></footer>
+</main></body></html>

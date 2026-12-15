@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens to a semiclassical wave at a turning point? · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Quantum &amp; many-body　/　Quantum mechanics</p>
+<img class="plate-art" src="../../art/ripples.webp" alt="">
+<h1>What happens to a semiclassical wave at a turning point?</h1>
+<div>
+<p>Send a quantum particle toward a wall it cannot climb and watch the de Broglie wavelength stretch. In the classically allowed region with potential V(x) = Fx and energy E, the local momentum is p(x) = √(2m(E − Fx)), and the WKB wavefunction has amplitude proportional to 1/√p. That factor is not arbitrary: it enforces conservation of probability flux, since the probability current is p/m times |ψ|², so a constant current forces |ψ|² ∝ 1/p. As the particle nears the turning point x<sub>t</sub> = E/F, p → 0, the amplitude diverges, and the wavelength 2πħ/p grows without bound.</p>
+<p>The failure has a definite scale. The standard WKB condition is that the change in the reduced wavelength over one wavelength is small, roughly |dλ̄/dx| ≪ 1 where λ̄ = ħ/p. Differentiating p² = 2m(E − Fx) gives 2p dp/dx = −2mF, so dp/dx = −mF/p and</p>
+<div class="eq">|dλ̄/dx| = ħ m F / p³.</div>
+<p>Setting this to one and using E − Fx ≈ F(x<sub>t</sub> − x) near the turning point gives the characteristic length</p>
+<div class="eq">ℓ = (ħ²/(2mF))<sup>1/3</sup>.</div>
+<p>For |x − x<sub>t</sub>| ≫ ℓ the WKB condition holds and the wave is a slowly modulating plane wave. Within a distance of order ℓ the approximation visibly deteriorates, and the amplitude grows only until a different description takes over.</p>
+<p>Near x<sub>t</sub> the potential term linearizes and drops out of the Schrödinger equation in a scaled coordinate. With y = (x<sub>t</sub> − x)/ℓ, the equation d²ψ/dx² + (2m/ħ²)(E − Fx)ψ = 0 becomes</p>
+<div class="eq">d²ψ/dy² − y ψ = 0.</div>
+<p>This is the Airy equation, the simplest differential equation with a simple turning point. Its solutions are Airy functions: one oscillates for y &gt; 0 and decays exponentially for y &lt; 0. That exponential tail is the physical content of the wall: a particle with energy E still has a nonzero amplitude to penetrate into the forbidden region, a purely quantum effect the diverging WKB amplitude cannot represent.</p>
+<p>The natural meeting place between WKB and Airy is a matching zone. In the oscillatory region y ≫ 1 the Airy function has the asymptotic form sin(2/3 y<sup>3/2</sup> + π/4), which fixes the phase of the WKB wave at the turning point; in the forbidden region the same solution decays as e^(−2/3 y<sup>3/2</sup>). The π/4 phase shift is the hallmark of a turning point; the same quarter-wave phase shift appears in total internal reflection at a sharp boundary, where the reflected amplitude acquires a phase of π/4.</p>
+<p>A linear potential therefore turns the semiclassical question into a boundary-layer problem. The WKB amplitude grows as (x<sub>t</sub> − x)<sup>−1/4</sup>, the approximation fails once the wavelength becomes comparable to the distance over which the momentum changes, and that length is fixed by ħ, m, and F alone. On scales larger than ℓ the wave is semiclassical; on scales smaller, a uniform approximation built from Airy functions replaces it and keeps the physics honest through the turning point.</p>
+</div>
+<footer><a href="../../?topic=Quantum%20mechanics#archive">More on Quantum mechanics →</a></footer>
+</main></body></html>

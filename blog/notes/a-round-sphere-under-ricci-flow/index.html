@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A round sphere under Ricci flow · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Mathematics　/　Geometry &amp; topology</p>
+<img class="plate-art" src="../../art/torus.webp" alt="">
+<h1>A round sphere under Ricci flow</h1>
+<div>
+<p>The Ricci tensor of a round sphere points along the sphere&#x27;s own directions, so its Ricci flow equation ∂gᵢⱼ/∂t = −2Rᵢⱼ becomes an equation for radius alone. Write the metric as g = a(t)²gₛ, with gₛ the unit round metric and a(t) the radius. For dimension n and sectional curvature 1/a², the Ricci tensor is (n − 1)/a² times the metric. Then ∂gᵢⱼ/∂t = 2a ȧ gₛ, while −2Rᵢⱼ = −2(n − 1)a²(1/a²)gᵢⱼ = −2(n − 1)gᵢⱼ. This yields</p>
+<p>da/dt = −(n − 1)/a.</p>
+<p>Integration gives a(t)² = a(0)² − 2(n − 1)t. For a unit circle, n = 1, the flow is trivial; for n = 2 the radius vanishes at t = a(0)²/2. Behind this modest formula is a family of increasingly curved spheres, which shrink faster as the curvature rises.</p>
+<p>Unnormalized Ricci flow preserves size information: total volume changes as a(t)ⁿ. If V(0) = 1 and n = 3, then a(t)² = 1 − 4t and V(t) = (1 − 4t)<sup>3/2</sup>. The volume reaches zero at t = 1/4, and the curvature, proportional to 1/a² = 1/(1 − 4t), becomes unbounded at the same time. This is a finite-time singularity; the geometric quantity that blows up first is the curvature, not merely the radius.</p>
+<p>A normalized flow removes the shrinking by rescaling the metric at each time, usually to hold volume fixed. Dividing by V(t)<sup>2/n</sup> changes the definition of time and the scale factor but not the shape: the unit sphere stays round. Under such normalization the curvature is rescaled too, so finite-time blowup is replaced by a stationary round sphere of fixed volume. The original flow therefore distinguishes convergence of shape from preservation of scale.</p>
+<p>The calculation assumes rotational symmetry and the standard Ricci flow equation. No smoothness issues arise until the curvature blows up, and exact roundness rules out collapse to a simpler shape. Other manifolds may evolve through changing shape before singularity; the sphere shows that scaling and normalization are distinct choices with distinct behavior, even when shape never changes at all.</p>
+</div>
+<footer><a href="../../?topic=Geometry%20%26%20topology#archive">More on Geometry &amp; topology →</a></footer>
+</main></body></html>

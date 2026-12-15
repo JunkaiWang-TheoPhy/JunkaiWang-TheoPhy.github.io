@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A differentiable simulator still chooses a discretization · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　AI for physics</p>
+<img class="plate-art" src="../../art/mountain.webp" alt="">
+<h1>A differentiable simulator still chooses a discretization</h1>
+<div>
+<p>A differentiable simulator is usually presented as the thing that removes discretization from inference. Small illustration: exponential decay, dx/dt = −λx, solved between times separated by h with forward Euler. The update is x<sub>n+1</sub> = x<sub>n</sub> − hλx<sub>n</sub> = (1 − hλ)x<sub>n</sub>, so after N steps x<sub>N</sub> = (1 − hλ)<sup>N</sup> x<sub>0</sub>. Differentiating with respect to λ through this code gives</p>
+<div class="eq">∂x<sub>N</sub>/∂λ = −N h (1 − hλ)<sup>N−1</sup> x<sub>0</sub>.</div>
+<p>The exact solution is x(t) = x<sub>0</sub> exp(−λt) with t = Nh, and its true sensitivity is</p>
+<div class="eq">∂x/∂λ = −t x<sub>0</sub> exp(−λt) = −N h x<sub>0</sub> exp(−N h λ).</div>
+<p>The two differ by the ratio of (1 − hλ)<sup>N−1</sup> to exp(−Nhλ). Both are discrete derivatives; one is taken of the algorithm, the other of the differential equation. They agree to first order in h, which is why a small-h check flatters them.</p>
+<p>Take λ = 1, x<sub>0</sub> = 1, and let the interval be t = 1. Split it into N = 4 steps, h = 0.25. Then 1 − hλ = 0.75, and (0.75)³ = 0.421875; the computed sensitivity is −1 × 0.421875 = −0.421875. The exact sensitivity is −1 times exp(−1) ≈ −0.367879. The simulator&#x27;s derivative is about 14.7 percent too large. Running the true dynamics at these parameters, the Euler solution is 0.75⁴ = 0.316406 against exp(−1) ≈ 0.367879, about 14 percent low in the value and higher in the steepness of the parameter dependence.</p>
+<p>The bias is dominated by the first-order term. Since (1 − hλ)<sup>N</sup> ≈ exp(−Nhλ) exp(−Nh²λ²/2), log-error is of order N h² = t h. Halving h halves the log-error; halving N at fixed t just moves the factor to each step. A derivative computed at one grid inherits that grid&#x27;s error with no cancellation, because the exact sensitivity has no reference to the grid at all.</p>
+<p>So the choice of discretization is an assumption, not an implementation detail. Forward Euler is used here because its stability and error are transparent; it is explicit, first-order, unconditional in the sense that it makes no promise about stiffness, and it is not what a careful simulator would use for λ h near one. A higher-order scheme changes the constant, not the fact. In parameter-inference pipelines that fit λ to observations, the mismatched derivative biases the estimate exactly along the direction the residual is most sensitive to, and standard error bars computed from the simulator&#x27;s Jacobian can understate the mismatch because they certify the algorithm rather than the model.</p>
+<p>What to do depends on what is claimed. State the integrator, report its derivative error on a known problem, and cross-check against a finer grid or an analytic sensitivity whenever one exists. For the decay problem, the exact sensitivity is available, so a single line of arithmetic exposes the gap. For more complex models, an adjoint or continuous-time sensitivity avoids grid dependence where the dynamics are smooth and the solver tolerates it. A differentiability claim is about the solver&#x27;s map; whether that map approximates the differential equation well enough to trust its gradient is a numerical premise that belongs in the method description alongside the architecture.</p>
+</div>
+<footer><a href="../../?topic=AI%20for%20physics#archive">More on AI for physics →</a></footer>
+</main></body></html>

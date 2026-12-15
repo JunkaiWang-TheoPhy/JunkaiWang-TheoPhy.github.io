@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promoting a global symmetry to a local one · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Fields &amp; particles　/　Gauge theory</p>
+<img class="plate-art" src="../../art/knot.webp" alt="">
+<h1>Promoting a global symmetry to a local one</h1>
+<div>
+<p>Start with a complex scalar field and a global symmetry: rotating the field by a constant phase leaves the action unchanged. The natural question is what changes when the phase is allowed to depend on position. The answer is a connection, and the clearest version of the argument fixes a sign convention once and follows it through.</p>
+<p>Let the field transform as φ → e<sup>iqα(x)</sup> φ, where q is the charge and α(x) a real function. The derivative transforms with an extra term: ∂_μ φ → e<sup>iqα</sup>(∂_μ φ + i q (∂_μ α) φ). The action contains ∂_μ φ and its conjugate, so the derivative piece alone is no longer invariant. A compensating object is needed.</p>
+<p>Introduce a connection A<sub>μ</sub> and define the covariant derivative D<sub>μ</sub> φ = (∂_μ − i q A<sub>μ</sub>) φ. Under a gauge transformation with A<sub>μ</sub> → A<sub>μ</sub> + ∂_μ α, the covariant derivative transforms exactly as the field does: D<sub>μ</sub> φ → e<sup>iqα</sup> D<sub>μ</sub> φ. The added term from the transformation of A<sub>μ</sub> cancels the derivative of α from the phase of φ. The sign is a convention, but it must be used consistently, and with the choice above the cancellation works.</p>
+<p>What this means physically is that the connection tells the field how to compare phases at nearby points. Without a local rule for transport, &quot;the same phase&quot; at two locations is undefined. The connection supplies that rule, and its transformation law is the statement that the rule changes when the local convention for phase changes.</p>
+<p>A frequent confusion is the status of A<sub>μ</sub>. In some problems it is a background source, a fixed external field that couples to a conserved current; then its value is prescribed, its own dynamics are absent, and the current j<sup>μ</sup> = i q (φ* D<sup>μ</sup> φ − φ (D<sup>μ</sup> φ)*) is what responds. In other problems A<sub>μ</sub> is promoted to a dynamical field, with its own kinetic term, its own conjugate momentum, and its own equations of motion. The transformation law is the same in both cases, but the physics differs sharply: a source probes the current, while a dynamical connection can radiate.</p>
+<p>The distinction matters for counting. Promoting a global symmetry to a local one introduces a new field with two transverse polarizations in four dimensions if the kinetic term is the usual Maxwell form. The global symmetry it gauges is no longer a symmetry acting on states alone but a redundancy of description, and physical states must satisfy a Gauss-type constraint. The conserved charge of the original global symmetry becomes an operator generating a constraint rather than selecting superselection sectors.</p>
+<p>A concrete test separates the two roles. Vary the functional integral with respect to a fixed external A<sub>μ</sub> and one obtains the expectation of the current; vary with respect to a dynamical A<sub>μ</sub> and one obtains the field equations together with the consistency condition that the current is conserved. In the first case the current is measured; in the second it sources the field.</p>
+<p>A local phase rotation forces a connection into the derivative, and that connection is either a knob held by hand or a field with its own life. Which one it is determines whether the theory measures a current or carries a force.</p>
+</div>
+<footer><a href="../../?topic=Gauge%20theory#archive">More on Gauge theory →</a></footer>
+</main></body></html>

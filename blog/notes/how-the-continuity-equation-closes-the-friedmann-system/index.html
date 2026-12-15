@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the continuity equation closes the Friedmann system · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Gravity &amp; spacetime　/　Cosmology</p>
+<img class="plate-art" src="../../art/galaxies.webp" alt="">
+<h1>How the continuity equation closes the Friedmann system</h1>
+<div>
+<p>Take a spatially flat universe filled with one perfect fluid of density ρ and pressure p, described by the Friedmann equation H² = (8πG/3)ρ, where H = ȧ/a is the expansion rate. Local conservation of energy gives ρ̇ + 3H(ρ + p) = 0, the continuity equation. The question is whether that single conservation statement, together with an equation of state, is enough to determine how the fluid dilutes and how the scale factor grows.</p>
+<p>Assume p = wρ with constant w, so ρ̇ + 3H(1 + w)ρ = 0. Since H = ȧ/a, the second term equals 3(1 + w)ρ ȧ/a, and the equation reduces to d ln ρ = −3(1 + w) d ln a. One integration carries the density ratio to a pure power: ρ(a) = ρ₀ (a/a₀)⁻³⁽¹⁺ʷ⁾. All the dynamics of the fluid have been converted into an exponent, and no differential equation in time remains for the matter content.</p>
+<p>Two cases fix the physics. Pressureless dust has w = 0, so ρ ∝ a⁻³, exactly the dilution of a fixed number of particles in an expanding volume. Radiation has w = 1/3, and the exponent becomes −4: the extra factor of a⁻¹ is the redshift of each photon&#x27;s energy as its wavelength stretches. The continuity equation alone produces both laws, and the distinction between them is entirely the value of w.</p>
+<p>Substituting the solution into the Friedmann equation gives (ȧ/a)² ∝ a⁻³⁽¹⁺ʷ⁾. Taking square roots yields ȧ ∝ a^−(1+3w)/2, separable in a: ∫ a^((1+3w)/2) da ∝ t, and the integral is a^((3+3w)/2) up to a constant. Hence a ∝ t^[2/(3 + 3w)]. Dust (w = 0) gives a ∝ t<sup>2/3</sup>, the familiar decelerating power law; radiation (w = 1/3) gives a ∝ t<sup>1/2</sup>. Both obey the simple rule that a smaller exponent means faster initial expansion.</p>
+<p>A quick check on the exponents: writing p = 2/[3(1 + w)] as the power of t, the Friedmann equation requires H² = p²t⁻² and ρ ∝ a⁻³⁽¹⁺ʷ⁾ ∝ t⁻³⁽¹⁺ʷ⁾p. Equating the two time powers demands 2 = 3(1 + w)·2/[3(1 + w)], which holds identically. The consistency is exact, and it confirms that energy conservation plus one equation of state has fully closed the system.</p>
+<p>The closure is complete only under the assumptions made: spatial flatness, a single fluid, constant w, and no other source of stress-energy. Relax any one and a new input is needed—curvature introduces a term, multiple fluids require separate continuity equations coupled only through H, and varying w adds structure the conservation law cannot supply. Within those assumptions, the circle closes exactly, and the exponents of a(t) trace back to nothing more than the exponent of 1 + w in a single conservation statement.</p>
+</div>
+<footer><a href="../../?topic=Cosmology#archive">More on Cosmology →</a></footer>
+</main></body></html>

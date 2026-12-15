@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing acceleration in polar coordinates · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Classical physics　/　Classical mechanics</p>
+<img class="plate-art" src="../../art/pendulum.webp" alt="">
+<h1>The missing acceleration in polar coordinates</h1>
+<div>
+<p>Write down the acceleration of a particle in polar coordinates and a term often goes missing. Use the moving unit vectors e<sub>r</sub> = (cos θ, sin θ) and e<sub>θ</sub> = (−sin θ, cos θ). Their derivatives are purely tangential:</p>
+<div class="eq">de<sub>r</sub>/dt = θ̇ e<sub>θ</sub>,  de<sub>θ</sub>/dt = −θ̇ e<sub>r</sub>.</div>
+<p>This is the only fact needed. The position is r = r e<sub>r</sub>, so differentiating once gives the velocity.</p>
+<div class="eq">dr/dt = ṙ e<sub>r</sub> + r θ̇ e<sub>θ</sub>.</div>
+<p>Differentiating again, each product produces a derivative of a basis vector as well as of its scalar coefficient. The e<sub>r</sub> component collects r̈ from the first term and −r θ̇² from r θ̇ e<sub>θ</sub> via de<sub>θ</sub>/dt; the e<sub>θ</sub> component collects 2ṙθ̇ + rθ̈ from differentiating r θ̇ and the ṙθ̇ from ṙ de<sub>r</sub>/dt. The result is</p>
+<div class="eq">d²r/dt² = (r̈ − rθ̇²) e<sub>r</sub> + (rθ̈ + 2ṙθ̇) e<sub>θ</sub>.</div>
+<p>The radial acceleration has not only r̈ but the centripetal term −rθ̇², and the tangential acceleration has not only rθ̈ but the Coriolis-like term 2ṙθ̇. Dropping either leaves an account that contradicts a circle at constant speed, where r̈ = 0 and θ̈ = 0 yet the particle is clearly accelerating inward.</p>
+<p>The same two terms reappear from the metric, by a route that makes clear why they are geometric rather than bookkeeping artifacts. In plane polar coordinates the line element is ds² = dr² + r² dθ², so the metric components are g<sub>rr</sub> = 1, g<sub>θθ</sub> = r², and the inverse is g<sup>rr</sup> = 1, g<sup>θθ</sup> = 1/r². The geodesic equation uses the Christoffel symbols Γ<sup>i<sub>jk</sub></sup> = ½ g<sup>il</sup>(∂_j g<sub>kl</sub> + ∂_k g<sub>jl</sub> − ∂_l g<sub>jk</sub>). Since the metric depends on r through r², the nonzero symbols are Γ<sup>r<sub>θθ</sub></sup> = −r and Γ<sup>θ<sub>rθ</sub></sup> = Γ<sup>θ<sub>θr</sub></sup> = 1/r; all others vanish.</p>
+<p>Substituting into the geodesic equation r̈^i + Γ<sup>i<sub>jk</sub></sup> ṙ<sup>j</sup> ṙ<sup>k</sup> = 0 yields the acceleration components. For the radial equation: r̈ + Γ<sup>r<sub>θθ</sub></sup> θ̇² = r̈ − rθ̇² = 0. For the angular equation: θ̈ + 2Γ<sup>θ<sub>rθ</sub></sup> ṙθ̇ = θ̈ + 2(1/r)ṙθ̇ = 0, and multiplying by r gives rθ̈ + 2ṙθ̇ = 0. Exactly the moving-basis expressions reappear, now as the statement that a free particle moves on a straight line in the plane while its polar coordinates trace a curve.</p>
+<p>The two derivations illuminate different things. Differentiating the basis shows the terms are kinematic consequences of a rotating frame; the metric derivation shows they are coordinate effects encoded in the connection, and they cancel real acceleration only when the coordinate acceleration takes precisely the form above. A concrete check: a particle at r = 2 moving outward at ṙ = 3 while sweeping an angle at θ̇ = 5 has radial coordinate acceleration r̈ = rθ̇² = 2·25 = 50 to remain on a straight path, whereas a naive r̈ would be zero. The missing term in the question is the centripetal and Coriolis mismatch; restore the moving-basis derivatives or the Christoffel symbols and the polar account is exact.</p>
+</div>
+<footer><a href="../../?topic=Classical%20mechanics#archive">More on Classical mechanics →</a></footer>
+</main></body></html>

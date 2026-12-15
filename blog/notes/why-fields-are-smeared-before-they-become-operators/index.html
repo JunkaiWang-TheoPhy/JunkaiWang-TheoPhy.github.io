@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why fields are smeared before they become operators · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Fields &amp; particles　/　Quantum field theory</p>
+<img class="plate-art" src="../../art/waves.webp" alt="">
+<h1>Why fields are smeared before they become operators</h1>
+<div>
+<p>A free scalar field in its vacuum state looks calm, yet its equal-time two-point function diverges as two points approach each other. That divergence is a warning about multiplication, not about the state. Defining a local operator by evaluating the field at a single point requires products of distributions, which are generally ill-defined. Smearing the field against a smooth spatial test function cures the problem, and seeing exactly how is the cleanest route to understanding why quantum fields are operator-valued distributions.</p>
+<p>In three spatial dimensions, with the field obeying the standard wave equation, the equal-time vacuum correlator has the form ⟨0|φ(x)φ(y)|0⟩ = 1 divided by 4π² times the inverse square of the separation. The inverse square is singular but integrable in three dimensions. A point value of this correlator does not exist; the expression grows without bound as the separation shrinks.</p>
+<p>Now smear. Choose a smooth real function f of compact support and form the averaged field φ(f) = ∫ d³x f(x) φ(x). Its vacuum norm squared is the double integral of f(x) f(y) times the inverse-square kernel, with the 1 divided by 4π² prefactor. The integrand is integrable near coincidence precisely because the kernel&#x27;s singularity is mild enough in three dimensions and f is smooth and bounded, so the double integral converges to a finite number.</p>
+<p>A quick estimate makes the scale concrete. Suppose f is a smooth bump of height one and spatial width L, vanishing outside a ball of radius L. In the region where |x − y| is at least a small fraction of L, the kernel is at most of order 1 over that fraction squared times L², and the double integral over the two supports gains a volume factor L⁶, giving a bound proportional to L⁴, up to a numerical factor and the 1 divided by 4π². Near coincidence the singularity contributes a finite amount that does not grow with L. The norm is finite and grows as the fourth power of the smearing size, as expected for a smoother object.</p>
+<p>The contrast is instructive. At a point, the correlator&#x27;s growth with shrinking separation is uncontrolled; after smearing, the integral averages the kernel over a region where the singularity occupies negligible weight. Smoothness of f does the work: its Taylor expansion near coincidence cancels the leading angular structure of the kernel, and compact support guarantees that no distant region contributes unboundedly.</p>
+<p>This is why the field is properly called an operator-valued distribution. It is defined by its action on test functions, and each smeared field is an honest operator with finite matrix elements in the vacuum. Point fields are recovered only as limits, and the limits depend on how the test functions shrink. Taking those limits carelessly in products is what produces spurious infinities.</p>
+<p>The divergence at a point is a mathematical artifact of asking for too much localization from a distribution. Smeared fields are finite, and the smoothness of the test function is exactly the condition that keeps the norm well behaved.</p>
+</div>
+<footer><a href="../../?topic=Quantum%20field%20theory#archive">More on Quantum field theory →</a></footer>
+</main></body></html>

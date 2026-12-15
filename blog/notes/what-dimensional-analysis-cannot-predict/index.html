@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What dimensional analysis cannot predict · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Mathematics　/　Mathematical physics</p>
+<img class="plate-art" src="../../art/torus.webp" alt="">
+<h1>What dimensional analysis cannot predict</h1>
+<div>
+<p>The period T of a pendulum of length L under gravity g depends only on L, g, and the release angle θ₀, which is dimensionless. A single dimensional argument gives T = √(L/g) f(θ₀), with f an undetermined function. That is all pure power-counting can deliver: the dimensions of L and g fix the prefactor, and θ₀ carries no dimensions to constrain it further. A dimensional argument forces the shape into a single dimensionless group; it cannot guess the function&#x27;s form, its small-amplitude limit, or whether it is even analytic.</p>
+<p>To learn f one must use the equation of motion. For an angular coordinate φ measured from the downward vertical, the energy gives ½ L² φ̇² = gL(cos φ − cos θ₀) when the pendulum has unit mass, so the quarter period is the integral from 0 to θ₀ of dφ divided by √(2g/L) √(cos φ − cos θ₀). Setting sin(φ/2) = k sin ψ with k = sin(θ₀/2) turns this into</p>
+<div class="eq">T = 4 √(L/g) K(k),</div>
+<p>where K is the complete elliptic integral of the first kind, ∫₀<sup>π/2</sup> (1 − k² sin² ψ)<sup>−1/2</sup> dψ. This is the missing dimensionless function: it depends only on the release amplitude through k.</p>
+<p>For small θ₀, k² = sin²(θ₀/2) ≈ θ₀²/4 is small, and expanding the integrand gives K(k) ≈ (π/2)(1 + k²/4 + 9k⁴/64 + …). Thus T ≈ 2π√(L/g)(1 + θ₀²/16 + …). A hypothetical pendulum of length 1 m and g ≈ 9.81 m/s² released at θ₀ = 0.1 rad would have k² ≈ 0.0025 and a fractional correction ≈ 0.00016, about 0.3 milliseconds for a two-second swing. At θ₀ = 1 rad the correction is near 6 percent, far outside any small-angle approximation. As k approaches 1 the integral diverges logarithmically, and the period grows without bound in the idealized model as the release approaches the inverted position.</p>
+<p>Dimensional analysis answered the easy half of the problem and left a genuine hole, since nothing about L or g could determine k or the integral defining the period. What fills the hole is the dynamics, expressed as a definite integral over the angle. A sharp test of the reasoning is the limit θ₀ → 0, where the formula must reduce to the familiar 2π√(L/g); that the expansion begins with 1 and rises quadratically in θ₀ is a check on the derivation.</p>
+</div>
+<footer><a href="../../?topic=Mathematical%20physics#archive">More on Mathematical physics →</a></footer>
+</main></body></html>

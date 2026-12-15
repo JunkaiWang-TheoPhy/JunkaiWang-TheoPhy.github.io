@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cheapest model in a two-stage pipeline · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　AI systems</p>
+<img class="plate-art" src="../../art/falcon.webp" alt="">
+<h1>The cheapest model in a two-stage pipeline</h1>
+<div>
+<p>The cheapest request in a two-stage system costs exactly one small-model call. The most expensive costs both calls. Deciding when to pay for the second one depends on which mistakes the first model can recognize.</p>
+<p>Take a hypothetical set of 1,000 problems. The first model solves 800. A confidence threshold sends 150 of its 200 errors and 50 of its correct answers to a stronger model. The other 50 errors slip through. Those are the false negatives of the error detector.</p>
+<p>Suppose the second model replaces the first answer and gets 180 of the 200 escalated cases right. Of the 800 unreviewed cases, 750 are correct. The final score is therefore 930 out of 1,000.</p>
+<div class="eq">mean cost = c₁ + P(escalate) c₂</div>
+<p>At 0.002 and 0.05 cost units per call, the average is 0.012. Always calling the stronger model alone would cost 0.05. Its accuracy on the full population is still unknown. The 90 percent we observed applies only to the selected cases.</p>
+<p>Now move the threshold so another hundred cases go upstairs. If 98 of those were already right, there are at most two errors to rescue and 98 opportunities to introduce a new one. I’d measure the change on that narrow band before changing the policy everywhere.</p>
+</div>
+<footer><a href="../../?topic=AI%20systems#archive">More on AI systems →</a></footer>
+</main></body></html>

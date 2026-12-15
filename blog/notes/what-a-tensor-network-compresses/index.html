@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a tensor network compresses · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　AI for physics</p>
+<img class="plate-art" src="../../art/mountain.webp" alt="">
+<h1>What a tensor network compresses</h1>
+<div>
+<p>A tensor network asks how much of a tensor must be discarded to represent it accurately with a small bond dimension. Two qubits make the question concrete and small enough to answer exactly. A pure state on two qubits has amplitudes ψ<sub>ij</sub>, four numbers; reshape into a 2 × 2 matrix M with rows indexed by the first qubit and columns by the second. The Schmidt decomposition says there are orthonormal bases in which</p>
+<p>M = U diag(s₁, s₂) Vᵀ</p>
+<p>with s₁ ≥ s₂ ≥ 0 the Schmidt coefficients and s₁² + s₂² = 1 for a normalized state. The maximum entanglement entropy is log 2 in nats, attained at s₁ = s₂ = 1/√2, the state (|00⟩ + |11⟩)/√2 up to local rotations. A product state has s₂ = 0.</p>
+<p>Keeping only the first Schmidt term gives squared error s₂² before normalization. After normalizing the retained product state, its squared overlap with the original is s₁². For a maximally entangled pair the discarded weight is one half and the best normalized product state has fidelity one half.</p>
+<p>In learning, low-rank inductive bias can be read with the same arithmetic. A model class that factorizes a representation across a cut—two heads, a multiplicative interaction, a small latent between blocks—suppresses the s₂ channels first, since it can only represent rank-one structure exactly. For data whose entanglement across the chosen cut is small, that bias transfers from the quantum picture to a statistical one: the compression cost is a spectral quantity, and the natural question becomes whether the learned representation organizes information so that its effective entanglement across the model&#x27;s own cut is small. This cuts both ways: if the data carry large entanglement across the cut the model chooses, a factorized architecture pays a real price in expressivity, not a cosmetic one.</p>
+<p>In a chain, shifting the cut changes the matrix we have to compress. A bond dimension sufficient at one cut may be inadequate at the next. A useful first calculation is therefore to plot the cumulative discarded weight against bond dimension separately at each cut.</p>
+<p>The two-qubit calculation is the whole argument in miniature. What a tensor network compresses is the part of the state below the retained singular values, and the price is set by the target&#x27;s own spectrum at the chosen cut. Whether that maps onto a useful learning bias depends on the same spectrum in the data and on whether the architecture&#x27;s cut matches where the data are simple. The rank-one exception is not proof of a general rule; it is arithmetic showing where the bill is paid.</p>
+</div>
+<footer><a href="../../?topic=AI%20for%20physics#archive">More on AI for physics →</a></footer>
+</main></body></html>

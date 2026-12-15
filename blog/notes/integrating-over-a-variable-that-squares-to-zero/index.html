@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integrating over a variable that squares to zero · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Mathematics　/　Mathematical physics</p>
+<img class="plate-art" src="../../art/torus.webp" alt="">
+<h1>Integrating over a variable that squares to zero</h1>
+<div>
+<p>An ordinary polynomial in a variable θ satisfying θ² = 0 stops after two terms. Write it as a + θb. What could integration mean if there is no interval to integrate over?</p>
+<p>Ask a linear functional I to be invariant under translation by an independent Grassmann parameter η. Apply the rule to θ itself. The integral of θ + η must equal the integral of θ, so the contribution from η times the integral of the constant function has to vanish. Thus I(1) = 0. The remaining normalization is conventional. Choose I(θ) = 1.</p>
+<div class="eq">∫ dθ (a + θb) = b.</div>
+<p>With several variables we must specify an order. Take left derivatives and integrate θ₁ first, followed by θ₂. The product θ₁θ₂ gives θ₂ after the first step and 1 after the second. Reversing the product gives −1, since θ₂θ₁ = −θ₁θ₂.</p>
+<p>Now set η₁ = aθ₁ + bθ₂ and η₂ = cθ₁ + dθ₂, with ordinary commuting coefficients. Multiplication leaves only the cross terms.</p>
+<div class="eq">η₁η₂ = (ad − bc) θ₁θ₂.</div>
+<p>To keep the normalized integral of the ordered top product equal to one, the integration measure must pick up the inverse determinant for an invertible change of variables. The familiar reversal of the Jacobian in fermionic integrals is already visible with two generators.</p>
+</div>
+<footer><a href="../../?topic=Mathematical%20physics#archive">More on Mathematical physics →</a></footer>
+</main></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taking an entropy derivative at one replica · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Quantum &amp; many-body　/　Quantum information</p>
+<img class="plate-art" src="../../art/ripples.webp" alt="">
+<h1>Taking an entropy derivative at one replica</h1>
+<div>
+<p>The trace of a density matrix is always one. To recover its entropy, ask how fast the trace of a power changes as the power passes through one.</p>
+<p>Take a diagonal two-state density matrix with probabilities p and 1 − p, both positive. Its replica moment is a scalar,</p>
+<div class="eq">Z(n) = Tr ρⁿ = pⁿ + (1 − p)ⁿ.</div>
+<p>At n = 2 we obtain the purity. At n = 1 we obtain one. The negative derivative at one is −p log p − (1 − p) log(1 − p), the von Neumann entropy in natural units. Taking the derivative of log Z gives the same result there because Z(1) = 1.</p>
+<p>For equal probabilities Z(n) = 2<sup>1−n</sup>. The purity is one half, and the entropy is log 2. As either probability tends to one the purity tends to one and the entropy vanishes. In more than two dimensions a single purity generally leaves many possible spectra.</p>
+<p>In this example the spectrum itself tells us what Z means at noninteger n. In a path integral we may instead begin with n copies sewn together, a construction that makes immediate sense only at positive integers. Adding a multiple of sin(πn) to an interpolating function leaves all its integer samples intact but changes the derivative at one. Such a modification need not correspond to a density matrix. That is precisely the point of asking what additional physical or analytic conditions select the continuation.</p>
+</div>
+<footer><a href="../../?topic=Quantum%20information#archive">More on Quantum information →</a></footer>
+</main></body></html>

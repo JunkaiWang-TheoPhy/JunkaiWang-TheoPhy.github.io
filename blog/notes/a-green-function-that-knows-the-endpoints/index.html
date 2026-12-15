@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Green function that knows the endpoints · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Mathematics　/　Analysis</p>
+<img class="plate-art" src="../../art/stairs.webp" alt="">
+<h1>A Green function that knows the endpoints</h1>
+<div>
+<p>Solve −u″ = f on the interval [0,1] with u(0) = u(1) = 0. The Green function G(x,y) answers the question: what is u at x when a unit point source sits at y? Away from x = y the equation is homogeneous, −G″ = 0 in x, so G is linear on each side of y. The boundary conditions force G(0,y) = G(1,y) = 0. Continuity in x at y plus a slope jump of −1 give the familiar tent. For 0 ≤ x ≤ y,</p>
+<div class="eq">G(x,y) = x(1 − y)</div>
+<p>and for y ≤ x ≤ 1,</p>
+<div class="eq">G(x,y) = y(1 − x)</div>
+<p>Symmetric in x and y, as a self-adjoint operator requires.</p>
+<p>Why the jump of −1? Integrate −G″ = δ(x − y) over a small interval around y. The left side gives −[G′(y⁺,y) − G′(y⁻,y)], the negative of the rise in slope. The right side gives 1. On the left branch the slope is 1 − y; on the right branch it is −y. The difference is −y − (1 − y) = −1, confirming the jump condition. Boundary values are explicit: at x = 0 the first formula gives 0, and at x = 1 the second gives 0. What the endpoints know is exactly this: the solution vanishes, so any source near an edge is forced to taper linearly to zero rather than spread symmetrically.</p>
+<p>The solution for general f is u(x) = ∫₀¹ G(x,y) f(y) dy. Test with a constant force f = 1. Split the integral at y = x:</p>
+<div class="eq">u(x) = ∫₀ˣ y(1 − x) dy + ∫ₓ¹ x(1 − y) dy</div>
+<p>The first integral is (1 − x)x²/2; the second is x(1 − x)²/2. Adding gives x(1 − x)(x + 1 − x)/2 = x(1 − x)/2. Check by direct integration: u″ = −1 with u(0) = u(1) = 0 has u = x/2 − x²/2 = x(1 − x)/2, matching. The maximum sits at x = 1/2 with height 1/8.</p>
+<p>The Green function is therefore a machine that encodes boundary influence in its slope on each side. The tent shape states that the effect of a source at y at position x is proportional to the distance from x to the nearest boundary that shields it. Because the operator is minus the second derivative, the tent is concave only in the distributional sense; its curvature lives entirely in the kink at y. Flip the sign in the operator and the tent becomes a downward parabola, and the endpoints no longer lock the solution to zero in the same way.</p>
+<p>This is the entire content of the Dirichlet problem for a one-dimensional string held fixed at both ends. Each point source contributes a V shape reaching zero at the boundaries, and superposing them reconstructs the full deformation under any load. The endpoints enter through the zero values and the resulting linear decay, and nothing else. That is what it means for a Green function to know its boundary: the geometry of the interval is written into the slopes, and the jump condition records where the source is.</p>
+</div>
+<footer><a href="../../?topic=Analysis#archive">More on Analysis →</a></footer>
+</main></body></html>

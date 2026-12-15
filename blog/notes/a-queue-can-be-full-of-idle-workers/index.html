@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A queue can be full of idle workers · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　AI systems</p>
+<img class="plate-art" src="../../art/falcon.webp" alt="">
+<h1>A queue can be full of idle workers</h1>
+<div>
+<p>A queue of inference requests looks idle when its workers sit blankly waiting, and busy when the queue is long. Neither picture is the whole story. The gap between them is a serialized resource: one component that can serve only one request at a time, with everyone else waiting behind it.</p>
+<p>Model a small service in which ten workers accept requests and hand each to a single lock-protected step, such as writing to one model file or formatting output through one shared encoder. Suppose each request needs 50 milliseconds at that step and 10 milliseconds elsewhere. With ten workers, throughput is bounded by the serialized step: at most one request every 50 milliseconds, or 20 requests per second, no matter how many workers are added. Latency for a request that arrives when the queue is empty is roughly 60 milliseconds. When arrivals exceed 20 per second, the queue grows without bound, and latency grows with it while every worker appears busy.</p>
+<p>The calculus is worth writing out. If N workers share one serialized stage whose service time is t, and all other work per request is s, the maximum throughput is 1/t, independent of N. Set the offered load at λ requests per second and let ρ = λt. Each serialized step can begin only after the previous one ends, so the average number waiting equals the average number in the system minus the one in service, λt − ρ = ρ − ρ is not the right way to write it; more directly, for ρ &lt; 1 the mean number of requests in the serialized stage (waiting plus in service) is ρ/(1 − ρ), which diverges as λ approaches 1/t. Extra workers therefore reduce none of this backlog once the serialized step is saturated; they only widen the room in front of it. The distinction between the throughput ceiling 1/t and the latency curve is the whole diagnosis.</p>
+<p>There are concrete remedies. The shared step can often be batched: if the encoder processes eight requests together in 60 milliseconds instead of eight separate 50-millisecond calls, throughput rises to 8/0.06 ≈ 133 per second. Or the lock can be sharded by key, so that requests with different keys proceed in parallel. Or admission control can refuse work above the sustainable rate, keeping latency bounded and honest.</p>
+<p>Whenever throughput does not rise as workers are added, watch the resource that every request must pass through. The queue that appeared to be full of workers was actually a queue waiting for one desk. Extra staff at the door does not shorten the line at the window where everyone must sign in.</p>
+</div>
+<footer><a href="../../?topic=AI%20systems#archive">More on AI systems →</a></footer>
+</main></body></html>

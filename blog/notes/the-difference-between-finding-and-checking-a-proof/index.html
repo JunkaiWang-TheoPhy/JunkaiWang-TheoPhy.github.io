@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The difference between finding and checking a proof · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　Scientific reasoning</p>
+<img class="plate-art" src="../../art/moth.webp" alt="">
+<h1>The difference between finding and checking a proof</h1>
+<div>
+<p>Suppose someone hands you the identity Σₖ₌₁ⁿ (1/k(k+1)) = n/(n+1) for positive integer n. Checking is cheap and mechanical. The left side telescopes once you notice 1/(k(k+1)) = 1/k − 1/(k+1): the partial sum collapses to 1 − 1/(n+1), which equals the right side. A reader can verify every step in a minute.</p>
+<p>Finding the identity is a different job. Nobody derives this sum by staring at the answer. The creative move is the partial-fraction decomposition, a guess about hidden structure that happens to match the denominator k(k+1). Once that guess is made, the certificate is short; before it is made, the search space is enormous. Discovery and verification have different costs, and only the second is reliably mechanical.</p>
+<p>This asymmetry suggests separating evaluation into distinct tasks. A <i>certificate-checking</i> task supplies the claim and a short proof, then asks whether each step follows. A <i>proof-finding</i> task supplies only the claim and asks for the key decomposition or bound. The first measures rigor under a given plan; the second measures whether a solver can locate the plan at all.</p>
+<p>A third task is useful: locating the creative step. Given a proof transcript, identify the line where an unjustified guess entered. For the telescoping sum, that line is the partial-fraction move; every later line is routine algebra. A checker that verifies the algebra but misses the guess is measuring the wrong competence.</p>
+<p>The distinction matters because certificates can be audited while discoveries cannot. A telescoping sum proves itself once the decomposition is exposed, and the same holds for many finite identities. That property makes them excellent probes of reasoning, provided the evaluation keeps checking and finding apart.</p>
+<p>A solver that only checks will pass every supplied proof and fail whenever the decomposition is withheld. That gap, not the flash of insight, is what a well-designed evaluation should measure.</p>
+</div>
+<footer><a href="../../?topic=Scientific%20reasoning#archive">More on Scientific reasoning →</a></footer>
+</main></body></html>

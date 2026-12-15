@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A matrix whose eigenvalues are polynomial roots · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Mathematics　/　Algebra &amp; representations</p>
+<img class="plate-art" src="../../art/crystal.webp" alt="">
+<h1>A matrix whose eigenvalues are polynomial roots</h1>
+<div>
+<p>Polynomial roots rarely announce themselves, but their elementary symmetric functions can often be read straight off the coefficients. Take a monic cubic with three roots:</p>
+<p>p(x) = x³ − s₁x² + s₂x − s₃</p>
+<p>where s₁, s₂, s₃ are the sums of roots taken one, two, and three at a time. When the roots are complex, they are no easier to see; the companion matrix makes them appear as eigenvalues of an ordinary 3×3 matrix whose entries are the coefficients. The goal here is to use that, with one trace, to get s₂ without ever solving for the individual roots.</p>
+<p>The companion matrix is built so that it shifts coordinates in an obvious way: put the roots in the columns, and multiplication by the matrix is forced. For the normalized cubic above, a standard companion matrix is</p>
+<p>A = [[0, 1, 0], [0, 0, 1], [s₃, −s₂, s₁]].</p>
+<p>Acting on the vector (1, x, x²)ᵀ it returns (x, x², x³)ᵀ, which agrees with (1, x, x²)ᵀ multiplied by x only when x is a root. Eigenvectors are thus root-witnesses, and eigenvalues are roots. Characteristic calculation confirms the same cubic, so no root was needed to build the matrix.</p>
+<p>The trace of a square is an elementary symmetric polynomial of the eigenvalues. General identity: λ₁² + λ₂² + λ₃² = (λ₁ + λ₂ + λ₃)² − 2(λ₁λ₂ + λ₁λ₃ + λ₂λ₃) = s₁² − 2s₂. So a trace gives a symmetric combination rather than each weighted root. The trace itself for this matrix is just the sum of diagonal entries 0 + 0 + s₁ = s₁, which the coefficients supply anyway. Squaring the matrix, then, sums the diagonal squares, and that trace equals s₁² − 2s₂.</p>
+<p>To see it explicitly, use a concrete case: x³ − 6x² + 11x − 6, whose roots are 1, 2, 3. Here s₁ = 6 and s₂ = 11, so the trace of A² should be 6² − 2·11 = 36 − 22 = 14, which is indeed 1² + 2² + 3². Working directly from A: A² has diagonal entries 0, 0, −s₂·1 + s₁·s₁ = −11 + 36 = 25 ... that is a single entry, not the trace. Let me recompute. The (3,3) entry of A² is (row 3 of A)·(column 3 of A) = (s₃, −s₂, s₁)·(0, 1, s₁) = −s₂ + s₁². The other diagonal entries: (1,1) is 0·0 + 1·0 + 0·s₃ = 0; (2,2) is 0·1 + 0·0 + 1·(−s₂) = −s₂. Total trace = 0 + (−s₂) + (s₁² − s₂) = s₁² − 2s₂ = 14. Good. Contrast this with the fact that s₃ = 6 comes from the determinant, a different invariant. So each symmetric function has a footprint in the matrix: s₁ in the trace, s₂ in trace of the square, s₃ in the determinant.</p>
+<p>This avoids solving the cubic for actual roots, which can be unattractive when coefficients are symbolic or when roots are irrational. It also generalizes: the power sums in roots can be obtained from the coefficients by Newton&#x27;s identities, equivalent to taking traces of successive powers. The underlying lesson is that eigenvalues can be replaced by symmetric polynomials, and that an invariant such as s₂ is determined by the characteristic polynomial as a whole. The conclusion relevant to the question is exact: a companion matrix holds the roots as its spectrum, trace A² equals s₁² − 2s₂, and that is the symmetric sum one wanted, obtained without ever extracting a cube root.</p>
+</div>
+<footer><a href="../../?topic=Algebra%20%26%20representations#archive">More on Algebra &amp; representations →</a></footer>
+</main></body></html>

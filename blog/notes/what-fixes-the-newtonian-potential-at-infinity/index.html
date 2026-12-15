@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What fixes the Newtonian potential at infinity? · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Gravity &amp; spacetime　/　Gravity</p>
+<img class="plate-art" src="../../art/galaxies.webp" alt="">
+<h1>What fixes the Newtonian potential at infinity?</h1>
+<div>
+<p>Write a gravitational potential Φ throughout space, so that the force on a unit mass is −∇Φ. The Poisson equation of Newtonian gravity ties the potential to a mass density ρ: ∇²Φ = 4πGρ, where G is the gravitational constant. Around a spherically symmetric source of total mass M concentrated well inside a radius R, spherical symmetry leaves only a radial dependence, and outside the matter the equation is homogeneous: ∇²Φ = 0.</p>
+<p>In spherical coordinates, the Laplacian of a radial function reduces to (1/r²) d/dr (r² dΦ/dr). Setting this to zero means r²Φ′(r) is constant, so Φ′(r) = A/r². Integrating once gives Φ(r) = −A/r + C, and matching the singular term to the enclosed mass at small r fixes A = GM. The exterior potential is therefore</p>
+<div class="eq">Φ(r) = −GM/r + C</div>
+<p>The constant C is genuinely free. Adding any constant to Φ leaves the field −∇Φ unchanged everywhere, and the Poisson equation notices only second derivatives. It is a homogeneous solution of the exterior problem, not a detail of the source.</p>
+<p>Boundary data at infinity select C. One convention sets Φ(∞) = 0, giving the textbook form −GM/r. Another sets zero at a chosen finite radius r₀, shifting every value by GM/r₀. A third possibility retains an ambient background potential contributed by matter far outside the region of interest. Each convention is mathematically sound as long as physical comparisons use potential differences, since only gradients govern motion.</p>
+<p>The ambiguity becomes concrete in a thought experiment. Imagine two test masses dropped from rest at radii r₁ and r₂ in the exterior field. Their subsequent speeds follow energy conservation, which involves the combination of kinetic energy and potential difference Φ(r₂) − Φ(r₁). The constant cancels in that difference, so no experiment inside the region can detect it. The same cancellation occurs in the gravitational redshift of a static clock, which measures the difference of Φ divided by c² between two positions.</p>
+<p>A subtler issue is convergence. The 1/r falloff means the field of a point mass weakens fast enough that the integral of the field along a path from infinity is finite, which is why Φ(∞) = 0 is consistent. Accelerating systems behave differently: the far field acquires 1/r corrections that do not decay fast enough to be integrated, and the notion of a fixed background potential becomes delicate. That difficulty belongs to time-dependent sources, not to the static spherical case.</p>
+<p>What fixes the potential at infinity, then, is a choice of zero level. The field is fixed by the enclosed mass, which Gauss&#x27;s law for gravitation makes unavoidable. The additive constant is fixed by convention or by an assigned background. Two observers who disagree about that constant still agree about every force and every redshift between clocks. The potential itself remains a pedestal whose height is arbitrary; only height differences carry physical weight.</p>
+</div>
+<footer><a href="../../?topic=Gravity#archive">More on Gravity →</a></footer>
+</main></body></html>

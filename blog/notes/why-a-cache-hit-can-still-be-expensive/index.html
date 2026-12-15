@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why a cache hit can still be expensive · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　AI systems</p>
+<img class="plate-art" src="../../art/falcon.webp" alt="">
+<h1>Why a cache hit can still be expensive</h1>
+<div>
+<p>A cache hit feels free because the work it spares is large and the work it keeps is invisible. Suppose a request has a prompt of 4,000 tokens plus a model reply of 400 tokens, preceded by a tool call that returns a record. To make the ledger concrete, price prefill at a hypothetical 1 unit per token, decode at 10 units per token, and the tool at 1,000 units. A cold request costs 4,000 + 4,000 + 1,000 = 9,000 units. With a prompt cache hit on the static prefix, prefill falls to zero on the shared portion, and the same request costs 0 + 4,000 + 1,000 = 5,000 units. The saving is real, yet more than half the bill remains.</p>
+<p>The remaining cost has two parts that a cache cannot touch. Decoding is sequential by construction: each new token depends on the one before it, so a 400-token reply requires 400 dependent steps regardless of how fast the shared prefix was served. Tool latency is external: the system makes a call and waits. A cache shortens the thought about what to ask; it does not shorten the answer or the journey.</p>
+<p>The calculation also exposes a subtlety about what gets cached. If the cached prefix is 3,500 of the 4,000 prompt tokens, the saving is those 3,500 units, not the 4,000. The uncached 500 tokens include the user&#x27;s new question, which changes every call, and they still pay prefill. So the frozen and the fresh parts need separate columns. In the example, prefill drops to 500, and the total becomes 500 + 4,000 + 1,000 = 5,500 units, not 5,000.</p>
+<p>The hypothetical numbers leave the decode term of 400 tokens times 10 units per token, or 4,000 units, dominating the 1,000-unit tool call. That is a diagnostic statement, not a universal law: a system with long tools and short replies would see the reverse, and the arithmetic would say so.</p>
+<p>In the abstract, a cache hit prices itself in what it does not remove. The practical lesson is to cache with intent, keep prompts byte-stable where possible, and watch the honest bill on the &quot;fast&quot; path; that is the only way to know where latency actually lives.</p>
+</div>
+<footer><a href="../../?topic=AI%20systems#archive">More on AI systems →</a></footer>
+</main></body></html>

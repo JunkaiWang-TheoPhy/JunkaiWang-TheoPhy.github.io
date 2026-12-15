@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why pass at ten can hide a regression · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　Scientific reasoning</p>
+<img class="plate-art" src="../../art/moth.webp" alt="">
+<h1>Why pass at ten can hide a regression</h1>
+<div>
+<p>Two hypothetical models can agree perfectly on single attempts and still disagree sharply on repeated ones. Let each problem be scored pass or fail, and compare pass-at-one (the probability of success on a single attempt) with pass-at-ten (the probability of at least one success across ten independent attempts). Identical pass-at-one does not force identical pass-at-ten.</p>
+<p>One model assigns every problem the same per-attempt probability, p = 0.5. Pass-at-ten is then 1 − (1 − 0.5)¹⁰ = 1 − 0.5¹⁰ = 1 − 1/1024 = 1023/1024, about 0.9990. Pass-at-one is 0.5. This grader is uniform: no difficulty tier, no easy wins.</p>
+<p>The other model spreads the same average across difficulty tiers. Half the problems are easy, with p = 0.9, and half are hard, with p = 0.1. Pass-at-one is (0.9 + 0.1)/2 = 0.5, identical to the first. Pass-at-ten is the average of 1 − 0.1¹⁰ for easy problems and 1 − 0.9¹⁰ for hard ones: 0.5·(1 − 10⁻¹⁰) + 0.5·(1 − 0.349) ≈ 0.5·1 + 0.5·0.651 = 0.8255. That is a gap of about 0.17 against the uniform model.</p>
+<p>The calculation shows why pass-at-one can mask a difference. A route that becomes slightly harder for some problems while slightly easier for others can hold the mean fixed; the distribution of per-problem difficulty shifts, and pass-at-ten, which is dominated by the easiest problems in a tier, moves with it. The uniform model&#x27;s 1 − 0.5¹⁰ and the tiered model&#x27;s average of tenth powers make the mechanism explicit: for the easy tier, sixteenfold amplification of p from 0.1 to 0.9 raises pass-at-ten to nearly 1, while the hard tier stays near 0.65.</p>
+<p>A grader that reports only pass-at-one cannot see this. In the invented example above the uniform model is in fact the higher-scoring one at ten attempts, so the tiered model&#x27;s equal pass-at-one hides a drop of about 0.17 rather than a gain. Reporting pass-at-ten, or the full distribution of p, restores the missing information. The question is which statistic the decision needs, and pass-at-one is silent about the shape of the per-problem distribution.</p>
+</div>
+<footer><a href="../../?topic=Scientific%20reasoning#archive">More on Scientific reasoning →</a></footer>
+</main></body></html>

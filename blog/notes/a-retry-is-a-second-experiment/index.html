@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A retry is a second experiment · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　AI systems</p>
+<img class="plate-art" src="../../art/falcon.webp" alt="">
+<h1>A retry is a second experiment</h1>
+<div>
+<p>A job submission goes out over the network and the response is lost. The client cannot tell whether the server received the request or whether the wire simply swallowed the acknowledgement. Retrying is the natural reaction, but a retry is a second experiment, and the client controls only whether it repeats an intention or launches a fresh one. An idempotency key makes that distinction.</p>
+<p>The key is a value generated once, at the moment the work is first intended, and attached to every delivery of the same intention. For example, a client might send a request carrying the key job-7f3a-2024-09-17-0001. A server keeps a short record mapping that key to the result of its first execution. A repeated delivery with the same key returns the stored result without running the work again. The exact key format is less important than its rule: one key per intention, preserved across retries and never regenerated when a response goes missing.</p>
+<p>Confusing where to apply the key causes two different mistakes. A fresh model sample on retry is a new experiment: the server sees a new intention and produces a new output, so repeated delivery was never what happened. Conversely, reusing a key for genuinely new work suppresses a real completion and hands back an old one. The correct behavior is to store the result and mark the job complete even when the acknowledgement is lost, because the client&#x27;s uncertainty is not evidence that the work did not occur.</p>
+<p>The wall clock makes this concrete. Suppose the server takes 400 ms to run the job and the client gives up at 1,000 ms. Reaching that timeout suggests the request may have been slow or lost. A retry without a key risks two executions and two charges. A retry with the same key submits the same intention again: the server either finds the stored result or, if the first delivery never landed, runs the job once. At 2,000 ms elapsed there is still one logical job, one result, and two visible attempts at delivery.</p>
+<p>The instrument here is a durable record keyed by intention, not a clever guess about what happened on the wire. The question was whether the client&#x27;s second call is a retry or a new experiment; the answer shows that only the server&#x27;s bookkeeping knows, and that bookkeeping is the retry&#x27;s true cost.</p>
+</div>
+<footer><a href="../../?topic=AI%20systems#archive">More on AI systems →</a></footer>
+</main></body></html>

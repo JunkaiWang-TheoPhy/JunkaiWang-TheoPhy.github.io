@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How interference loses its memory · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Quantum &amp; many-body　/　Quantum information</p>
+<img class="plate-art" src="../../art/ripples.webp" alt="">
+<h1>How interference loses its memory</h1>
+<div>
+<p>Place a detector near one slit of an interferometer. A particle taking path A leaves the environment in state Eₐ. A particle taking B leaves it in Eᵦ. Keep the two amplitudes balanced and scan their relative phase φ.</p>
+<p>At one output port the joint amplitude is proportional to Eₐ + exp(iφ) Eᵦ. Squaring the norm and including both beam splitter factors gives</p>
+<div class="eq">P(φ) = ½ [1 + Re(exp(iφ) ⟨Eₐ|Eᵦ⟩)].</div>
+<p>The visibility, defined as the difference of maximum and minimum intensities divided by their sum, is the magnitude of the overlap. Its phase shifts the fringes. Its magnitude changes their contrast.</p>
+<p>Suppose a photon scatters with probability one half on either path. The unscattered state is common to both paths, and the two scattered states are orthogonal to each other and to the unscattered state. Only the common branch contributes to the overlap. Its amplitude on each path is 1/√2, giving visibility 1/2 and a three-to-one ratio of maximum to minimum intensity.</p>
+<p>For two equally likely pure environment states, optimal path distinguishability is √(1 − V²). The energy carried away by the photon never entered that formula. What matters is how well a measurement on the environment could tell the paths apart.</p>
+</div>
+<footer><a href="../../?topic=Quantum%20information#archive">More on Quantum information →</a></footer>
+</main></body></html>

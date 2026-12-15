@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why differentiation feels easier than integration · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Mathematics　/　Analysis</p>
+<img class="plate-art" src="../../art/stairs.webp" alt="">
+<h1>Why differentiation feels easier than integration</h1>
+<div>
+<p>Ask a numerical analyst to evaluate ∫₀^∞ e<sup>−x²</sup> dx and the answer arrives in a fraction of a second. Ask for the antiderivative of the same integrand and the conversation changes. The function e<sup>−x²</sup> is perfectly smooth and bounded, yet ∫ e<sup>−x²</sup> dx cannot be written using finitely many exponentials, logarithms, algebraic and trigonometric operations. The error function has to be defined as a new primitive precisely because the old ones run out. This asymmetry, an inaccessible primitive attached to an accessible integral, is the entry point to what differentiation and integration really cost.</p>
+<p>First, the definite value. Let I = ∫₀^∞ e<sup>−x²</sup> dx and form I² as a double integral over the first quadrant. Switching to polar coordinates, x² + y² = r² and dx dy = r dr dθ, the integrand becomes e<sup>−r²</sup> and the region is r ≥ 0, 0 ≤ θ ≤ π/2. The radial integral is ∫₀^∞ r e<sup>−r²</sup> dr = ½, and the angular integral is π/2, giving I² = π/4 and hence I = √π/2. No primitive of e<sup>−x²</sup> appears anywhere in this chain. Every step is an exact algebraic identity and a change of coordinate.</p>
+<p>The distinction that matters is between elementary functions, built by finitely many compositions from polynomials, exponentials, logarithms and roots, and the wider class of special functions like the error function, which are themselves defined by integrals. Differentiation is a local, mechanical operation: a handful of rules applied to a finite expression produce a finite expression. A known algorithm returns the derivative in bounded effort, with the bound determined by the size of the expression. Integration asks a different question. Given an elementary function, one must decide whether there is an elementary function whose derivative it is, and Liouville&#x27;s theorem shows this can be ruled out by algebraic conditions on the shape of the primitive. Antiderivatives of elementary functions can therefore leave the elementary world altogether.</p>
+<p>Algorithms for definite integrals exploit the structure of the interval rather than the shape of a primitive. Gauss–Kronrod quadrature, adaptive meshes, and transforms like the polar trick here all answer the definite question without answering the indefinite one. For e<sup>−x²</sup>, the semi-infinite domain plus the quadratic exponent makes a change of coordinates split the integral into a radial part and an angular part, which is exactly the structure an algorithm can exploit.</p>
+<p>The practical lesson is sharper than the folk version. Differentiation is systematic and finite; integration is neither, and the two costs are of different kinds rather than of different sizes. When a Gaussian integral comes out as √π/2, that is not a lucky primitive: it is proof that the definite question can be settled while the indefinite one remains unresolvable in elementary terms.</p>
+</div>
+<footer><a href="../../?topic=Analysis#archive">More on Analysis →</a></footer>
+</main></body></html>

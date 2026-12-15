@@ -50,13 +50,6 @@
 .colophon{display:flex;align-items:center;justify-content:space-between;gap:4%;padding:20px 0;border-bottom:1px solid var(--ink)}
 .colophon p{max-width:78ch;margin:0;font:16px/1.55 Georgia;color:#445552}
 .colophon div{white-space:nowrap;font:13px system-ui}
-.features{padding:28px 0 36px;border-bottom:1px solid var(--ink)}
-.features h2{font:italic 30px Georgia;letter-spacing:-.035em;margin:0 0 18px}
-.features>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4%}
-.features a{font:26px/1.13 Georgia;color:var(--ink);letter-spacing:-.032em}
-.features img{width:100%;aspect-ratio:2.12;object-fit:cover;display:block;transition:filter .35s,transform .35s}
-.features a:hover img{filter:saturate(1.2);transform:translateY(-3px)}
-.features small{display:block;margin:14px 0 6px;color:var(--rust)}
 .journal article:not([hidden]){position:relative;grid-template-columns:122px minmax(0,1fr) 83px;gap:4px 20px;align-items:center}
 .journal article .thumb{width:100%;height:auto;grid-row:1 / span 2}
 .journal article div{grid-row:1 / span 2;grid-column:2}
@@ -74,11 +67,6 @@
 .cover small{font-size:8px;letter-spacing:0;max-width:34%}
 .colophon{display:block;padding:14px 0}
 .colophon div{margin-top:8px}
-.features{padding:22px 0}
-.features>div{display:block}
-.features a{display:block;min-height:24cqw;font-size:clamp(18px,5.4cqw,24px);margin-top:16px}
-.features img{float:left;width:36%;aspect-ratio:1.5;margin-right:5%}
-.features small{font-size:9px;margin:0 0 5px}
 .journal article:not([hidden]){grid-template-columns:24% 1fr;gap:6px 12px}
 .journal article .thumb{grid-column:1;grid-row:1;align-self:end}
 .journal article div{grid-column:2;grid-row:1 / span 3}
@@ -87,4 +75,9 @@
 .journal article span{grid-row:3}
 .journal article h2{font-size:21px}
 }
-@media(prefers-reduced-motion:reduce){.features a:hover img{transform:none;transition:none}}
+
+.paths{display:flex;align-items:center;gap:5%;border-block:1px solid var(--ink);padding:16px 0}
+.journal .paths small{color:var(--rust)}
+.paths a{font:italic 19px Georgia,serif;color:var(--ink)}
+@media(max-width:900px){.paths{flex-wrap:wrap;gap:10px 20px}.paths a{font-size:16px}}
+@media(max-width:760px){.paths small{width:100%}}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourier and Laplace transforms as changes of basis · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Mathematics　/　Analysis</p>
+<img class="plate-art" src="../../art/stairs.webp" alt="">
+<h1>Fourier and Laplace transforms as changes of basis</h1>
+<div>
+<p>A signal is a vector in a vast space. Its value at each instant is one coordinate, and choosing a different set of coordinates is what a transform does. For a function on the whole real line, the natural coordinates are oscillations: the pure tone e<sup>iωt</sup> runs forever at frequency ω. Fourier expands f(t) = (1/2π)∫ F(ω)e<sup>iωt</sup> dω, which reads as a weighted stack of eternal modes. Each weight is an inner product, F(ω) = ∫ f(t)e<sup>−iωt</sup> dt, so a short pulse must borrow a wide band of frequencies to cancel everywhere except near its own arrival time.</p>
+<p>Half a line, however, is fenced off. Instead of asking what the signal does from minus to plus infinity, we start at t = 0 and watch it evolve forward. Take the explicit signal f(t) = e<sup>−at</sup>·u(t), where u is the unit step: zero for t &lt; 0 and one for t ≥ 0. At a = 0.5 per second, the value at one second is e<sup>−0.5</sup> ≈ 0.6065, at two seconds e<sup>−1</sup> ≈ 0.3679, and the signal never quite reaches zero. Such a decaying exponential cannot be a persistent oscillation, quickly or otherwise, yet it can be a single exponential mode of a system that dissipates energy.</p>
+<p>The Laplace transform integrates the signal against a damped exponential. One first sums its samples over a step h: S(h) = hΣ e<sup>−a·kh</sup>e<sup>−s·kh</sup>, k from zero upward. The ratio between successive terms is e^(−h(a+s)), so the geometric series gives h/(1−e^(−h(a+s))). Shrinking h makes the numerator and denominator small together and the quotient approaches 1/(s+a). If a + s is real and positive, the terms decay and the sum exists; otherwise it runs away. The domain of convergence is exactly the set of complex s where Re(s) &gt; −a, an open right half-plane bounded by the vertical line Re(s) = −a. I checked with a = 0.5 and s = 0: the terms decay since 0.5 &gt; 0, and 1/(0.5) = 2, matching ∫₀^∞ e<sup>−t/2</sup> dt.</p>
+<p>Since s = σ + iω, the integral kernel e<sup>−st</sup> = e<sup>−σt</sup>e<sup>−iωt</sup> is an ordinary oscillatory Fourier probe weighted by a real damping factor σ. The Laplace variable is therefore one complex number carrying two knobs: frequency ω chooses the oscillation, and σ slides the convergence boundary. Conditional convergence appears on the boundary Re(s) = −a, where the exponential factor is constant; for signals that are merely bounded, that edge is where ordinary Fourier analysis on the half-line lives and where the convergence questions become delicate.</p>
+<p>What is gained is the unilateral starting point. For f = e<sup>−at</sup>u(t) the transform 1/(s+a) has a single pole at s = −a, a canonical arrow to a mode decaying at rate a; poles of the transform mark the modes a system prefers. A bilateral or full-line transform needs decay on both sides and cannot describe anything growing or persistent without a formal crutch. The half-line transform packages that choice into its region of convergence: you change basis, but you also choose which infinity you are willing to ignore.</p>
+</div>
+<footer><a href="../../?topic=Analysis#archive">More on Analysis →</a></footer>
+</main></body></html>

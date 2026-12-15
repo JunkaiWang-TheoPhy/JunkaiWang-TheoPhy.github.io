@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of predicting the mean · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　World models</p>
+<img class="plate-art" src="../../art/mountain.webp" alt="">
+<h1>The price of predicting the mean</h1>
+<div>
+<p>A rover faces a low boulder. Two equally likely plans pass it, one to the left and one to the right. A deterministic predictor trained to minimise squared error returns the average of the two futures, and that average runs straight through the rock. The failure is arithmetic, not mystical: the conditional mean of a bimodal (or more generally multimodal) distribution can lie where the distribution has no mass.</p>
+<p>Make it concrete. Suppose the lateral position after the manoeuvre is −2 m with probability 1/2 and +2 m with probability 1/2, while the boulder occupies the interval [−0.5, 0.5] m. The conditional expectation is</p>
+<p>E[X] = (1/2)(−2) + (1/2)(+2) = 0 m.</p>
+<p>The predicted trajectory therefore enters the obstacle, even though every sampled future avoids it. The predictor has reported the centre of a hole.</p>
+<p>A probabilistic forecast states the full law instead: half the mass at −2, half at +2, zero in the gap. A planner reading that law chooses either branch, assigns occupancy probability 1/2 to the rock under the wrong sign convention of danger — more precisely, the rock occupies probability 0 only if the two lateral futures truly avoid the interval [−0.5, 0.5] m, so the planner should assign zero to it there. Squared error, by contrast, scores the blurred centre 0 m as a perfectly predicted position (error 0) and scores either honest branch at error 4, penalising the truthful bimodal law for its spread.</p>
+<p>Three remedies follow naturally. Replace the mean with a mixture or a quantile forecast; plan against a risk measure such as the probability of entering forbidden space; and evaluate by proper scoring rules that reward calibrated spread rather than variance alone. None requires new physics, only honesty about what is being averaged.</p>
+<p>The price of predicting the mean is paid at the moment of contact, and it is paid in the currency of a collision that no individual possible future contained.</p>
+</div>
+<footer><a href="../../?topic=World%20models#archive">More on World models →</a></footer>
+</main></body></html>

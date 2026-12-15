@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What exactly is assigned the value −1/12? · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Mathematics　/　Analysis</p>
+<img class="plate-art" src="../../art/stairs.webp" alt="">
+<h1>What exactly is assigned the value −1/12?</h1>
+<div>
+<p>The partial sum of the first N positive integers is N(N + 1)/2. Whatever role −1/12 plays in physics, it cannot be the limit of these partial sums. To locate it, give the nth term a weight that falls exponentially with n.</p>
+<div class="eq">S(ε) = Σₙ n exp(−εn),    ε &gt; 0,    n = 1, 2, …</div>
+<p>This series converges. Differentiating the geometric series gives S(ε) = exp(−ε)/(1 − exp(−ε))². Multiply numerator and denominator by exp(ε) and the denominator becomes 2 cosh ε − 2. That is ε² + ε⁴/12 plus higher powers.</p>
+<div class="eq">S(ε) = 1/ε² − 1/12 + ε²/240 + …</div>
+<p>The divergent term has a particularly simple interpretation. Replace n by a continuous variable and integrate x exp(−εx) from zero to infinity. The result is precisely 1/ε². The finite difference between the discrete expression and this continuum comparison tends to −1/12.</p>
+<p>Analytically continuing the Riemann zeta function to −1 gives the same number. Here the regulated sum allowed us to see exactly what was removed and which term survived.</p>
+<p>In a mode calculation I would want to know what the continuum comparison represents physically. An empty reference geometry, for instance, supplies a reason to subtract its energy. Simply discarding a large term because it looks inconvenient would leave that question unanswered.</p>
+</div>
+<footer><a href="../../?topic=Analysis#archive">More on Analysis →</a></footer>
+</main></body></html>

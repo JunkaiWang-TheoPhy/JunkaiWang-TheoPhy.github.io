@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A circle with a line attached at every point · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Mathematics　/　Geometry &amp; topology</p>
+<img class="plate-art" src="../../art/torus.webp" alt="">
+<h1>A circle with a line attached at every point</h1>
+<div>
+<p>Picture a circle with a copy of the real line attached at every point. Making this into a surface requires a rule for how the fibres at neighboring points are identified. One rule keeps every fibre aligned consistently around the circle, producing a cylinder. Another rule reverses the orientation of the fibres after one full turn, producing a Möbius band. Both are real line bundles over the circle, and their difference is recorded by their transition functions.</p>
+<p>To formalize this, cover the circle by two arcs U and V that overlap in two disconnected regions. On each overlap one chooses a trivialization of the bundle, identifying the fibre with ℝ. A transition function g: U ∩ V → GL(1,ℝ) = ℝ\{0} describes how the coordinates in the two trivializations are related. The two edges of the cover must be treated. On the cylinder, g takes the same sign on both overlap components. On the Möbius band, g takes opposite signs, so the bundle has a twist of −1 around the loop.</p>
+<p>A smooth choice of one point in each fibre, a section, exists on the cylinder and not on the Möbius band. Consider a candidate section on the Möbius band. As one follows the circle once, the fibre returns to itself with reversed orientation, so the value of the section must return to the negative of its starting value, which forces the section to vanish somewhere. The cylinder has no such obstruction: a nowhere-zero section exists, for example a constant unit vector.</p>
+<p>The tangent bundle of the circle is the trivial real line bundle: a circle has a nowhere-vanishing tangent vector field. The Möbius band contains the circle as its zero section, and the twisted fibres are the same structure that appears when comparing the tangent spaces of a strip with a half-twist. The two bundles differ by a single sign, yet that sign has global consequences for sections.</p>
+<p>The core question of which bundles admit nonzero sections can be tested through a parity calculation. If a section s is tracked around the loop and the transition function has product +1, then s must satisfy s(start) = s(start), which is consistent with a nonzero value. If the product is −1, then consistency requires s(start) = −s(start), so s(start) = 0. This is a discrete, topological constraint that no local smoothing can remove. The real line itself is contractible, but the way its copies are glued around the circle carries information not visible in any single chart.</p>
+</div>
+<footer><a href="../../?topic=Geometry%20%26%20topology#archive">More on Geometry &amp; topology →</a></footer>
+</main></body></html>

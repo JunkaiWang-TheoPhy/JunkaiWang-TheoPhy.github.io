@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A movie of a collision played backward · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　World models</p>
+<img class="plate-art" src="../../art/mountain.webp" alt="">
+<h1>A movie of a collision played backward</h1>
+<div>
+<p>Two equal masses collide on a frictionless line, each carrying a different colour. If the collision is elastic, their velocities after impact are the same as before, with the labels swapped. Suppose mass A moves at +2 units and mass B at −1 unit. After the collision, the leftward motion belongs to A and the rightward motion to B, so the set of visible trajectories in position–time is just two straight lines crossing.</p>
+<p>This creates an identity ambiguity for any observer that records only positions. If the tracked points are treated as particles, the natural continuation is to let each point pass through the crossing with unchanged velocity. That continuation and the physical exchange look identical at the instant of collision. Played backward, the configuration of positions is the same as played forward for this exchange, which makes the reversal unremarkable unless identities matter.</p>
+<p>A test can settle whether an observer tracks identities or merely positions. Attach a red marker to one mass and a blue marker to the other, and let the camera resolve colour. In the exchange, the rightward-moving red mass carries red after the crossing while the other marker carries blue. An identity-aware tracker should report red switching from the incoming left-to-right line to the outgoing line that continues the motion of the other incoming mass. A position-only tracker will keep the red identity on the smoothly continued line only if its colour evidence is ignored.</p>
+<p>The distinction matters for a world model, the kind of learned predictor that maintains an internal representation of a scene. If it describes only future positions, identity swaps are invisible and harmless. If it must report which object is where, then the collision is a genuine test of whether it preserves an identity variable through a crossing. The backward movie sharpens the question: a rightward red trajectory and a leftward blue one cannot be distinguished from their time reversal by position alone, yet colour labels make the reversed event different as a sequence of identities.</p>
+<p>One calculation shows why naively labelling tracks is risky. If trajectories are sampled every 0.1 time unit and the two masses cross, a tracked point stays within half a marker width of the crossing during the window. If each marker has apparent width 0.15 unit, that half-width is 0.075 unit, so the window lasts at most 2 × 0.075 ÷ 3 = 0.05 time unit, under one sample. A single frame can therefore miss the identity switch entirely. Coloured markers and finer sampling must be designed together; otherwise the test exposes the instrument, not the world model.</p>
+</div>
+<footer><a href="../../?topic=World%20models#archive">More on World models →</a></footer>
+</main></body></html>

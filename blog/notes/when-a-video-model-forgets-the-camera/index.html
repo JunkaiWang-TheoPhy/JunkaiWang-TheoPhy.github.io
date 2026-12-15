@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a video model forgets the camera · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　World models</p>
+<img class="plate-art" src="../../art/mountain.webp" alt="">
+<h1>When a video model forgets the camera</h1>
+<div>
+<p>Point a pinhole camera at a sphere that grows steadily larger, and project the image. The sphere&#x27;s subtended angle widens. Now hold the sphere fixed and dolly the camera forward at a matching rate. The same widening appears. Two different physical stories produce one identical sequence of images, and no observation of the sphere alone can separate them.</p>
+<p>The geometry is plain. A pinhole of focal length f projects an object of width W at distance z to image width w = fW/z. The quantity that reaches the sensor is the ratio W/z, or its reciprocal depending on bookkeeping. Scaling W by a factor k while keeping z constant yields the same product as keeping W constant and dividing z by k. The ambiguity is a one-parameter family, not a nuisance to be averaged away.</p>
+<p>A second landmark breaks the family. If the image also contains a fixed object at a known distance from the first, then the ratio of their image widths carries the ratio of their physical widths and distances. Suppose the bounded object has width 2 m and the landmark 1 m, and their image widths stand in the ratio 3:1. In the growing-object hypothesis the size ratio is fixed at 2:1, so the landmark must be farther by a compensating factor; in the moving-camera hypothesis the sizes are fixed and the depths adjust. Only one assignment keeps all inter-landmark distances consistent across frames.</p>
+<p>The general lesson is that a single projective view is a quotient map: it discards absolute scale and depth jointly. A model trained on image sequences alone inherits that quotient and will happily confabulate an expanding object where a camera moved. Adding a landmark, or any known rigid separation, injects the missing scale and collapses the ambiguity from a continuum to a point.</p>
+<p>When a video model forgets the camera, it has not made an error of memory; it has answered a different, underdetermined question. The honest caption is conditional: given this image sequence, the world could have grown or the lens could have approached. Landmarks are what turn that conditional into a claim about which one happened.</p>
+</div>
+<footer><a href="../../?topic=World%20models#archive">More on World models →</a></footer>
+</main></body></html>

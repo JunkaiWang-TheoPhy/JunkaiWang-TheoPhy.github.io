@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why start with a symmetric action? · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Fields &amp; particles　/　Quantum field theory</p>
+<img class="plate-art" src="../../art/waves.webp" alt="">
+<h1>Why start with a symmetric action?</h1>
+<div>
+<p>A ball can sit at the bottom of a valley and yet be pushed in two noticeably different ways: up the steep valley wall, or along the valley floor. A symmetric action makes this distinction unavoidable, because the symmetry constrains the shape of the potential and the choice of origin for the fields.</p>
+<p>Take the Mexican-hat model: a real pair of fields (φ₁, φ₂) assembles into a single complex scalar φ, and the potential is V(φ) = λ(|φ|² − v²)² with λ &gt; 0. The action also contains a derivative term (∂_t φ)†(∂_t φ) − c²(∇φ)†(∇φ), so the potential sets the price of sitting still and the gradient term sets the price of spatial variation. At the origin, V(0) = λv⁴ is anything but minimal; the zero-energy circle is |φ| = v. Writing φ = (v + ρ) exp(iθ/v), the ρ-direction is the radial curvature and θ is an angular coordinate given physical meaning by the size of the circle.</p>
+<p>The radial cost is steep. Expanding V near ρ = 0 gives λ[(v + ρ)² − v²]² = λ(2vρ + ρ²)² ≈ 4λv²ρ². Comparing with (1/2)m²ρ² gives m² = 8λv², a number fixed entirely by λ and v. Along the circle, however, |φ|² stays equal to v² for every θ, so V is flat and the angular mode is massless. These are curvatures of a potential, not frequencies of a drum; the assignment of a mass is simply the conventional reading of the quadratic coefficient.</p>
+<p>A symmetric action trades one special point, the origin, for a degenerate family of minima. Physics built by expanding around one chosen minimum then inherits a spectrum of excitations: heavy radial oscillations and a massless angular Goldstone mode whose long-wavelength gradients cost little. The symmetry is respected by the action but not by the chosen vacuum; it reappears as a set of reparametrizations that move one minimum onto another, rather than as a symmetry of the small oscillations about a fixed one.</p>
+<p>Explicit breaking should be kept in a separate ledger. Add to the action a small term ε(φ + φ*) = 2ε|φ| cos θ. At fixed radius |φ| = v, the circle is no longer flat: the angular potential acquires the form 2εv cos θ, whose curvature near θ = 0 is −2εv, so the previously massless mode gains a small mass squared proportional to ε (negative here, meaning θ = 0 becomes a maximum, but of magnitude 2εv). Nothing about the radial curvature changes at leading order. A careful account therefore states which curvature belongs to the symmetric potential and which owes its existence to the added term.</p>
+<p>Suppose a hypothetical potential had λ = 0.5 and v = 2 in units where c = 1. Then m² = 8(0.5)(4) = 16, m = 4, and the radial oscillation period 2π/m would be about 1.57 in the same units. An explicit ε = 0.05 would give |m<sub>θ</sub>²| = 2(0.05)(2) = 0.2, an angular mass near 0.45. The ordering is the physical content: the symmetry-breaking vacuum determines where the fields rest, while the quadratic curvatures determine what small departures cost, and the two must be computed at the same chosen minimum.</p>
+</div>
+<footer><a href="../../?topic=Quantum%20field%20theory#archive">More on Quantum field theory →</a></footer>
+</main></body></html>

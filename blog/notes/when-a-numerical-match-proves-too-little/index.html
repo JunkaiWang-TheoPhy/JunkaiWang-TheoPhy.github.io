@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a numerical match proves too little · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　Scientific reasoning</p>
+<img class="plate-art" src="../../art/moth.webp" alt="">
+<h1>When a numerical match proves too little</h1>
+<div>
+<p>A symbolic solver returns an expression, and it agrees with a reference at a dozen test points. That is reassuring only if the agreement is more than a coincidence of a finite grid. The constructivist response is to build a counterexample where the grid cannot see the difference.</p>
+<p>Take f(x) = sin(πx) and g(x) = 0. Evaluate both at every integer x = 0, 1, ..., 11. Since sin(πk) = 0 for each integer k, the two functions agree at all twelve points: f(k) − g(k) = 0. Yet they are plainly different functions, since f(1/2) = 1 and g(1/2) = 0. The grid reports a perfect match and proves nothing.</p>
+<p>The construction generalises. Multiplying by a factor vanishing on the sample set, such as sin(πx), produces a function invisible to the grid, so any verification confined to the grid certifies only the grid. The remedy is an out-of-grid check: evaluate at points deliberately chosen off the sample lattice, ideally where the candidate expression behaves distinctly. For our pair, any half-integer exposes the difference at once.</p>
+<p>A practical protocol for generated symbolic results therefore pairs grid evaluation with at least one perturbation. Sample at non-integer points such as x = 0.3 or 1.7, and compare the candidate against the reference to a stated tolerance, remembering that a loose tolerance can hide a small discrepancy that passes as agreement. Where the symbolic form permits, check a derivative or an integral as an independent functional of the same expression.</p>
+<p>Agreement on a finite grid is a necessary condition, not evidence of identity. A solver whose result passes the lattice but fails a single irrational point has produced a curve fitted to the tests rather than a derivation. Validating beyond the sampling set is what separates true symbolic correctness from an artefact that merely survived its own test points.</p>
+</div>
+<footer><a href="../../?topic=Scientific%20reasoning#archive">More on Scientific reasoning →</a></footer>
+</main></body></html>

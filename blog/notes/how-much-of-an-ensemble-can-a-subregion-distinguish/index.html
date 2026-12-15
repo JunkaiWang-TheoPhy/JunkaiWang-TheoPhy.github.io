@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much of an ensemble can a subregion distinguish? · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Quantum &amp; many-body　/　Quantum information</p>
+<img class="plate-art" src="../../art/ripples.webp" alt="">
+<h1>How much of an ensemble can a subregion distinguish?</h1>
+<div>
+<p>Two orthogonal Bell states sit in a four-dimensional space. Write them as |Φ⁺⟩ = (|00⟩ + |11⟩)/√2 and |Φ⁻⟩ = (|00⟩ − |11⟩)/√2. A global observer who can measure the full pair faces a simple discrimination problem: the states are orthogonal, so one measurement separates them with certainty. The Holevo information of the ensemble {½, ½} is one bit, the maximum allowed by its entropy. A local observer restricted to one qubit sees a very different object.</p>
+<p>Tracing out the second qubit gives the reduced state of the first for both Bell states:</p>
+<div class="eq">ρ<sub>A</sub> = ½(|0⟩⟨0| + |1⟩⟨1|) = I/2.</div>
+<p>The two reduced states are identical, so no measurement on qubit A alone can distinguish which Bell state was prepared. The Holevo information χ = S(ρ<sub>A</sub>) − Σ<sub>i</sub> p<sub>i</sub> S(ρ<sub>A</sub><sup>i</sup>) is zero, since every conditional state is maximally mixed and their average is too. The two bits of correlation that make the Bell states orthogonal are entirely nonlocal; each local marginal carries none of the label.</p>
+<p>Now let the subregion grow. If the observer can access both qubits jointly, the global Holevo information returns to one bit. There is no gradual transition: a subregion holding only one qubit detects nothing, while access to the whole pair makes the label fully available. For a larger system, the same question asks how much of an ensemble of global states is visible to a region, and the answer is governed by the entanglement structure at the region&#x27;s boundary rather than by the region&#x27;s volume.</p>
+<p>That distinction matters when one asks whether gravitational microstates can be distinguished by an outside observer. A black hole&#x27;s horizon acts like a boundary that hides the interior; an observer who only sees the exterior has access to a reduced description, and states that differ only in interior rearrangements may have identical exterior reductions, exactly as the two Bell states have identical local marginals. The analogy is structural, and it should be pressed cautiously: gravity is not a fixed finite-dimensional quantum system, the ensemble and its probabilities are not given in advance, and the boundary of a region in quantum gravity is not a tensor-factor cut of a known Hilbert space. Treating the horizon as a literal qubit would overstate the comparison.</p>
+<p>What survives the caution is the lesson about access. Orthogonality is a global fact; distinguishability is a regional one. A question about whether two microstates can be told apart has no answer until one specifies who is measuring and what they can reach, and the Holevo information makes that dependence quantitative: it measures how much of the ensemble&#x27;s label survives projection onto the observer&#x27;s algebra, and it vanishes whenever the ensemble&#x27;s reductions coincide.</p>
+</div>
+<footer><a href="../../?topic=Quantum%20information#archive">More on Quantum information →</a></footer>
+</main></body></html>

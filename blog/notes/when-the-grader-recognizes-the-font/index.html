@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the grader recognizes the font · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　Scientific reasoning</p>
+<img class="plate-art" src="../../art/moth.webp" alt="">
+<h1>When the grader recognizes the font</h1>
+<div>
+<p>Suppose a student writes the same derivation twice, once in LaTeX and once in plain text. The mathematics is identical: the same symbols, the same intermediate steps, the same final expression. A human reader notices no difference in correctness. A grader trained on submissions, however, may see a difference in surface—backslashes, braces, alignment—and learn to associate it with the students who happen to write that way. Style leaks into the score.</p>
+<p>Make the leak concrete. Take the identity ∑<sub>k=1</sub><sup>∞</sup> 1/k² = π²/6 and write its proof sketch in LaTeX, using typeset fractions, summation signs and display equations. Then write the same proof in plain text: sum from k = 1 to infinity of 1/k squared equals pi squared over six, with the argument spelled out in words. The content is the same; the token sequences are not. A model that predicts correctness from the text alone can exploit that.</p>
+<p>The control is a blinded paired comparison. Pair each LaTeX submission with its plain-text twin, then strip or normalize formatting so the grader sees only mathematical content—or, failing that, randomize the presentation across a second pass and compare the two scores per pair. If the score difference between twins vanishes after blinding, the leak is style-driven; if it persists, something in the content differs after all.</p>
+<p>A naive experiment would give one twin high marks and its partner low marks purely because the preprocessing pipeline handles one notation better, or because the LaTeX version is longer and a length bias rewards it. Randomizing the judged order and the declared format, and reporting the paired difference with its spread, exposes this. The design must also prevent the grader from seeing a filename or a submission ID that encodes the format.</p>
+<p>The goal is a grader whose score depends on the mathematics. If two identical derivations receive the same score only after their surfaces are made unreadable to the model, the unblinded score was measuring presentation. The comparison should make that visible rather than hide it.</p>
+</div>
+<footer><a href="../../?topic=Scientific%20reasoning#archive">More on Scientific reasoning →</a></footer>
+</main></body></html>

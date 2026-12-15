@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A chain complex hiding in Maxwell theory · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Mathematics　/　Mathematical physics</p>
+<img class="plate-art" src="../../art/torus.webp" alt="">
+<h1>A chain complex hiding in Maxwell theory</h1>
+<div>
+<p>Maxwell&#x27;s equations on a four-dimensional region are usually written as a list of div and curl relations. Written geometrically, they form part of a de Rham complex. The players are the gauge parameter Λ, a scalar function; the potential A, a one-form; and the field strength F = dA, a two-form. The exterior derivative satisfies d² = 0, so d(F) = d(dA) = 0 is the homogeneous Bianchi-type equation.</p>
+<p>Gauge transformations act as A → A + dΛ, and the scalar Λ itself only enters through its derivative. Equivalence classes of potentials are therefore A modulo d(scalar): the cohomology of the complex. If the region permits closed one-forms that are not exact, the quotient has extra classes; on a simply connected patch every closed form is exact, and the classes disappear, leaving only the pure gauge directions. The gauge-fixing statement that physical information lives in the equivalence class is precisely a cohomology statement.</p>
+<p>The Maxwell equation itself, d⋆F = j (with ⋆ the Hodge star and j the source current), is not cohomology. It is an inhomogeneous equation of motion whose right side is a specified three-form; it determines F given sources and boundary conditions. Cohomology tells us what gauge redundancy removes; d⋆F = j tells us what dynamics selects. These are separate questions, and mixing them produces the familiar confusion about counting degrees of freedom near a source or a topological defect.</p>
+<p>A small calculation clarifies the counting locally. In four spacetime dimensions the potential A has four components; the gauge parameter removes one, and the remaining constraint (Gauss&#x27;s law for d⋆F = 0 outside sources, following from d⋆F = dδ with d² = 0) removes another, counting only the two dynamical constraint pairs. Four minus one minus one gives two propagating polarizations for a free photon, matching the two transverse modes. Replacing the region by a torus with nontrivial cohomology leaves additional topological modes, and the count shifts; the algebraic part is the cohomology, the rest is dynamics plus geometry.</p>
+<p>The inhomogeneous equation also has its own complex. The codifferential δ applied to forms satisfies δ² = 0, and the Maxwell operator involves d and δ, with the Hodge Laplacian Δ = dδ + δd. The field equation dδA = j (in a suitable gauge) is no longer a statement about closed forms; it is a Poisson-like equation whose solvability requires j to satisfy a divergence constraint, which is the conservation of the source. That constraint, in turn, comes from the identity d² = 0 acting on the Bianchi equation.</p>
+<p>The chain complex therefore appears twice in different guises: as A → F with d, encoding gauge redundancy and homogeneous field structure, and as source–field relations with δ, encoding constraints and dynamics. Confusing cohomology with equations of motion makes gauge freedom sound like a physical constraint on the field, when it is a redundancy of description. The clean statement stands: exterior derivative, d² = 0, and the resulting quotient organize the gauge structure; the Maxwell equation selects solutions from that space.</p>
+</div>
+<footer><a href="../../?topic=Mathematical%20physics#archive">More on Mathematical physics →</a></footer>
+</main></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The integral of 1/x on two disconnected intervals · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Mathematics　/　Analysis</p>
+<img class="plate-art" src="../../art/stairs.webp" alt="">
+<h1>The integral of 1/x on two disconnected intervals</h1>
+<div>
+<p>A student integrating 1/x from −1 to 1 often writes ln|x| and obtains ln 1 − ln 1 = 0, which is tempting and wrong in the ordinary sense. The function is unbounded at zero, and no single number is the area under its graph across that point; the two sides diverge separately.</p>
+<p>The clean object is the antiderivative on each side of the missing point. On (0, ∞), every antiderivative of 1/x is ln x + C₊; on (−∞, 0), every antiderivative is ln(−x) + C₋. The constants are independent because the domain is disconnected: no continuous path inside the domain joins the two intervals, so nothing forces the values of an antiderivative to agree, or even to be related. An antiderivative on a disconnected set is a function defined by a separate choice on each component, and the space of such choices has one free constant per component.</p>
+<p>An ordinary integral would require a limit in which the endpoints approach zero together with matching behavior on the two sides. That limit does not exist: ∫_a<sup>1</sup> dx/x = −ln a → +∞ as a → 0⁺, and ∫<sub>−1</sub><sup>b</sup> dx/x = ln(−b) → −∞ as b → 0⁻. Each piece fails on its own, and the sum never settles.</p>
+<p>The Cauchy principal value is a different prescription: cut out the symmetric gap (−ε, ε) and let ε → 0⁺. Then ∫<sub>−1</sub><sup>−ε</sup> dx/x + ∫<sub>ε</sub><sup>1</sup> dx/x = −ln ε + ln ε = 0, because on the negative side ∫<sub>−1</sub><sup>−ε</sup> dx/x = ln|−ε| − ln|−1| = ln ε, which tends to −∞, while on the positive side ∫<sub>ε</sub><sup>1</sup> dx/x = 0 − ln ε = −ln ε, which tends to +∞. The two divergent pieces are equal in magnitude and opposite in sign, so the symmetric cutoff cancels them exactly, and the principal value of 1/x from −1 to 1 is 0. That vanishing is a prescription, not a consequence of the integrand: an asymmetric cutoff, such as deleting (−ε, 2ε), leaves a residual −ln 2, and so no unconditional value exists.</p>
+<p>Why does the distinction matter? A single algebraic answer masks the possibility that two independent constants are hiding in a calculation. Integration over two disconnected intervals is the simplest laboratory for this: each component contributes its own constant, and an answer that fixes only their sum has quietly assumed a matching condition that the geometry never supplied. Boundary conditions, matching across a puncture, or a prescription like the Cauchy principal value are additional data, not consequences of the integrand.</p>
+<p>The same bookkeeping recurs wherever a domain is split, from piecewise potentials to Green&#x27;s functions on separated regions. The safe habit is to list the components first and count the constants before combining results. An integral over a punctured interval is not a value waiting to be read off; it is a pair of values plus a rule for comparing them, and until that rule is stated the expression is incomplete.</p>
+</div>
+<footer><a href="../../?topic=Analysis#archive">More on Analysis →</a></footer>
+</main></body></html>

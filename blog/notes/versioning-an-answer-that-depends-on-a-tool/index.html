@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Versioning an answer that depends on a tool · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　AI systems</p>
+<img class="plate-art" src="../../art/falcon.webp" alt="">
+<h1>Versioning an answer that depends on a tool</h1>
+<div>
+<p>A symbolic simplifier returns a compact expression for a query. The next release changes a default and the same query returns something different. Either output can be right; what matters is that the answer had a dependence on a tool whose rules were not recorded alongside it.</p>
+<p>Take the query &quot;simplify square root of x squared&quot;. One convention, usually valid when x is assumed real and nonnegative, returns x. Another, appropriate when x may be negative, returns the absolute value of x. Both are defensible. A provenance trail should state which assumption was in force, not merely which package version produced the answer.</p>
+<p>The replayable assumption set can be as plain as a short list attached to the result: simplify with a real-domain assumption x ≥ 0 gives x; the same expression with the domain check enabled gives |x|. If the release changes the default from the first to the second, the stored answer still carries the assumption that justified it, and a reader can see at once what changed and why the outputs differ.</p>
+<p>Provenance has a practical payoff. When a later calculation depends on a simplified form—plugging x into an inequality, say—the assumption x ≥ 0 is a premise of every step downstream. If x can in fact be negative, the error is not in the solver&#x27;s output but in the missing record that the output was conditional. Replaying the assumption set against the new tool version then distinguishes an honest default change from a genuine inconsistency.</p>
+<p>A single square root is a small case, but the pattern scales. Each derived quantity should carry the assumptions and tool revisions that produced it, and the assumptions should be testable against the domain of every use site. That is the difference between an answer and a cached guess about what the tool would have said under rules nobody wrote down.</p>
+</div>
+<footer><a href="../../?topic=AI%20systems#archive">More on AI systems →</a></footer>
+</main></body></html>

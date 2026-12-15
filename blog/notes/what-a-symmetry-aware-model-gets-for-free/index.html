@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a symmetry-aware model gets for free · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　AI for physics</p>
+<img class="plate-art" src="../../art/mountain.webp" alt="">
+<h1>What a symmetry-aware model gets for free</h1>
+<div>
+<p>Ask a model for the force on a particle at position x relative to a point source. Suppose x is a nonzero vector in three dimensions and the prediction respects every spatial rotation.</p>
+<div class="eq">F(Rx) = R F(x)</div>
+<p>Choose a rotation about x itself. The input stays fixed, so the output must remain unchanged under every rotation about that axis. Only a vector parallel to x can do this. Rotate x onto another vector of equal length and the proportionality factor must follow unchanged. The entire model reduces to F(x) = a(|x|) x.</p>
+<p>That still leaves a great deal to learn. A spring and an inverse-square attraction both satisfy this constraint. Neither the exponent nor the sign comes for free.</p>
+<p>The dimensionality matters. In the plane, rotation by ninety degrees commutes with every other proper rotation. The transverse rule F(x) = Jx therefore passes the same equivariance test in two dimensions. Requiring reflection symmetry as well excludes that example.</p>
+<p>Finally switch on a uniform external field E. Keeping E fixed while rotating the particle changes the physical problem. The right input now includes the field, and the symmetry test rotates x and E together. A model trained to produce only radial forces would fail here even with an unlimited supply of examples.</p>
+</div>
+<footer><a href="../../?topic=AI%20for%20physics#archive">More on AI for physics →</a></footer>
+</main></body></html>

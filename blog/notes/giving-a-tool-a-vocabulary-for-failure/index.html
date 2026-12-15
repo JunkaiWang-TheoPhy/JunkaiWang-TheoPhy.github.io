@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giving a tool a vocabulary for failure · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　AI systems</p>
+<img class="plate-art" src="../../art/falcon.webp" alt="">
+<h1>Giving a tool a vocabulary for failure</h1>
+<div>
+<p>A catalog query returns nothing. Before any remedy is chosen, ask what the empty result means. Three distinct facts can produce it: the product has no rows for the query, the query could not be evaluated because a required field was missing, or the search service did not answer in time. These are not gradations of one condition. They are different answers to different questions, and each licenses a different next step.</p>
+<p>Folding them into a single failure signal forces every caller to guess. A shopper sees &quot;no results&quot; and concludes the item is out of stock. A warehouse dashboard sees the same token and records zero inventory. The distinction between an observed zero and an unobserved value is precisely what a null in a statistical table is meant to protect, and it is the first thing lost when status codes are squashed together.</p>
+<p>A modest vocabulary keeps the distinction visible. Suppose the query returns, for each request, a status and an optional list of rows. A hypothetical catalog response for a discontinued item might be status=zero<sub>rows</sub> with an empty list: the query ran and matched nothing. A response for a malformed filter might be status=missing<sub>data</sub>, naming the absent field: evaluation could not proceed. A response with no answer within the deadline might be status=timeout with the elapsed time recorded.</p>
+<p>The downstream choices follow from the token. On zero<sub>rows</sub>, an interface may honestly say the item was not found and offer related searches. On missing<sub>data</sub>, it should report an incomplete query, request the missing attribute, and avoid caching the outcome as a fact about the catalog. On timeout, the caller may retry with a backoff, serve a cached answer if one exists, or widen the deadline for an expensive query. Each branch treats the absence of rows as evidence of a different kind.</p>
+<p>The vocabulary is small, but it disciplines the rest of the system. Retry logic keys on timeout only. Data-quality alerts key on missing<sub>data</sub>. Inventory dashboards key on zero<sub>rows</sub> and know they are seeing measured emptiness. Before adding a status, ask which downstream decision it changes; a token that changes no decision is decoration.</p>
+<p>The question was never how to display an empty search. It was how to keep three different silences distinguishable at the moment someone decides what to do next. A catalog that says zero<sub>rows</sub> when it means missing<sub>data</sub> has not communicated a fact; it has invited a wrong conclusion.</p>
+</div>
+<footer><a href="../../?topic=AI%20systems#archive">More on AI systems →</a></footer>
+</main></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A real field with complex Fourier coefficients · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Fields &amp; particles　/　Quantum field theory</p>
+<img class="plate-art" src="../../art/waves.webp" alt="">
+<h1>A real field with complex Fourier coefficients</h1>
+<div>
+<p>Watch a classical real field φ(x, t) assigned to every point of space. Its Fourier transform picks out plane waves e<sup>i k·x</sup>, and the reality of φ forces the coefficient at k to be the complex conjugate of the coefficient at −k. Write φ(x, t) = Σ<sub>k</sub> [a<sub>k</sub> e<sup>i(k·x − ω<sub>k</sub> t)</sup> + a<sub>k</sub>* e<sup>−i(k·x − ω<sub>k</sub> t)</sup>] summed over half the space. Reality is already satisfied by construction, and the pair k and −k is tied together as one degree of freedom.</p>
+<p>Quantization changes the logic. Each plane-wave mode with wavevector k becomes an independent harmonic oscillator, and its annihilation operator a<sub>k</sub> acts on Fock space with commutator [a<sub>k</sub>, a<sub>k′</sub>†] = δ<sub>k,k′</sub>. Now a<sub>k</sub> and a<sub>−k</sub> are independent operators. The reality condition on the field reappears as a hermiticity condition, φ = φ†, which pairs the operator a<sub>k</sub> with the creation operator a<sub>−k</sub>† appearing in the conjugate term. A real field carries modes labeled by all of k, and the mode with momentum −ħk is a distinct oscillator whose excitations are particles of opposite momentum.</p>
+<p>Why must the two momenta be distinct? Because momentum is a conserved label, and a single oscillator has one energy and one momentum value. A plane wave e<sup>i k·x</sup> built from a definite momentum mode and the conjugate wave e<sup>−i k·x</sup> differ in both energy-momentum sign convention and spatial variation. Under a Lorentz boost, the mode at k maps to a boosted momentum, while −k maps separately; they cannot be identified.</p>
+<p>The particle count grows accordingly. A free real scalar field has field Fock states indexed by occupation numbers n<sub>k</sub> for every momentum k, with zero-point energy Σ<sub>k</sub> ½ħω<sub>k</sub> subtracted by normal ordering. The state with one particle of momentum ħk is a<sub>k</sub>†|0⟩; the state of momentum −ħk is a<sub>−k</sub>†|0⟩. Both are necessary to represent a real field&#x27;s interference pattern: superpose many such states in a coherent combination and the expectation value ⟨φ⟩ becomes a classical real wave.</p>
+<p>The subtlety is that the pairing is between k and −k in the field, not between two independent physical particles in general. In the Heisenberg picture the real field at time t is determined by the full set of independent modes, and the conjugate appears because the field is real-valued, not because the vacuum is symmetric. Charge conjugation and parity act on these labels too, but they act on distinct oscillators.</p>
+<p>A real field thus has a rich momentum content at every instant, with infinitely many independent creation-annihilation pairs. Forgetting half the modes is not a doubling trick but a convenience of the classical description, where reality reduces the independent data. In the quantum theory the price of hermiticity is that the creation operator at k is tied to the annihilation operator at −k; the pair k, −k stands as two honest degrees of freedom in the canonical commutation relations, not as partners anticommuting in momentum.</p>
+</div>
+<footer><a href="../../?topic=Quantum%20field%20theory#archive">More on Quantum field theory →</a></footer>
+</main></body></html>

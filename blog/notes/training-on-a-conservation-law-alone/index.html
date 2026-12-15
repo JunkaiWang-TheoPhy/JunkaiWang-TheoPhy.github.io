@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Training on a conservation law alone · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
+<body><main class="paper">
+<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
+<p class="meta">Artificial intelligence　/　AI for physics</p>
+<img class="plate-art" src="../../art/mountain.webp" alt="">
+<h1>Training on a conservation law alone</h1>
+<div>
+<p>Give a network two outputs, q and p, and penalize any change in the energy of a harmonic oscillator. Suppose it learns the following trajectory, with θ an arbitrary smooth function of time.</p>
+<div class="eq">q = A cos θ,    p = −A √(mk) sin θ</div>
+<p>Substitute the outputs into H = p²/(2m) + kq²/2. The sine and cosine squares add to one, leaving kA²/2. This is the correct physical energy. Its derivative vanishes even if θ stops for a minute or begins to run backward.</p>
+<p>The missing condition is a clock. Hamilton’s first equation requires dq/dt = p/m. Away from the turning points that forces dθ/dt = √(k/m). At a turning point the second equation, dp/dt = −kq, supplies the same constraint. The two residuals together fix the rate everywhere on a nonzero orbit.</p>
+<p>There is a detail here that matters when designing the model. If p is constructed by differentiating q and multiplying by m, the two outputs are already tied together. A wrong constant frequency will generally fail the energy check in that architecture. The counterexample relies on predicting the two coordinates independently.</p>
+<p>Before adding another term to a loss, I like to ask which curves can make the current one exactly zero. For this oscillator a whole family of clocks can.</p>
+</div>
+<footer><a href="../../?topic=AI%20for%20physics#archive">More on AI for physics →</a></footer>
+</main></body></html>

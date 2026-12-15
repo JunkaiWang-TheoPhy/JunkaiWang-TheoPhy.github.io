@@ -22,15 +22,17 @@ for(const el of [q,year,kind]){
  el.value=params.get(el.name)||'';
  if(el.selectedIndex===-1)el.selectedIndex=0;
 }
-function filterButton(label,value,count,sub=false){
+function filterButton(label,value,sub=false){
  const button=document.createElement('button');
  button.type='button';
  button.className=sub?'sub':'';
  button.dataset.filter=value;
  button.textContent=label;
- const number=document.createElement('span');
- number.textContent=count;
- button.append(number);
+ if(!value){
+  const total=document.createElement('span');
+  total.textContent=cards.length;
+  button.append(total);
+ }
  button.setAttribute('aria-pressed',sub?topic===value:field===value&&!topic);
  button.onclick=()=>{
   if(sub)topic=topic===value?'':value;
@@ -44,10 +46,10 @@ function filterButton(label,value,count,sub=false){
 function menu(){
  subjects.replaceChildren();
  for(const f of ['',groups[0],physics,...groups.slice(1)]){
-  filterButton(f||'All subjects',f,cards.filter(c=>belongs(c,f)).length);
+  filterButton(f||'All subjects',f);
   if(f&&field===f){
    const ts=[...topics].filter(([t,g])=>g===f).map(([t])=>t).sort();
-   for(const t of ts)filterButton(t,t,cards.filter(c=>tags(c).includes(t)).length,true);
+   for(const t of ts)filterButton(t,t,true);
   }
  }
 }
@@ -56,7 +58,7 @@ function show(){
  more.hidden=limit>=matches.length;
  byId('end').hidden=!more.hidden||!matches.length;
  document.querySelector('output').textContent=matches.length?
-   Math.min(limit,matches.length)+' of '+matches.length+' entries':'No matches. Try a broader search.';
+   (matches.length===cards.length?'Archive':'Filtered results'):'No matches. Try a broader search.';
  history.replaceState({limit},'',location.href);
 }
 function refresh(initial=false){
