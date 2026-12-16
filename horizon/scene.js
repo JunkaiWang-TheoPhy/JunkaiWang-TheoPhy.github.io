@@ -136,7 +136,7 @@
     ctx.fillStyle=beam;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(end,ly-14);ctx.lineTo(end,ly+1);ctx.fill();
     glow(ctx,lx,ly,9,'255,183,80',.6+.35*sweep);
     const [cx,cy]=ring,rx=portrait?90:108,ry=portrait?5:6;
-    const q=phase==='burst'?clamp(nowTime/1.7):0;
+    const q=phase==='burst'?clamp(nowTime/impact):0;
     const theta=phase==='burst'?s*.66+(q*q)*turn*2.5:s*.66;
     for(const sign of [-1,1]){
       for(let i=0;i<44;i++){
@@ -250,38 +250,128 @@
     }
     fx.restore();
   }
+  // A reusable turbulent shell. Sample noise in Cartesian coordinates so
+  // the expanding filaments have no polar seam at the edge of the field.
+  let plasma;
+  function makePlasma(){
+    const size=768, layer=document.createElement('canvas');
+    layer.width=layer.height=size;
+    const ctx=layer.getContext('2d'), img=ctx.createImageData(size,size);
+    const noise=new Float32Array(size*size);
+    for(let step=128;step>=2;step/=2){
+      const n=size/step+1,grid=Float32Array.from({length:n*n},(_,i)=>rnd(i+step*191)-.5);
+      const weight=Math.pow(step/128,.38);
+      for(let j=0;j<size;j++){
+        const v=smooth(j%step/step),row=Math.floor(j/step)*n;
+        for(let i=0;i<size;i++){
+          const u=smooth(i%step/step),k=row+Math.floor(i/step);
+          const a=grid[k]+u*(grid[k+1]-grid[k]);
+          const b=grid[k+n]+u*(grid[k+n+1]-grid[k+n]);
+          noise[j*size+i]+=(a+(b-a)*v)*weight;
+        }
+      }
+    }
+    for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+      const k=j*size+i,dx=i*2/size-1,dy=j*2/size-1;
+      const d=Math.sqrt(dx*dx+dy*dy),v=noise[k];
+      const r=d*(1+.17*v),edge=Math.abs(r-.78);
+      const crest=Math.exp(-edge*26),cloud=Math.exp(-edge*6);
+      const folds=Math.pow(.5+.5*Math.sin(47*r+v*7),3);
+      const hot=crest+cloud*(.22+folds*.72);
+      const gas=(1-smooth(d))*Math.abs(v+.1);
+      const a=(1-smooth((d-.82)/.18))*smooth((.91-r)/.12);
+      img.data.set([25+430*hot+130*gas,16+210*hot+115*gas,
+        32+75*hot+280*gas,255*a],4*k);
+    }
+    ctx.putImageData(img,0,0);
+    return layer;
+  }
+
+  const impact=1.35;
   function expansion(sec){
-    const [x,y]=detector(),radius=Math.hypot(vw,vh);
-    const u=clamp((sec-1.7)/1.55);
-    const form=smooth((sec-2.35)/2.15);
-    if(sec<1.7){
-      const q=smooth((sec-.65)/1.05);
-      glow(fx,x,y,1+q*105,'160,236,255',q);
+    const [x,y]=detector(),age=sec-impact;
+    const far=Math.hypot(Math.max(x,vw-x),Math.max(y,vh-y));
+    const unit=Math.min(vw,vh);
+    fx.save();
+    fx.translate(x,y);
+    if(age<0){
+      const q=sec/impact,pinch=smooth((q-.72)/.28);
+      fx.fillStyle='rgba(1,5,17,'+(.76*q*q)+')';
+      fx.fillRect(-x,-y,vw,vh);
+      const width=(portrait?90:108)*scale;
+      fx.globalCompositeOperation='lighter';
+      for(const sign of [-1,1]){
+        const head=sign*width*(1-pinch);
+        line(fx,head,0,sign*width,0,1+q*2,'#69dfff');
+        glow(fx,head,0,unit*.032,'92,222,255',q);
+        dot(fx,head,0,q*3,'#dcffff');
+      }
+      glow(fx,0,0,unit*(.025+.14*q)*(1-.9*pinch),'100,202,255',q);
+      dot(fx,0,0,2+q*3,'#fff');
+      fx.restore();
       return;
     }
-    const r=radius*u*u;
-    glow(fx,x,y,104+u*radius,'195,241,255',1-smooth(u*3));
-    const light=fx.createRadialGradient(x,y,0,x,y,Math.max(r,2));
-    light.addColorStop(0,'#fffef0');light.addColorStop(.73,'#fff6d9');
-    light.addColorStop(.91,'#ffcc76');light.addColorStop(1,'#ffeec000');
-    fx.fillStyle=light;fx.fillRect(0,0,vw,vh);
-    for(let j=0;j<4;j++){
-      fx.beginPath();fx.arc(x,y,r*(1+j*.055),0,turn);
-      fx.lineWidth=3-j*.7;fx.strokeStyle='#fffde7aa';fx.stroke();
+
+    // Fast initial expansion, then a slower cooling front. Each ray keeps
+    // the same direction and speed rank for the entire flight.
+    const u=age/1.52;
+    const reach=far*(1-Math.exp(-2.65*u)+.55*u);
+    const cool=smooth((age-1.15)/.96);
+    const form=smooth((age-1.56)/1.55);
+    const flash=Math.exp(-age*4.3);
+    if(age<2.14){
+      const r=reach*1.34;
+      fx.drawImage(plasma,-r,-r,2*r,2*r);
+      fx.globalCompositeOperation='lighter';
+      fx.save();
+      fx.rotate(-.4*age);
+      const fade=1-smooth((age-.36)/1.37);
+      fx.globalAlpha=.7*fade;
+      fx.drawImage(plasma,-r*.79,-r*.79,r*1.58,r*1.58);
+      fx.restore();
+      fx.globalAlpha=.15+.85*fade;
+      const rim=fx.createRadialGradient(0,0,0,0,0,Math.max(1,reach*1.21));
+      rim.addColorStop(0,'#fffce5');rim.addColorStop(.12,'#ffb457ca');
+      rim.addColorStop(.46,'#bf42252a');rim.addColorStop(.82,'#ba632015');
+      rim.addColorStop(.87,'#ffcb7166');rim.addColorStop(.89,'#ffebcfbd');
+      rim.addColorStop(.90,'#ffbc5450');rim.addColorStop(1,'#ff904000');
+      fx.fillStyle=rim;fx.fillRect(-x,-y,vw,vh);
+      for(let i=1;i<=480;i++){
+        const a=rnd(i)*turn,dx=Math.cos(a),dy=Math.sin(a);
+        const end=reach*(.28+1.47*rnd(i+732));
+        const tail=end*(.08+.84*rnd(i+840));
+        const intensity=(.17+.83*rnd(i+950))*(1-cool);
+        fx.globalAlpha=intensity*(.24+.76*fade);
+        line(fx,dx*tail,dy*tail,dx*end,dy*end,
+          (.4+1.7*rnd(i+700))*unit/800,i%4?'#ffb66799':'#92d9ff91');
+        if(i%3===0)dot(fx,dx*end,dy*end,1.25,'#fff9cf');
+      }
+      fx.globalAlpha=fade;
+      glow(fx,0,0,unit*(.12+flash*.63),'255,225,175',1);
+      fx.save();fx.scale(1,.065);
+      glow(fx,0,0,far*(.36+flash),'255,246,196',1);
+      fx.restore();
+      fx.globalAlpha=1;
+      fx.globalCompositeOperation='source-over';
     }
-    fx.globalAlpha=smooth((sec-2.58)/.6);fx.fillStyle='#f8f7f2';fx.fillRect(0,0,vw,vh);
+    fx.globalAlpha=cool;
+    fx.fillStyle='#f8f7f2';fx.fillRect(-x,-y,vw,vh);
+    if(age<.85)fx.globalCompositeOperation='lighter';
     for(const p of grains){
-      const a=p.seed*turn,b=rnd(p.x+p.y)*r*1.18;
-      const px=x+b*Math.cos(a),py=y+b*Math.sin(a),f=smooth((form-p.seed*.16)/.84);
-      fx.fillStyle=u<.85?'#fffbd5':p.color;fx.globalAlpha=p.alpha;
-      fx.fillRect(px+(p.x-px)*f,py+(p.y-py)*f,p.size*1.55,p.size*1.55);
+      const a=p.seed*turn, d=rnd(p.x+p.y), b=d*reach;
+      const f=smooth((form-p.seed*.22)/.78);
+      const px=Math.cos(a)*b,py=Math.sin(a)*b;
+      fx.globalAlpha=p.alpha;
+      fx.fillStyle=cool>.5?p.color:(d>.65?'#fff3b6':'#cef4ff');
+      const size=p.size*(2.3-.75*f);
+      fx.fillRect(px+(p.x-x-px)*f,py+(p.y-y-py)*f,size,size);
     }
-    fx.globalAlpha=1;
-    if(sec>3.3){
+    fx.restore();
+    if(age>2.18){
       night.style.opacity=0;
       document.body.classList.remove('night');
-      home.style.opacity=smooth((sec-3.5)/1.1);
-      fx.canvas.style.opacity=1-smooth((sec-4.14)/.66);
+      home.style.opacity=smooth((age-2.45)/.94);
+      fx.canvas.style.opacity=1-smooth((age-2.85)/.6);
     }
   }
   function finish(toNight){
@@ -317,7 +407,7 @@
     if(phase==='day')return;
     if(!still&&previous)elapsed+=Math.min(.065,(now-previous)/1000);
     previous=now;
-    nowTime=(now-start)/1000;
+    nowTime=Math.max(0,now-start)/1000;
     if(phase!=='night'){
       fx.clearRect(0,0,vw,vh);
       if(phase==='in')eclipse(nowTime);else expansion(nowTime);
@@ -346,6 +436,11 @@
       still=paused||reduced.matches;
       el('still').textContent=still?'Play':'Pause';
       updateClock();
+      if(!plasma&&!still){
+        const prepare=()=>{if(phase!=='day')plasma??=makePlasma()};
+        if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:900});
+        else setTimeout(prepare,150);
+      }
     }else window.dispatchEvent(new Event('horizonleave'));
     layout();
     if(!instant)sample();
@@ -355,6 +450,7 @@
     document.body.classList.remove('blackhole-capture');
     document.body.classList.add('beyond','travelling');
     home.inert=night.inert=true;night.hidden=false;
+    if(!toNight && !still && !reduced.matches)plasma??=makePlasma();
     phase=toNight?'in':'burst';start=performance.now();
     if(!toNight)el('farshore').style.maskImage='none';
     if(instant||reduced.matches||still){finish(toNight);return}
