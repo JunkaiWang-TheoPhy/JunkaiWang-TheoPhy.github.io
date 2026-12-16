@@ -84,21 +84,58 @@
   function line(ctx,x,y,a,b,width,color){
     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
   }
-  // A small chain of cloth segments, pinned to the shoulder and free at its tip.
-  function ribbon(ctx,time){
-    const [x,y]=portrait?[360,536]:[669,210];
-    const len=portrait?37:43;
-    const top=[],bottom=[];
-    let a=x,b=y;
-    for(let i=0;i<=18;i++){
-      const f=i/18,angle=.55-.55*f+f*(.56*Math.sin(6*f-time*2.1)+.23*Math.sin(11*f-time*3));
-      const breadth=(1-.48*f)*2.2;
-      top.push([a+Math.sin(angle)*breadth,b-Math.cos(angle)*breadth]);
-      bottom.unshift([a-Math.sin(angle)*breadth,b+Math.cos(angle)*breadth]);
-      a+=len/18*Math.cos(angle);b+=len/18*Math.sin(angle);
+  // Cubic guides in the landscape artwork's native pixels, from tie to tip.
+  // Each cross-section rolls in depth as the wind travels along the curl.
+  const locks = [
+    [108,87, 137,136, 197,81, 185,121,  3.1,.4],
+    [110,99, 145,146, 213,100, 204,153,  2.6,1.2],
+    [109,92, 104,146, 199,110, 180,173,  8.2,2.1],
+    [92,113, 124,164, 193,134, 192,174, 5.6,3.4],
+    [81,113, 85,163, 182,143, 161,192,  6.4,4.5],
+    [95,135, 105,180, 159,158, 145,191, 3,5.1]
+  ];
+  function hair(ctx,time){
+    if(still&&elapsed===0)return;
+    ctx.save();
+    ctx.scale(w/(portrait?941:1672),h/(portrait?1672:941));
+    if(portrait){ctx.translate(655,1020);ctx.scale(.77,.79)}
+    else ctx.translate(1280,310);
+    const wind=time*1.8;
+    for(const [ax,ay,bx,by,cx,cy,dx,dy,width,phase] of locks){
+      ctx.globalAlpha=.52+.12*Math.cos(phase+.45*Math.sin(wind));
+      let x=ax,y=ay,z=0;
+      const edges=[[],[],[],[]];
+      for(let j=1;j<=24;j++){
+        const u=j/24,v=1-u;
+        const lag=wind-2.7*u+.25*phase;
+        const bend=Math.sin(lag)+.45*Math.sin(lag*1.72+phase);
+        const depth=u*u*12*Math.cos(lag+phase);
+        const perspective=330/(330-depth);
+        const px=ax+perspective*(v*v*v*ax+3*v*v*u*bx+3*v*u*u*cx+u*u*u*dx-ax+u*u*(6*bend+3));
+        const py=ay+perspective*(v*v*v*ay+3*v*v*u*by+3*v*u*u*cy+u*u*u*dy-ay+u*u*9*Math.sin(lag+.8+phase*.18));
+        const roll=.55*Math.sin(phase+5*u+.4*bend);
+        const r=width*Math.sin(pi*u)**1.07*perspective*Math.cos(roll);
+        const size=Math.hypot(px-x,py-y,depth-z)||1;
+        const nx=(py-y)/size,ny=(x-px)/size;
+        const highlight=.48+.35*roll;
+        for(const [k,f] of [-1,highlight-.12,highlight,1].entries())
+          edges[k].push([px+r*f*nx,py+r*f*ny]);
+        x=px;y=py;z=depth;
+      }
+      // Warm rim light falls off towards the shoulder.
+      for(const [i,lo,hi] of [[0,0,3],[1,1,3],[2,1,2]]){
+        const shade=ctx.createLinearGradient(ax,ay,x,y);
+        shade.addColorStop(0,'#341b1000');
+        shade.addColorStop(.48,['#361b14cc','#8c4926a8','#d2844780'][i]);
+        shade.addColorStop(.85,['#6e371ccc','#b96b3590','#ffcd8375'][i]);
+        shade.addColorStop(1,'#ffcd8355');
+        ctx.beginPath();ctx.moveTo(ax,ay);
+        for(const pt of edges[hi])ctx.lineTo(...pt);
+        for(let j=edges[lo].length-1;j>=0;j--)ctx.lineTo(...edges[lo][j]);
+        ctx.closePath();ctx.fillStyle=shade;ctx.fill();
+      }
     }
-    ctx.beginPath();for(const [x,y] of [...top,...bottom])ctx.lineTo(x,y);
-    ctx.closePath();ctx.fillStyle='#9d5438';ctx.fill();ctx.strokeStyle='#f8bb74aa';ctx.lineWidth=.42;ctx.stroke();
+    ctx.restore();
   }
   function paint(){
     const ctx=weather,s=elapsed;
@@ -157,7 +194,7 @@
       dot(ctx,pointer.x,pointer.y,1.4,'#fffea2');
     }
     ctx.globalCompositeOperation='source-over';
-    ribbon(ctx,s);
+    hair(ctx,s);
     // Wind lifts the loose coat hem below the seated observer's hip.
     const [hx,hy]=portrait?[273,603]:[544,301];
     const wind=Math.sin(s*1.9)+.42*Math.sin(s*4.4);
