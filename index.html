@@ -38,7 +38,7 @@ body.flying,body.flying *,body.blackhole-capture,body.blackhole-capture *{cursor
 #contact em{font:12px system-ui;margin-left:12px;color:#375f7b}
 #contact :is(a,button):hover{color:#a35530}
 @media(max-width:700px){#contact{top:58px;padding:22px;font-size:17px}.nav{flex-shrink:0;gap:10px}.nav button{font-size:8px}.mark span{display:none}}
-</style></head><body><div id="ship" hidden aria-hidden="true"></div><canvas id="sky" aria-hidden="true"></canvas><main id="home"><header><div class="mark"><i></i><span>J. Wang &nbsp; / &nbsp; Personal universe / II</span></div><div class="nav"><a hidden href="about/" target="_blank" rel="noopener">Academic site ↗</a><a href="https://github.com/junkaiwang-theophy" target="_blank" rel="noopener">GitHub ↗</a><button class="contact-toggle" popovertarget="contact">Contact</button><button id="motion" aria-label="Toggle animation">Pause</button></div></header>
+</style><link rel="stylesheet" href="horizon/scene.css"><link rel="stylesheet" href="horizon/instruments.css"></head><body><div id="ship" hidden aria-hidden="true"></div><canvas id="sky" aria-hidden="true"></canvas><main id="home"><header><div class="mark"><i></i><span>J. Wang &nbsp; / &nbsp; Personal universe / II</span></div><div class="nav"><a hidden href="about/" target="_blank" rel="noopener">Academic site ↗</a><a href="https://github.com/junkaiwang-theophy" target="_blank" rel="noopener">GitHub ↗</a><button class="contact-toggle" popovertarget="contact">Contact</button><a id="crossing" href="#horizon" aria-label="Enter Beyond the Horizon" title="Beyond the Horizon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M20.8 14.5A9.2 9.2 0 0 1 9.5 3.2a9.2 9.2 0 1 0 11.3 11.3Z"/><path d="M16 3v7m-3.5-3.5h7"/></svg></a><button id="motion" aria-label="Toggle animation">Pause</button></div></header>
 <aside id="contact" popover aria-label="Contact">
 <svg width="103" height="100" viewBox="0 0 103 100" aria-hidden="true">
 <g fill="none" stroke="#7e9eb4" stroke-width=".8" transform="rotate(-38 90 80)"><ellipse cx="90" cy="80" rx="84" ry="30"/><ellipse cx="90" cy="80" rx="68" ry="22"/><circle fill="#1d528a" cx="90" cy="50" r="4"/></g>
@@ -126,7 +126,7 @@ function leaveField(){
  document.body.classList.remove('flying');
 }
 addEventListener('pointermove',e=>{
- if(e.pointerType==='touch'){leaveField();return}
+ if(document.body.classList.contains('beyond')||e.pointerType==='touch'){leaveField();return}
  const x=e.clientX/sceneScale,y=(e.clientY+scrollY)/sceneScale;
  if(!mouse.active){mouse.x=shipX=x;mouse.y=shipY=y}
  mouse.tx=x;mouse.ty=y;mouse.active=true;
@@ -177,7 +177,8 @@ function closeWorld(){let prev=selected;selected=-1;detail.classList.remove('ope
 function shape(k,p){let a=p.u*Math.PI*2,b=p.v*Math.PI*2,r=Math.pow(p.w,.55),q=t*.19, x=0,y=0,z=0;
 switch(k){case 0:{let arm=Math.floor(p.s*3),a1=a+arm*2.094+r*4+q;let rr=.12+.9*r;x=rr*Math.cos(a1);y=.8*rr*Math.sin(a1);x+=.13*Math.cos(3*a+q*2);y+=.13*Math.sin(3*a+q*2);break}case 1:{let branch=Math.floor(p.s*7),ang=branch*.897+Math.sin(r*5+q)*.65;let noise=(p.u-.5)*.48*(1-r);x=r*Math.cos(ang)+noise*Math.cos(ang+1.57);y=r*Math.sin(ang)+noise*Math.sin(ang+1.57);break}case 2:{let u=p.u*2-1,v=p.v*2-1;x=u*.94;y=v*.55+.30*Math.sin(u*5+q*2)+.12*Math.cos(v*7+q);z=p.w-.5;break}case 3:{let u=p.u*2-1,v=p.v*2-1;let a1=Math.atan2(v,u),rr=Math.min(1,Math.hypot(u,v));let env=Math.abs(Math.cos(3*a1+q))*Math.sin(rr*7+q*2);x=rr*Math.cos(a1);y=rr*Math.sin(a1)*.74+env*.21;break}case 4:{let rr=.25+.8*Math.pow(p.w,2),ang=a+rr*2.5+q;x=rr*Math.cos(ang);y=.47*rr*Math.sin(ang)+.11*Math.sin(b);z=Math.sin(ang);break}case 5:{let arm=Math.floor(p.u*6),ang=arm*Math.PI/3+q*.25;let rr=.12+.9*p.v;let f=(p.w-.5)*.21;x=rr*Math.cos(ang)+f*Math.cos(ang+1.57);y=rr*Math.sin(ang)+f*Math.sin(ang+1.57);break}case 6:{let branch=Math.floor(p.s*4),ang=branch*1.57+Math.sin(r*5+branch)*.4+q*.3;x=r*Math.cos(ang)+(p.u-.5)*.28;y=r*Math.sin(ang)+(p.v-.5)*.28;break}case 7:{x=(p.u-.5)*1.8;y=.42*Math.sin(x*3+q)+.25*Math.sin(x*6-q)+(p.v-.5)*.65;break}case 8:{let rr=.2+.85*r,ang=a+q*1.3+.4*Math.sin(b);x=rr*Math.cos(ang)*(.7+.25*Math.sin(ang*4+q));y=rr*Math.sin(ang)*(.7+.25*Math.cos(ang*4+q));break}case 9:{let u=p.u*2-1;let band=Math.floor(p.s*5)-2;x=u;y=band*.25+.19*Math.sin(u*5+band+q*2)+(p.v-.5)*.12;break}}
 let rot=.15*Math.sin(q+k);return[x*Math.cos(rot)-y*Math.sin(rot),x*Math.sin(rot)+y*Math.cos(rot),z]}
-function point(x,y,r,col,alpha,force=1){if(mouse.active&&!paused){let dx=x-mouse.x,dy=y-mouse.y,d2=dx*dx+dy*dy,reach=125;if(d2<reach*reach){let d=Math.sqrt(d2)||1,f=(1-d/reach)**2*32*force;x+=(-dy*.5+dx*.45)/d*f;y+=(dx*.5+dy*.45)/d*f;alpha=Math.min(.95,alpha+.24*(1-d/reach));r*=1+.45*(1-d/reach)}}g.fillStyle=`rgba(${col[0]},${col[1]},${col[2]},${alpha})`;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+let collectGrains=null;
+function point(x,y,r,col,alpha,force=1){if(collectGrains){collectGrains(x,y,r,col,alpha);return}if(mouse.active&&!paused){let dx=x-mouse.x,dy=y-mouse.y,d2=dx*dx+dy*dy,reach=125;if(d2<reach*reach){let d=Math.sqrt(d2)||1,f=(1-d/reach)**2*32*force;x+=(-dy*.5+dx*.45)/d*f;y+=(dx*.5+dy*.45)/d*f;alpha=Math.min(.95,alpha+.24*(1-d/reach));r*=1+.45*(1-d/reach)}}g.fillStyle=`rgba(${col[0]},${col[1]},${col[2]},${alpha})`;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
 
 /* V6: four semantic homepage glyphs. Cosmic web is a schematic, not simulation data;
    black hole is an artistic projection, not relativistic ray tracing. */
@@ -417,8 +418,32 @@ function semanticCloud(k,cx,cy,S,focus){
 }
 
 function cloud(k,cx,cy,size,focus,large=false){if([3,6,7].includes(k)){referenceCloud(k,cx,cy,size,focus);return;}if([3,4,6,7,8].includes(k)){semanticCloud(k,cx,cy,size,focus);return;}let col=colors[k];let arr=pts[k];let n=large?arr.length:W<=700?300:arr.length;let glow=g.createRadialGradient(cx,cy,0,cx,cy,size*1.45);glow.addColorStop(0,`rgba(${col.join(',')},${focus?.075:.025})`);glow.addColorStop(1,`rgba(${col.join(',')},0)`);g.fillStyle=glow;g.fillRect(cx-size*1.5,cy-size*1.5,size*3,size*3);for(let j=0;j<n;j++){let p=arr[j],s=shape(k,p);let wob=.04*Math.sin(t*.7+p.p*18);let x=cx+(s[0]+wob)*size,y=cy+(s[1]+wob*Math.cos(p.u*12))*size;let alpha=(.13+p.s*.48)*(focus?1.3:1);point(x,y,(large?.9:.48)+p.p*(large?1.4:.85),col,alpha,1.2)}}
-function frame(now){dt=Math.min((now-last)/1000||0,.04);last=now;if(!paused)t+=dt;g.clearRect(0,0,W,H);if(mouse.active){mouse.x+=(mouse.tx-mouse.x)*.16;mouse.y+=(mouse.ty-mouse.y)*.16;}for(let i=0;i<stars.length;i++){let p=stars[i];let x=p[0]*W+Math.sin(t*.12+i)*3,y=p[1]*H+Math.cos(t*.1+i)*3;point(x,y,p[2]*.65+.22,[104,111,101],.045+p[2]*.19,.8)}
+let dayFrame;
+function frame(now){if(document.body.classList.contains('beyond'))return;dt=Math.min((now-last)/1000||0,.04);last=now;if(!paused)t+=dt;g.clearRect(0,0,W,H);if(mouse.active){mouse.x+=(mouse.tx-mouse.x)*.16;mouse.y+=(mouse.ty-mouse.y)*.16;}for(let i=0;i<stars.length;i++){let p=stars[i];let x=p[0]*W+Math.sin(t*.12+i)*3,y=p[1]*H+Math.cos(t*.1+i)*3;point(x,y,p[2]*.65+.22,[104,111,101],.045+p[2]*.19,.8)}
 if(selected<0){catCollapse+=(((hover===3)?1:0)-catCollapse)*.12;const cy=H*.485;g.strokeStyle='rgba(105,113,102,.11)';g.lineWidth=.65;g.setLineDash([1,8]);for(let j=0;j<2;j++){g.beginPath();g.ellipse(W/2,cy,rx*(1-j*.13),ry*(1-j*.13),0,0,Math.PI*2);g.stroke()}g.setLineDash([]);for(let i=0;i<10;i++){let [x,y]=anchor(i),size=cloudSize;let b=nodes[i];b.style.left=x+'px';b.style.top=(y+(W<=700?11:16))+'px';let focus=hover===i;cloud(i,x,y-8,size*(focus?1.16:1),focus);let [nx,ny]=anchor((i+1)%10);for(let j=0;j<22;j++){let f=(j/22+t*.025+i*.17)%1;let xx=x+(nx-x)*f,yy=y+(ny-y)*f;point(xx,yy,.45,colors[i],.05+.08*Math.sin(f*Math.PI))}}}else{transition=paused?1:Math.min(1,transition+dt*1.4);let e=1-(1-transition)**3;let x=W*(.65+.12*e),y=H*.34-scrollY*.32;cloud(selected,x,y,Math.min(W*.32,H*.42)*(.5+.5*e),true,true)}
 if(selected<0){let [bx,by]=anchor(4);blackX=bx;blackY=by-8;blackR=cloudSize*(hover===4?1.16:1)*.29;let d=Math.hypot(mouse.tx-blackX,mouse.ty-blackY);if(mouse.active&&!paused&&!captured&&d<blackR&&t-releaseAt>0.7){captured=true;captureX=mouse.tx;captureY=mouse.ty;trail.length=0;}if(captured&&(!mouse.active||paused||Math.hypot(mouse.tx-captureX,mouse.ty-captureY)>blackR*1.65)){captured=false;releaseAt=t;trail.length=0;mouse.x=mouse.tx;mouse.y=mouse.ty;}document.body.classList.toggle('blackhole-capture',captured);document.body.style.cursor=captured?'none':'';nodes[4].style.cursor=captured?'none':'';let age=t-releaseAt;if(age>=0&&age<1.35&&!paused){for(let z=0;z<3;z++){let f=age-z*.11;if(f<0)continue;g.beginPath();/* V12: max ring radius 2.755× blackR, >50% tighter than V11 (5.86×). */g.arc(blackX,blackY,blackR*(1+f*1.3),0,Math.PI*2);g.strokeStyle=`rgba(${Math.round(250-35*f)},${Math.round(120*(1-Math.min(f,1)))},${Math.round(60+35*f)},${Math.max(0,.75*(1-f/1.35))})`;g.lineWidth=1.5;g.stroke();}}}else{captured=false;document.body.classList.remove('blackhole-capture');document.body.style.cursor='';nodes[4].style.cursor='';}if(captured)trail.length=0;
-drawShip(performance.now());requestAnimationFrame(frame)}requestAnimationFrame(frame);
-</script></body></html>
+drawShip(performance.now());dayFrame=requestAnimationFrame(frame)}dayFrame=requestAnimationFrame(frame);
+</script>
+<section id="horizon" hidden aria-label="Beyond the Horizon">
+  <div id="landscape">
+    <div id="skyline"></div><div id="farshore"></div><div id="nearshore"></div><div id="moonlight"></div>
+    <canvas id="weather" aria-hidden="true"></canvas>
+    <div id="places"></div>
+  </div>
+  <div class="night-title"><small>J. Wang　 /　 Personal universe　 II</small>
+    <h1>Beyond the <i>Horizon</i></h1>
+  </div>
+  <div class="night-nav">
+    <button data-open="menu" id="guide">Explore <kbd>⌘ K</kbd></button>
+    <button id="still">Pause</button>
+  </div>
+  <div class="night-foot">
+    <button id="dawn">← Universe</button>
+    <time id="nightTime"></time>
+    <button data-open="music" id="sound">♫　Sound</button>
+  </div>
+</section>
+<canvas id="passage" hidden aria-hidden="true"></canvas>
+<button id="skip" hidden>Skip animation ↗</button>
+<script src="horizon/instruments.js"></script>
+<script src="horizon/scene.js"></script></body></html>

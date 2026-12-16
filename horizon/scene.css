@@ -1,0 +1,88 @@
+#crossing{display:grid;place-items:center;width:28px;height:30px;color:#254969}
+#crossing:hover{color:#a05028}
+#horizon[hidden],#passage[hidden],#skip[hidden]{display:none}
+body.beyond{overflow:hidden}
+body.night{background:#04101c}
+body.night #home,body.night #sky{visibility:hidden}
+#horizon,#passage{position:fixed;inset:0;width:100%;height:100%;z-index:110}
+#horizon{isolation:isolate;overflow:hidden;background:#061221;color:#fff7d8;--ui:clamp(11px,.86vw,22px)}
+#landscape{position:absolute;inset:0;margin:auto;overflow:hidden}
+#skyline,#farshore,#nearshore,#moonlight,#weather,#places{position:absolute;inset:0;width:100%;height:100%}
+#skyline,#farshore,#nearshore,#moonlight{background:var(--lake) center/100% 100% no-repeat}
+/* The moon is exposed independently. Feather the moving boundaries so the
+   foreground and far shore share a single, precisely registered silhouette. */
+#skyline{mask-image:radial-gradient(circle at var(--moon),transparent 0 6%,black 13%),linear-gradient(black 24%,transparent 41%);mask-composite:intersect}
+.upright #skyline{mask-image:radial-gradient(circle at var(--moon),transparent 0 6%,black 13%),linear-gradient(black 39%,transparent 52%)}
+#moonlight{mask-image:radial-gradient(circle at var(--moon),black 0 13%,transparent 16%)}
+#farshore{mask-image:linear-gradient(transparent 17%,black 24% 48%,transparent 78%)}
+.upright #farshore{mask-image:linear-gradient(transparent 38%,black 43% 60%,transparent 78%)}
+#nearshore{mask-image:linear-gradient(transparent 39%,black 48%)}
+.upright #nearshore{mask-image:linear-gradient(transparent 50%,black 60%)}
+#horizon:not([inert]) #farshore{mask-image:none}
+#horizon:not([inert]) :is(#skyline,#nearshore,#moonlight){visibility:hidden}
+#weather,#places{pointer-events:none}
+#horizon:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#020e2240,transparent 16% 72%,#031320bd 98%),radial-gradient(ellipse 51% 42% at 0 100%,#001620db,transparent)}
+#horizon button,#horizon a,#skip{appearance:none;cursor:pointer;border:none;background:none;color:inherit;padding:0}
+#horizon :focus-visible,#skip:focus-visible{outline:2px solid #fffabc;outline-offset:4px}
+#horizon .night-title,.night-nav,.night-foot{position:absolute;z-index:3;left:4%;right:4%;display:flex;align-items:center;font:var(--ui)/1.5 ui-monospace,monospace;letter-spacing:.1em;text-shadow:0 1px 8px #001322}
+#horizon .night-title{bottom:12%;display:block;pointer-events:none;right:auto}
+.night-title small{font:inherit;letter-spacing:.22em;text-transform:uppercase}
+.night-title h1{font:normal clamp(36px,4.35vw,126px)/1 Georgia,serif;color:#fff9e8;margin:.19em 0;letter-spacing:-.055em}
+.night-title i{color:#e2eec8}
+.night-nav{top:max(4%,env(safe-area-inset-top));justify-content:flex-end;gap:1.5em}
+.night-foot{bottom:max(3%,env(safe-area-inset-bottom));justify-content:space-between;border-top:1px solid #dae3c752;padding-top:1em}
+#horizon :is(.night-nav,.night-foot) button,#skip{font:inherit;letter-spacing:.09em;text-transform:uppercase;min-height:34px;text-shadow:inherit}
+#horizon :is(.night-nav,.night-foot) button:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+#horizon #guide,#skip{border:1px solid #eff6db73;background:#03162299;backdrop-filter:blur(10px);border-radius:32px;padding:.65em 1.25em}
+#guide kbd{font:inherit;opacity:.72;margin-left:.8em}
+#horizon .spot{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:auto;min-width:44px;min-height:44px;width:5%;height:8%;border-radius:50%;text-decoration:none}
+#horizon .spot:before{content:'';border:1px solid #fff9;box-shadow:0 0 12px #00182260,inset 0 0 6px #14253845;border-radius:50%;width:1.35em;height:1.35em;font-size:var(--ui);transition:scale .3s}
+.spot:after{content:'';position:absolute;background:#fffce5;width:5px;height:5px;border-radius:50%;box-shadow:0 0 9px 2px #ffdf9e}
+#horizon .spot:hover:before,#horizon .spot:focus-visible:before{scale:1.5;border-color:white}
+.spot span{position:absolute;bottom:97%;white-space:nowrap;font:var(--ui) ui-monospace,monospace;border-radius:4px;padding:.6em .85em;background:#041824e8;color:#fffcec;opacity:0;transition:opacity .24s;pointer-events:none}
+.spot:is(:hover,:focus-visible) span,#horizon #collider span{opacity:1}
+#horizon #collider{width:23%;height:8%;color:#e0fcff}
+#horizon #collider span{font-size:var(--ui);letter-spacing:.06em;color:#dcfbff;background:#03182bbb}
+#horizon #collider:before{width:2.2em;height:2.2em;border-color:#9cf6ff}
+#horizon #collider:after{box-shadow:0 0 15px 5px #56e6ff}
+#passage{pointer-events:none;z-index:115}
+#skip{position:fixed;right:3%;bottom:4%;z-index:120;color:white;font:11px monospace}
+body.travelling #home{pointer-events:none}
+body.travelling #horizon :is(.night-nav,.night-title,.night-foot,#places){opacity:0}
+body.night:not(.travelling) #horizon :is(.night-nav,.night-title,.night-foot,#places){transition:opacity .6s}
+@media(max-width:700px){
+ #crossing{width:20px}
+ #home .nav{gap:5px}
+ #home .mark{max-width:42%}
+ #horizon .night-title{bottom:11%;left:5%}
+ .night-title h1{font-size:clamp(25px,9vw,48px)}
+ .night-title small{font-size:9px}
+ .night-foot{letter-spacing:0;font-size:10px}
+ #guide kbd{display:none}
+}
+@media(max-height:530px){.night-title small{display:none}.night-title h1{font-size:27px}.night-foot{padding-top:0}}
+@media(prefers-reduced-motion:reduce){#horizon *{transition:none!important}}
+#landscape.letterbox{mask-image:linear-gradient(transparent,#000 8% 93%,transparent)}
+#landscape.pillarbox{mask-image:linear-gradient(90deg,transparent,#000 8% 93%,transparent)}
+#horizon.upright .night-title{top:12%;left:6%;bottom:auto}
+#horizon.upright .night-title h1{font-size:min(9vw,5.1vh)}
+#horizon.upright .night-title small{font-size:clamp(8px,1.9vw,13px)}
+#horizon.upright #place-music span{left:5%}
+#horizon.upright #place-tools span{right:0}
+#horizon.upright #place-clock span{left:12%}
+#horizon.upright #place-journal span{right:-30%}
+#horizon .spot:focus-visible{outline-offset:-4px}
+@media(min-width:701px){#horizon .night-title h1{font-size:min(4.35vw,8.3vh)}}
+.night-nav,.night-foot{pointer-events:none}
+#horizon :is(.night-nav,.night-foot) button{pointer-events:auto}
+@media(min-aspect-ratio: 2/3) and (max-aspect-ratio: 24/25){
+ #horizon.upright .night-title{top:6%;left:4%}
+ #horizon.upright .night-title h1{font-size:4.3vh}
+ #horizon.upright .night-title small{font-size:9px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #horizon .night-foot{right:auto;border:0;bottom:1%;gap:1.4em}
+ #horizon .night-title{bottom:13%}
+ #horizon .night-nav{left:auto}
+ #horizon #place-clock span{bottom:auto;top:100%}
+}

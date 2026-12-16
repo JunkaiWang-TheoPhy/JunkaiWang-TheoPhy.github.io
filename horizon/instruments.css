@@ -1,0 +1,179 @@
+#night-desk {
+  --moon: #f1f1dc;
+  --mist: #bfd8cc;
+  --brass: #e6c389;
+  --hairline: #bcd8c735;
+  color-scheme: dark;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(450px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  padding: 22px 30px 30px;
+  border: 1px solid #b6dacc55;
+  border-radius: 18px;
+  background: linear-gradient(140deg, #173b3ae8, #0a2028fa 85%);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 90px #01101680, inset 0 1px #e7ede616;
+  color: var(--moon);
+  text-align: left;
+  font: 17px/1.48 Georgia, serif;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+}
+#night-desk::backdrop { background: #030f1e6b }
+#night-desk [hidden] { display: none }
+#night-desk :is(input,button,a,select) {
+  box-sizing: border-box;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  min-width: 0;
+  touch-action: manipulation;
+}
+#night-desk :is(input,button,a,select):focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+#night-desk #desk-title {
+  color: var(--moon);
+  font: 400 clamp(27px, 6vw, 37px)/1.07 Georgia, serif;
+  letter-spacing: -.035em;
+  margin: 12px 0 24px;
+  outline: 0;
+  text-wrap: balance;
+}
+#night-desk p { margin: 10px 0 20px; color: var(--mist) }
+#night-desk button { background: none; padding: 0; border: 0; text-align: left }
+#night-desk .desk-top,
+#night-desk .desk-index > *,
+#night-desk .desk-row,
+#night-desk .desk-return {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+#night-desk .desk-label, #night-desk label, #night-desk small, #night-desk .desk-index span {
+  font: 11px/1.55 ui-monospace, Menlo, monospace;
+  text-transform: uppercase;
+  color: var(--brass);
+  letter-spacing: .12em;
+}
+#night-desk .desk-label { min-height: 36px; white-space: pre-wrap }
+#night-desk .desk-label:disabled { opacity: 1; cursor: default }
+#night-desk .desk-close {
+  color: var(--mist);
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  flex: 0 0 36px;
+  height: 36px;
+  text-align: center;
+  font: 23px/1 Arial, sans-serif;
+}
+#night-desk .desk-index { border-bottom: 1px solid var(--hairline) }
+#night-desk .desk-index > *, #night-desk .desk-row {
+  width: 100%;
+  min-height: 46px;
+  border-top: 1px solid var(--hairline);
+  padding: 9px 0;
+}
+#night-desk .desk-index > * { transition: padding .2s ease; font-size: 18px }
+#night-desk .desk-index > :hover { color: var(--brass); padding-left: 7px }
+#night-desk .desk-return { width: 100%; margin-top: 16px; color: var(--brass); min-height: 40px }
+#night-desk .desk-return span { font-size: 24px }
+#night-desk :is(.desk-close, .desk-return, .desk-label:enabled):hover { color: white }
+#night-desk .desk-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, auto);
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 24px;
+}
+#night-desk :is(select, input:not([type=range])) {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #bcd8c755;
+  border-radius: 7px;
+  background: #081d24b0;
+  min-height: 46px;
+  font: 16px/1.45 system-ui, sans-serif;
+  text-align: left;
+}
+#night-desk input:not([type=range]) { cursor: text }
+#night-desk input::placeholder { color: #96b4af }
+#night-desk input[type=search] { margin-top: 10px }
+#night-desk .desk-action {
+  border-radius: 7px;
+  min-height: 46px;
+  padding: 10px 19px;
+  background: var(--moon);
+  color: #0a2629;
+  text-align: center;
+  font: 500 15px/1.45 system-ui, sans-serif;
+}
+#night-desk .desk-action:hover { background: var(--brass) }
+#night-desk .desk-row { font-size: 16px; flex-wrap: wrap; color: var(--mist) }
+#night-desk .desk-row strong { color: var(--moon); font: 15px ui-monospace, Menlo, monospace }
+#night-desk .desk-caption { font: italic 16px Georgia, serif; color: var(--brass); margin: 18px 0 0 }
+#night-desk .desk-caption:empty { display: none }
+#night-desk .desk-clock time {
+  font: 400 clamp(46px, 12vw, 72px)/1.08 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  display: block;
+  margin-top: 8px;
+}
+#night-desk .desk-clock p { margin-bottom: 26px }
+#night-desk [data-panel=music] .desk-pair { grid-template-columns: auto 1fr; margin: 10px 0 0; gap: 26px }
+#night-desk input[type=range] { width: 100%; margin: 0; display: block; accent-color: var(--brass); height: 26px }
+#night-desk .desk-score {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+#night-desk .desk-score i {
+  flex: 0 0 3px;
+  background: linear-gradient(var(--brass), #95d0bc);
+  opacity: .65;
+  border-radius: 5px;
+}
+#night-desk .desk-cat {
+  display: block;
+  width: 100%;
+  color: var(--mist);
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, #54a99759, transparent);
+}
+#night-desk .desk-cat svg { display: block; width: 100% }
+#night-desk .desk-cat use { opacity: .7; transition: opacity .55s ease }
+#night-desk .desk-dark { fill: #081821; --eyes: #e6c389 }
+#night-desk .desk-light { fill: var(--moon); --eyes: #182d2d }
+#night-desk .desk-cat[data-coat] use { opacity: 1 }
+#night-desk [data-coat=dark] .desk-light,
+#night-desk [data-coat=light] .desk-dark { opacity: 0 }
+#night-desk [data-panel=cat] { text-align: center }
+@media (prefers-reduced-motion: no-preference) {
+  #night-desk[open] { animation: desk-unfold .28s ease-out }
+  #night-desk .playing i { animation: desk-pulse 2.52s ease-in-out infinite alternate }
+  #night-desk .playing i:nth-child(even) { animation-delay: -.84s }
+  #night-desk .playing i:nth-child(3n) { animation-delay: -1.68s }
+}
+@keyframes desk-unfold { from { opacity: 0; transform: translateY(10px) } }
+@keyframes desk-pulse { from { transform: scaleY(.3); opacity: .4 } to { transform: scaleY(1.15); opacity: 1 } }
+@media (max-width: 440px) {
+  #night-desk { padding: 16px 20px 22px; max-height: calc(100dvh - 24px) }
+  #night-desk .desk-label { font-size: 10px }
+  #night-desk .desk-pair { gap: 8px }
+  #night-desk .desk-row strong { font-size: 13px }
+  #night-desk .desk-action { padding-inline: 14px }
+}
+@media (prefers-reduced-motion: reduce) {
+  #night-desk .desk-cat use, #night-desk .desk-index > * { transition: none }
+}
