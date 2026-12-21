@@ -1,19 +1,5 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A neural network can fit the wrong orbit · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
-<body><main class="paper">
-<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
-<p class="meta">Artificial intelligence　/　AI for physics</p>
-<img class="plate-art" src="../../art/mountain.webp" alt="">
-<h1>A neural network can fit the wrong orbit</h1>
-<div>
-<p>One orbit can supply thousands of measurements and still tell us the force at a single radius. Suppose the observed orbit is a circle of radius R, traversed at angular speed Ω. Its radial acceleration is −Ω²R.</p>
-<p>Two models pass this test exactly. One proposes an acceleration −Ω²r. The other proposes −Ω²R³/r². Both reproduce the entire trajectory, including its timing. Holding out every tenth frame gives a neural network trained on the other frames no reason to prefer either continuation.</p>
-<p>A small radial kick changes the experiment. It leaves the angular momentum per unit mass h = ΩR² unchanged. With V the potential per unit mass, the radial motion sees an effective potential V(r) + h²/(2r²). Its curvature at R sets the squared frequency of small radial oscillations.</p>
-<div class="eq">κ² = V″(R) + 3h²/R⁴</div>
-<p>For the linear force, V″(R) = Ω², so κ = 2Ω. For the inverse-square law, V″(R) = −2Ω², so κ = Ω. Count the radial cycles during one revolution and the two models part company.</p>
-<p>If the experiment is expensive, it is tempting to increase the sampling rate on the original orbit. Even a perfect continuous record would leave this ambiguity intact. The radial kick buys information about a derivative of the force that the original orbit never measured.</p>
-</div>
-<footer><a href="../../?topic=AI%20for%20physics#archive">More on AI for physics →</a></footer>
-</main></body></html>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../../essays/the-experiment-between-frames/">
+<link rel="canonical" href="../../essays/the-experiment-between-frames/"><title>The experiment between frames</title></head>
+<body><p>Continue to <a href="../../essays/the-experiment-between-frames/">The experiment between frames</a>.</p></body></html>

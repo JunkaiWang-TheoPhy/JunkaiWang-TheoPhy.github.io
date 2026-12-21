@@ -1,18 +1,5 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Two clocks in a learned simulator · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
-<body><main class="paper">
-<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
-<p class="meta">Artificial intelligence　/　World models</p>
-<img class="plate-art" src="../../art/mountain.webp" alt="">
-<h1>Two clocks in a learned simulator</h1>
-<div>
-<p>Take a short movie of a ball dropped from rest and remove every other frame. A model watching the shorter sequence sees a larger jump between adjacent images. Has gravity changed?</p>
-<p>Suppose the camera is fixed, the spatial calibration is known, and air resistance is negligible. With g = 9.8 m/s² the distance fallen after 0.4 s is 0.784 m. A camera taking one frame every 0.05 s records eight intervals. After subsampling there are four.</p>
-<p>A predictor that quietly assumes an interval of 0.05 s will put the ball at 0.196 m after four steps. This particular mistake has a signature: halving the number of intervals divides the predicted distance by four. A constant-velocity shortcut would give a factor of two instead.</p>
-<p>There is a useful test even when we lack a ruler. Compare the prediction obtained by advancing the simulator twice by Δt with the prediction obtained by advancing it once by 2Δt. For deterministic, time-independent dynamics and a complete state, those operations should agree. A frame that contains position alone is generally insufficient. The same ball can pass the same height on the way up and on the way down.</p>
-<p>I would hold the physical duration fixed, change the camera rate, and measure both the disagreement between these two predictions and their error against the observed endpoint. A model that leaves the ball motionless passes the consistency test perfectly. The second measurement catches it.</p>
-</div>
-<footer><a href="../../?topic=World%20models#archive">More on World models →</a></footer>
-</main></body></html>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../../essays/the-experiment-between-frames/">
+<link rel="canonical" href="../../essays/the-experiment-between-frames/"><title>The experiment between frames</title></head>
+<body><p>Continue to <a href="../../essays/the-experiment-between-frames/">The experiment between frames</a>.</p></body></html>

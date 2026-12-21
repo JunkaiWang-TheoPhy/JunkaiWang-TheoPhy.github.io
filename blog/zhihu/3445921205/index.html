@@ -1,9 +1,59 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Deriving Einstein’s equations from an action · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"><link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../edition.css"></head>
-<body><main class="paper translation"><nav><a href="../../">← Research Notes</a><time>2024-03-28</time></nav>
-<header class="mast"><p class="meta">Gravity　/　Zhihu answer</p><img class="plate-art" src="../../art/galaxies.webp" alt=""><h1>Deriving Einstein’s equations from an action</h1><div class="source">Thomas J. Wang　 ·　 <a rel="noreferrer" href="https://www.zhihu.com/question/650306997/answer/3445921205">Chinese original on Zhihu ↗</a></div></header>
-<div class="body"><div><p>A sharper question might be: why can the Einstein field equations be written in variational extremal form, even though they are highly nonlinear differential equations? <sup id="cite-1"><a href="#ref-1">[1]</a></sup><sup id="cite-2"><a href="#ref-2">[2]</a></sup></p><hr><p>For my own view on this, you can consult the lecture notes mentioned in this post:</p><a href="https://www.zhihu.com/question/647452678/answer/3422937539" rel="noreferrer noopener">What is the purpose and motivation for constructing the Ricci curvature from the Riemann curvature?</a><p>The viewpoint mentioned by <a href="https://www.zhihu.com/people/84a6e4a57458e717c3eaa3b47565d56f" rel="noreferrer noopener">@Wohaocaia</a> can be reformulated neatly in today's language as:</p><blockquote>The Einstein-Hilbert action is the unique (leading-order) theory that is four-dimensional, ghost-free, Lorentz invariant, and couples a spin-2 particle to matter fields. <sup id="cite-3"><a href="#ref-3">[3]</a></sup></blockquote><p>This is, however, more or less at odds with the original intent of Induced Gravity, which does not assume that spacetime is dynamical but instead considers the one-loop renormalization of matter fields on a curved background.</p><p>And the most serious problem with Induced Gravity is that the cosmological constant predicted from excitations of the quantum field theory comes out far too large, so that the field-theory vacuum must supply a counterterm of the same order to cancel it, which means an extremely non-trivial fine-tuning (the so-called "120 orders of magnitude"). <sup id="cite-4"><a href="#ref-4">[4]</a></sup></p><p>(2024.3)</p><hr><p>Update, January 2025:</p><p>Independently, Wang Yi's manuscript on general relativity makes the following point:</p><blockquote>The path integral in quantum mechanics explains why the action principle holds in the classical limit. <br> If gravity need not be quantized, there is no natural explanation of why gravity obeys the action principle. (Of course, we could still argue that even if the path integral over ordinary matter can serve as the classical limit of a quantum theory, the path integral over gravity could still be a first principle. But that at least feels unbeautiful.)</blockquote><p>The spirit of quantum gravity offers an enticing prospect for explaining why gravity has an action formulation. But I think the following explanation is more minimal in its assumptions:</p><ul><li>Every isolated classical mechanics problem described by a second-order differential equation can be modeled by the principle of least action;</li><li>checks of self-consistency can then verify that any sensible classical theory of gravity must take this form. (From the classical gravity side, Lovelock and its variants; from the quantum gravity side, gauge symmetry of the spin-2 graviton, bootstrapping of EFTs, and so on.)</li></ul><p>That's all.</p></div><p class="assets"><a href="../images/b031dea2d0fa4cb8fbb60ea3bb1dc495e60c035aa8f776db33e38fd766cc585f.png" class="asset">View original image ↗</a></p></div>
-<section class="refs"><h2>Notes &amp; references</h2><ol><li id="ref-1"><a href="#cite-1">[1]</a> This is equivalent to the differential equation satisfying the Helmholtz condition. <a rel="noreferrer" href="https://www.zhihu.com/question/463476420/answer/3434122980">www.zhihu.com ↗</a></li><li id="ref-2"><a href="#cite-2">[2]</a> This paper points out that not only Einstein gravity, but a whole class of Gauss–Bonnet modified gravities satisfies the Helmholtz condition: <a rel="noreferrer" href="https://arxiv.org/pdf/2009.05459.pdf">arxiv.org ↗</a></li><li id="ref-3"><a href="#cite-3">[3]</a> This is a line left in my notes from a long time ago, and right now I may not be able to find the reference. On the relation between gravity and massless spin-2 particles, a very good piece of philosophy of science is The Dynamical Approach to Spin-2 Gravity by Salimkhani, which discusses this problem in considerable detail.</li><li id="ref-4"><a href="#cite-4">[4]</a> Introduction to Quantum Field Theory with Applications to Quantum Gravity</li></ol></section>
-<footer><a rel="noreferrer" href="https://www.zhihu.com/question/650306997/answer/3445921205">Original Zhihu answer ↗</a><br><a href="../../?topic=Gravity">More on gravity →</a></footer></main></body></html>
+<meta name="referrer" content="no-referrer"><meta name="description" content="The inverse problem of the calculus of variations leads to three ways of thinking about gravity, through a spin-2 field, matter loops and the classical limit.">
+<title>Why Do Einstein’s Equations Follow from an Action? · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css">
+<link rel="stylesheet" href="../../zhihu/katex/katex.min.css"><link rel="stylesheet" href="../../zhihu/edition.css"></head>
+<body><main class="paper translation" id="top"><nav><a href="../../">← Research Notes</a><time datetime="2024-03-28">2024-03-28</time></nav>
+<header class="mast"><p class="meta">Gravity　/　Notes</p><img class="plate-art" src="../../art/galaxies.webp" alt=""><h1>Why Do Einstein’s Equations Follow from an Action?</h1>
+<div class="source">Thomas J. Wang · Revised translation <a rel="noreferrer" href="https://www.zhihu.com/question/650306997/answer/3445921205">Source on Zhihu ↗</a></div></header>
+<div class="body">
+<aside class="question"><small>Question on Zhihu</small><p>Do you prefer to derive the Einstein field equations from an action or to arrive at them through physical reasoning?</p></aside>
+
+<p class="lead">One can start from the Einstein–Hilbert action and vary the metric. What still needs explaining is why there should be an action to vary in the first place.</p>
+
+<p>I would put the question a little more sharply. How is it that Einstein’s field equations, a highly nonlinear system of differential equations, can be obtained by requiring an action to be stationary?<sup id="cite-1"><a href="#ref-1">[1]</a></sup><sup id="cite-2"><a href="#ref-2">[2]</a></sup></p>
+
+<hr>
+
+<p>The lecture notes mentioned in the following discussion come close to my own view.</p>
+
+<a href="https://www.zhihu.com/question/647452678/answer/3422937539" rel="noreferrer noopener">Why construct the Ricci curvature from the Riemann curvature? What motivates that choice?</a>
+
+<p>Here is how I would put <a href="https://www.zhihu.com/people/84a6e4a57458e717c3eaa3b47565d56f" rel="noreferrer noopener">@我好菜啊</a>’s point in present-day language.</p>
+
+<blockquote>Take a single massless spin-2 field in four spacetime dimensions and ask how to couple it consistently to matter. At leading order in derivatives, requiring a local, Lorentz-invariant theory free of ghosts leads, under the usual assumptions, to the Einstein–Hilbert action, with room for a cosmological constant.<sup id="cite-3"><a href="#ref-3">[3]</a></sup></blockquote>
+
+<p>Induced gravity starts from a rather different premise. It leaves open whether spacetime has dynamics of its own and asks what terms arise when one renormalizes matter fields at one loop on a curved background.</p>
+
+<p>The most serious difficulty I see for induced gravity is the cosmological constant. The estimated vacuum contribution from quantum fields is so large that a counterterm of comparable size has to cancel it to extraordinary precision. This is the notorious fine-tuning problem, often quoted as a discrepancy of 120 orders of magnitude.<sup id="cite-4"><a href="#ref-4">[4]</a></sup></p>
+
+<p><i>March 2024</i></p>
+
+<hr>
+
+<h3 id="s1">January 2025 update</h3>
+
+<p>Independently, Yi Wang makes the following observation in his manuscript on general relativity.</p>
+
+<blockquote>The path integral of quantum mechanics explains why the action principle holds in the classical limit.<br>If gravity need never be quantized, how are we to account naturally for the fact that gravity obeys an action principle? (One could, of course, take the gravitational path integral as a first principle in its own right, even if for ordinary matter one appeals to the classical limit of a quantum theory. That strikes me as rather inelegant.)</blockquote>
+
+<p>Quantum gravity offers a tempting explanation of why gravity admits an action. I still think one can get by with fewer assumptions.</p>
+
+<ul><li>Start with the familiar fact that we can formulate the second-order equations of motion of many isolated systems in classical mechanics as a principle of stationary action.</li><li>Then ask whether consistency forces a viable classical theory of gravity to have this property. On the classical side I have in mind Lovelock’s theorem and its variants. From the quantum side one can appeal to the gauge symmetry of a massless spin-2 graviton or try to reconstruct the effective field theory from consistency requirements.</li></ul>
+
+<p>That is where I would start.</p>
+<p class="assets"><a href="../images/b031dea2d0fa4cb8fbb60ea3bb1dc495e60c035aa8f776db33e38fd766cc585f.png" class="asset">View original image ↗</a></p>
+</div>
+<details class="edition"><summary>Notes on this edition</summary><ul>
+<li>The spin-2 argument concerns local interactions of a single massless spin-2 field at leading derivative order. It allows a cosmological term.</li>
+<li>The original answer extended the action principle to every isolated second-order system. Second order alone is insufficient. The Helmholtz conditions in note 1 address precisely this distinction.</li>
+</ul></details>
+<section class="refs"><h2>Notes and references</h2><ol>
+<li id="ref-1"><a href="#cite-1">[1]</a> For a system of equations to be locally of Euler–Lagrange form, it must satisfy the Helmholtz conditions. These conditions are also locally sufficient. <a rel="noreferrer" href="https://www.zhihu.com/question/463476420/answer/3434122980">www.zhihu.com ↗</a></li>
+<li id="ref-2"><a href="#cite-2">[2]</a> This paper discusses the Helmholtz conditions in Einstein gravity and in a broad class of Gauss–Bonnet modifications of gravity. <a rel="noreferrer" href="https://arxiv.org/pdf/2009.05459.pdf" title="Canonical variational completion and 4D Gauss-Bonnet gravity">arXiv:2009.05459 ↗</a></li>
+<li id="ref-3"><a href="#cite-3">[3]</a> I found this sentence in some old notes of mine. I may have trouble tracking down the original reference. For a particularly good and detailed discussion of the connection between gravity and massless spin-2 particles from the perspective of the philosophy of science, see Salimkhani, <i>The Dynamical Approach to Spin-2 Gravity</i>.</li>
+<li id="ref-4"><a href="#cite-4">[4]</a> <i>Introduction to Quantum Field Theory with Applications to Quantum Gravity</i>.</li>
+</ol></section>
+<footer><a href="../../?topic=Gravity#archive">More on Gravity →</a>　 ·　 <a href="#top">Back to top ↑</a></footer>
+</main></body></html>

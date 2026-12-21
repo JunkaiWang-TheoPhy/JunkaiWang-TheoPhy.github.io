@@ -1,20 +1,5 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What a contour integral can tell us about a wire · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
-<body><main class="paper">
-<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
-<p class="meta">Classical physics　/　Electromagnetism</p>
-<img class="plate-art" src="../../art/prism.webp" alt="">
-<h1>What a contour integral can tell us about a wire</h1>
-<div>
-<p>A long straight wire carries a steady current and generates a magnetic field that circles it. The circulation of that field around a closed loop is proportional to the enclosed current. This is Ampère&#x27;s law in its discrete form, and it reduces the contour integral to a single integer: how many times the loop winds around the wire. The geometry matters because the wire is straight, so the field lines are circles centered on it, and the field magnitude falls off as 1/r with distance from the wire.</p>
-<p>The field of a long straight wire is tangential at every point and its magnitude is inversely proportional to the distance from the wire. Writing B(r) = μ₀I/(2πr), a field of this shape has zero curl away from the origin, yet it circulates non-trivially around the wire. In complex notation, let z = x + iy represent the plane. The field behaves like 1/z: its real and imaginary parts combine to give the tangential circulation around zero. This is the archetypal residue.</p>
-<p>To see the residue do real work, take one loop that encircles the wire. Parameterize the loop as z(t) = r e<sup>it</sup>, with t running from 0 to 2π. The integral of dz/z around this loop is</p>
-<div class="eq">∫₀<sup>2π</sup> (i r e<sup>it</sup> / (r e<sup>it</sup>)) dt = 2πi.</div>
-<p>The 2π is the circulation of a field decaying as 1/r around a loop of radius r, and the factor i comes from the phase of the tangent direction as the loop rotates. The result does not depend on r: shrinking or expanding the loop changes nothing so long as the wire stays inside.</p>
-<p>Now take a loop that avoids the wire. Any closed loop in the punctured plane can be deformed into a set of small loops around the punctures, each with an integer coefficient, so the contour integral counts only the wire, weighted by the loop&#x27;s winding number. A loop that goes around once clockwise contributes −2πi, a loop that retraces itself contributes zero, and a loop that wanders around the wire twice counterclockwise contributes 4πi. Orientation is built into the sign.</p>
-<p>This explains a simple feature of field measurements. If a compass is carried once around a current-carrying wire, the field direction it reports returns to the starting configuration whenever the compass circles the wire, regardless of how large the circle is. A loop that merely grazes past the wire on one side and back on the other sees equal and opposite contributions, and the net circulation vanishes. The contour integral is therefore a statement about topology, not distance: it records how many times the path winds around the wire and with which orientation. Circulation without winding cannot occur for a single wire.</p>
-</div>
-<footer><a href="../../?topic=Electromagnetism#archive">More on Electromagnetism →</a></footer>
-</main></body></html>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../../essays/three-loops-and-a-phase/">
+<link rel="canonical" href="../../essays/three-loops-and-a-phase/"><title>Three loops and a phase</title></head>
+<body><p>Continue to <a href="../../essays/three-loops-and-a-phase/">Three loops and a phase</a>.</p></body></html>

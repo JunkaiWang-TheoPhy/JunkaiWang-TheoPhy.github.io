@@ -1,20 +1,5 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>When should a search stop? · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
-<body><main class="paper">
-<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
-<p class="meta">Artificial intelligence　/　AI systems</p>
-<img class="plate-art" src="../../art/falcon.webp" alt="">
-<h1>When should a search stop?</h1>
-<div>
-<p>A search agent has produced a partial answer. One more retrieval might confirm it, refine it, or return nothing useful. Whether to pay for that retrieval is a small decision problem, and a geometric model of successive successes makes the arithmetic explicit.</p>
-<p>Assume each retrieval succeeds with probability p and that the first success ends the search, with each success saving the same value V. The number of trials until the first success is geometric. Suppose one trial is attempted now: with probability p the search ends after that single trial, and with probability 1 − p one trial has been spent and the problem restarts. Writing E for the expected number of further trials including the one about to be made,</p>
-<p>E = p·1 + (1 − p)(1 + E),</p>
-<p>so E = 1/p. If each trial costs c and the success is worth V, the retrieval is worth its cost exactly when V &gt; c/p. With hypothetical numbers p = 0.25, V = 3 and c = 0.5, the threshold is c/p = 2, so part of the value of success must exceed 2 for the attempt to pay.</p>
-<p>The formula also exposes when the decision should lean toward stopping. When p is small the expected cost c/p rises faster than any fixed value, so flagging success as important does not by itself justify another call. When the remaining gap in the answer is small, V shrinks and stopping becomes right even at moderate p. The comparison is between the value of closing the gap and the price of the expected number of attempts to close it.</p>
-<p>The independence assumption is the fragile part. Suppose retrievals hit overlapping sources, so a failed attempt makes the next one less likely to succeed, because the obvious candidates have been exhausted. Then the success probability falls from one attempt to the next (p₁ &gt; p₂ &gt; …), and the geometric sum c/p understates the true expected cost. The search should stop earlier than the independent estimate suggests. The opposite case also matters: a failure that convinces the analyst the remaining source must be the one left raises the next success probability, so p rises and the cost of continuing falls; the threshold should then be recomputed rather than frozen at its initial value.</p>
-<p>A useful discipline is to state p and V before every extra call and to notice when the sequence of failures is itself evidence that p is dropping. The question is not whether one more retrieval could help. It is whether the expected total cost of attempting until success, under the beliefs actually held, is below the value of the answer it might complete. When those beliefs change with every failure, the threshold moves with them, and stopping early is the conclusion, not the failure.</p>
-</div>
-<footer><a href="../../?topic=AI%20systems#archive">More on AI systems →</a></footer>
-</main></body></html>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../../essays/the-price-of-a-second-opinion/">
+<link rel="canonical" href="../../essays/the-price-of-a-second-opinion/"><title>The price of a second opinion</title></head>
+<body><p>Continue to <a href="../../essays/the-price-of-a-second-opinion/">The price of a second opinion</a>.</p></body></html>

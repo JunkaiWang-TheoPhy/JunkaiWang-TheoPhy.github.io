@@ -1,21 +1,5 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>An acceleration term that disappears · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
-<body><main class="paper">
-<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
-<p class="meta">Classical physics　/　Classical mechanics</p>
-<img class="plate-art" src="../../art/pendulum.webp" alt="">
-<h1>An acceleration term that disappears</h1>
-<div>
-<p>Take a one-dimensional system whose position is q(t), and write a Lagrangian that is linear in acceleration: L = a q + b q̈, with a and b constants. There is no kinetic energy in the familiar sense, and the Euler–Lagrange equations do not apply in their standard second-order form. The term b q̈ is a total derivative, so it looks at first like a boundary decoration. Whether it is harmless or not is the real question.</p>
-<p>Vary the action S = ∫ (a q + b q̈) dt around a path. Integrating the troublesome term by parts gives</p>
-<div class="eq">∫ b q̈ dt = [b q̇]<sub>t₀</sub><sup>t₁</sup> − ∫ 0 · q̇ dt,</div>
-<p>The variation of bq̈ contributes only at the endpoints, as [b δq̇] evaluated at t₁ minus the same at t₀. With b constant, the interior Euler–Lagrange expression for L = a q + b q̈ is ∂L/∂q − d/dt(∂L/∂q̇) + d²/dt²(∂L/∂q̈) = a + 0, so the higher-derivative machinery gives the same bulk equation, a = 0, as the boundary term does. The real tension is at the endpoints: the ordinary variational principle for a second-order Lagrangian fixes only q, leaving δq̇ free, so the boundary contribution survives unless velocity is also fixed. Requiring both q and q̇ at the endpoints imposes one more condition than the interior equation needs, and that extra datum has no counterpart in a first-order equation such as a = 0.</p>
-<p>Compare this with a genuinely nondegenerate kinetic term, c q̇². Varying c q̇² and integrating by parts gives the bulk Euler–Lagrange contribution −2c q̈, so with the linear-in-acceleration term the Euler–Lagrange equation reads a − 2c q̈ = 0, that is, 2c q̈ = a, which is genuine second-order dynamics. The coefficient c is not removable by any integration by parts, and it sets an inertia. The term b q̈, by contrast, contributes nothing to the equation of motion in the interior and lives entirely at the edges.</p>
-<p>Collecting the terms, the variation is δS = ∫ a δq dt + [b δq̇]<sub>t₀</sub><sup>t₁</sup>, since the variation of the total derivative b q̈ is the derivative of b δq̇ and integrates to the boundary term. The a term is the bulk variation; the b term is pure boundary. The action itself differs by b(q̇₁ − q̇₀) between paths with different endpoint velocities, so the acceleration term adds no bulk equation and only carries endpoint-velocity data.</p>
-<p>This is why such terms are often called boundary terms or total derivatives. They add a fixed contribution to the value of the action on a class of paths but do not change the second-order equations of motion, provided the variational class fixes the endpoint data consistently. If the velocity endpoint condition plays no physical role, the term can be dropped by redefining the Lagrangian through a total derivative; if it does play a role, the term records a fixed endpoint momentum.</p>
-<p>The asymmetry with c q̇² is the point. A quadratic kinetic term resists being written as a total derivative, and when the coefficient is nonzero it cannot be integrated away. The acceleration-linear term can always be shuffled to the boundary, carrying information about endpoint velocity rather than endpoint position. That is the whole content of the contrast, and it tells you which endpoint data the action actually uses.</p>
-</div>
-<footer><a href="../../?topic=Classical%20mechanics#archive">More on Classical mechanics →</a></footer>
-</main></body></html>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../../essays/the-boost-and-the-boundary/">
+<link rel="canonical" href="../../essays/the-boost-and-the-boundary/"><title>Why the order of a boost and a translation matters</title></head>
+<body><p>Continue to <a href="../../essays/the-boost-and-the-boundary/">Why the order of a boost and a translation matters</a>.</p></body></html>

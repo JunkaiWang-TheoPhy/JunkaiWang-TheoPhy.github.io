@@ -1,9 +1,53 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>What can a quantum simulation teach us? · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"><link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../edition.css"></head>
-<body><main class="paper translation"><nav><a href="../../">← Research Notes</a><time>2022-12-14</time></nav>
-<header class="mast"><p class="meta">Quantum information　/　Zhihu answer</p><img class="plate-art" src="../../art/ripples.webp" alt=""><h1>What can a quantum simulation teach us?</h1><div class="source">Thomas J. Wang　 ·　 <a rel="noreferrer" href="https://www.zhihu.com/question/494271329/answer/2801218617">Chinese original on Zhihu ↗</a></div></header>
-<div class="body"><div><p>I agree with <a href="https://www.zhihu.com/people/990e58b37ce6fb9862041a3d2ee77ec9" rel="noreferrer noopener">@Triborg</a>'s answer: the term quantum simulation actually refers to two quite different things depending on context:</p><p>1. Finding out how a system behaves by solving the Schrödinger equation (common in chemistry);</p><p>2. Using simple, controllable quantum systems to simulate other, more complex quantum systems (common in physics).</p><p>Let me discuss the latter: in high-energy physics, for instance, the motivation for quantum simulation is chiefly our ignorance of more complex systems—cosmological inflation, neutrino scattering, parton distribution functions, and the like.</p><p>To tease clean results out of complex systems, quantum simulation is often practical enough.</p><hr><h3><b>Quantum Simulation for High Energy Physics</b></h3><p>In this year's Snowmass white paper collection, one contribution is titled precisely “Quantum Simulation for High Energy Physics”; the topic has attracted growing attention alongside the rapid development of quantum information in recent years.</p><p>Key theoretical problems in high-energy physics are intractable with classical computational techniques—including collider physics, neutrino physics, astrophysics and the early universe, and quantum gravity. Quantum simulation may offer computationally feasible approaches to many of them.</p><p>By building relatively simple quantum systems to emulate the behavior of complex quantum systems, quantum simulation promises:</p><p><b> i) </b>full calculations of scattering processes, first-principles calculations of parton distribution functions (PDFs), and calculations of other nonperturbative matrix elements;</p><p><b>ii) </b>simulation of collective neutrino oscillations during the core collapse of a supernova, and of neutrino-nucleus scattering cross sections;</p><p><b>iii) </b>studies of the nonequilibrium dynamics of high-energy particle collisions in contexts such as cosmic expansion, CP violation, and dark matter;</p><p><b>iv) </b>using holographic duality to describe gravitational phenomena in the bulk by simulating a quantum theory on the boundary, and realizing quantum gravity effects in tabletop experiments.</p><p>For more, see this Snowmass white paper. Its authors include a remarkable lineup of leading figures, both established names like Christian Bauer and rising talents like Junyu Liu:</p><a href="https://arxiv.org/abs/2204.03381" rel="noreferrer noopener">Quantum Simulation for High Energy Physics</a><figure><a href="../images/9461c9c7e8c7b4c09e6c84d14773589bdc59c2b732a66c79637d1cfc4a33d3fd.png"><img src="../images/9461c9c7e8c7b4c09e6c84d14773589bdc59c2b732a66c79637d1cfc4a33d3fd.png" loading="lazy" alt="What can a quantum simulation teach us? · figure 1"></a><figcaption>Quantum Simulation for High Energy Physics</figcaption></figure><p>That's all for now.</p></div><p class="assets"><a href="../images/f4b0fe30fc14c67dd41b41d0c5c778c6436ef9f36fd3324f0e574c5e8389c382.png" class="asset">View original image ↗</a></p></div>
+<meta name="referrer" content="no-referrer"><meta name="description" content="From neutrino oscillations in supernovae to the internal structure of a proton, the 2022 Snowmass white paper sets out what quantum simulators might calculate.">
+<title>What Can We Learn from a Quantum Simulator? · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css">
+<link rel="stylesheet" href="../../zhihu/katex/katex.min.css"><link rel="stylesheet" href="../../zhihu/edition.css"></head>
+<body><main class="paper translation" id="top"><nav><a href="../../">← Research Notes</a><time datetime="2022-12-14">2022-12-14</time></nav>
+<header class="mast"><p class="meta">Quantum information　/　Notes</p><img class="plate-art" src="../../art/ripples.webp" alt=""><h1>What Can We Learn from a Quantum Simulator?</h1>
+<div class="source">Thomas J. Wang · Translated from Chinese <a rel="noreferrer" href="https://www.zhihu.com/question/494271329/answer/2801218617">Source on Zhihu ↗</a></div></header>
+<div class="body">
+<aside class="question"><small>Question on Zhihu</small><p>Why run quantum simulations of such strange models? What can we use the results for?</p></aside>
 
-<footer><a rel="noreferrer" href="https://www.zhihu.com/question/494271329/answer/2801218617">Original Zhihu answer ↗</a><br><a href="../../?topic=Quantum%20information">More on quantum information →</a></footer></main></body></html>
+<p class="lead">Can a simple quantum system tell us something about neutrinos in a collapsing star? The idea is to isolate one feature of a much more complicated system and study it under conditions we can control.</p>
+
+<p>I agree with <a href="https://www.zhihu.com/people/990e58b37ce6fb9862041a3d2ee77ec9" rel="noreferrer noopener">@Triborg</a>. Depending on who is speaking, <em>quantum simulation</em> can mean two quite different things.</p>
+
+<p>1. You solve the Schrödinger equation to find out how a system behaves. This usage is common in chemistry.</p>
+
+<p>2. You take a simple quantum system that you can control and use it to mimic a more complicated one. Physicists often use the term in this sense.</p>
+
+<p>Let me concentrate on the second meaning. In high-energy physics, what motivates us is largely our ignorance. Think of how much we would like to know about inflation in the early universe, about neutrino scattering or about the parton distributions inside a hadron.</p>
+
+<p>The appeal of the simpler model is that it can let us isolate one effect in a complicated system and get a clean result.</p>
+
+<hr>
+
+<h3 id="s1">Quantum simulation for high-energy physics</h3>
+
+<p>One of the 2022 Snowmass white papers is devoted to precisely this subject. It has been attracting more attention as quantum information science has grown.</p>
+
+<p>Some of the hardest calculations in collider physics, neutrino physics, astrophysics, early-universe cosmology and quantum gravity strain the resources of classical computers. Quantum simulation may bring some of them within reach.</p>
+
+<p>Here are four things we might learn to do by building a simpler quantum system that reproduces the dynamics we care about.</p>
+
+<p><strong>i)</strong> Calculate scattering processes in full, derive parton distribution functions (PDFs) from first principles and evaluate other nonperturbative matrix elements.</p>
+
+<p><strong>ii)</strong> Simulate collective neutrino oscillations as the core of a star collapses in a supernova, and calculate neutrino–nucleus scattering cross sections.</p>
+
+<p><strong>iii)</strong> Study the dynamics of high-energy particle collisions far from equilibrium and explore their connections to cosmic expansion, CP violation and dark matter.</p>
+
+<p><strong>iv)</strong> Use holographic duality to study gravity in the bulk by simulating a quantum theory on the boundary. This could let us reproduce signatures of quantum gravity in a tabletop experiment.</p>
+
+<p>For more, I recommend the Snowmass white paper below. The collaborators range from established figures such as Christian Bauer to gifted young physicists such as Junyu Liu.</p>
+
+<a href="https://arxiv.org/abs/2204.03381" title="Quantum Simulation for High Energy Physics" rel="noreferrer noopener">Quantum Simulation for High Energy Physics</a>
+
+<figure><a href="../images/9461c9c7e8c7b4c09e6c84d14773589bdc59c2b732a66c79637d1cfc4a33d3fd.png"><img loading="lazy" src="../images/9461c9c7e8c7b4c09e6c84d14773589bdc59c2b732a66c79637d1cfc4a33d3fd.png" alt="" width="1037" height="634"></a><figcaption>Quantum Simulation for High Energy Physics</figcaption></figure>
+
+<p>I’ll leave it there.</p>
+<p class="assets"><a href="../images/f4b0fe30fc14c67dd41b41d0c5c778c6436ef9f36fd3324f0e574c5e8389c382.png" class="asset">View original image ↗</a></p>
+</div>
+<footer><a href="../../?topic=Quantum%20information#archive">More on Quantum information →</a>　 ·　 <a href="#top">Back to top ↑</a></footer>
+</main></body></html>

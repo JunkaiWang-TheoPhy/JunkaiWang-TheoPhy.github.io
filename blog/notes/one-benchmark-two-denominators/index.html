@@ -1,18 +1,5 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One benchmark, two denominators · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
-<body><main class="paper">
-<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
-<p class="meta">Artificial intelligence　/　Scientific reasoning</p>
-<img class="plate-art" src="../../art/moth.webp" alt="">
-<h1>One benchmark, two denominators</h1>
-<div>
-<p>Suppose a benchmark assigns five problems to each of two solvers, Alice and Bob, but entrants may skip problems they choose not to attempt. Completed-problem accuracy and assigned-problem accuracy are both defensible rules, yet they can rank the same two submissions differently.</p>
-<p>Take these small counts. Alice completes 4 of 5 assigned problems, getting 3 right. Bob completes 2 of 5, getting both right. Scored only on completed jobs, Bob&#x27;s rate is 2/2 = 1.000 while Alice&#x27;s is 3/4 = 0.750, so Bob appears stronger. Scored against all assigned problems, Alice&#x27;s rate is 3/5 = 0.600 and Bob&#x27;s is 2/5 = 0.400, so Alice leads. Alice&#x27;s 3 right out of 4 yields about 0.75, which is common, so the reversal is real. The reversal comes from the denominator, not from any change in the answers.</p>
-<p>The rates use different denominators. Scoring only completed items gives full credit for each attempted problem and ignores the skipped ones; the 1.000 records that every attempted problem was right, not that every assigned problem was. Scoring against all assigned problems counts each skip as a miss. Neither rule is obviously right; a solver who skips hard items and answers easy ones concentrates accuracy, while a solver who attempts everything exposes errors and earns credit for each item solved.</p>
-<p>The practical question is what the benchmark intends to measure. If it wants conditional skill on attempted problems, completion rates belong beside the score so the number is read in context. If it wants coverage of a fixed syllabus, the assigned denominator is the honest one, and skipping should carry a penalty. Reporting only a completed-job rate quietly rewards selective abstention.</p>
-<p>A sharper diagnostic is to report both numbers and the completion rate. If rankings diverge, the divergence itself is information: it flags submissions whose apparent accuracy depends on what they declined to try. Any benchmark that publishes a single accuracy number without specifying its denominator is, in effect, choosing a policy without saying so.</p>
-</div>
-<footer><a href="../../?topic=Scientific%20reasoning#archive">More on Scientific reasoning →</a></footer>
-</main></body></html>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../../essays/the-answer-that-always-passes/">
+<link rel="canonical" href="../../essays/the-answer-that-always-passes/"><title>The answer that always passes</title></head>
+<body><p>Continue to <a href="../../essays/the-answer-that-always-passes/">The answer that always passes</a>.</p></body></html>

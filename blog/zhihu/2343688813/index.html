@@ -1,9 +1,50 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Why use Lagrange multipliers for constraint forces? · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"><link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../edition.css"></head>
-<body><main class="paper translation"><nav><a href="../../">← Research Notes</a><time>2022-02-11</time></nav>
-<header class="mast"><p class="meta">Classical mechanics　/　Zhihu answer</p><img class="plate-art" src="../../art/pendulum.webp" alt=""><h1>Why use Lagrange multipliers for constraint forces?</h1><div class="source">Thomas J. Wang　 ·　 <a rel="noreferrer" href="https://www.zhihu.com/question/487217974/answer/2343688813">Chinese original on Zhihu ↗</a></div></header>
-<div class="body"><div><p>Lagrange multipliers have a beautiful mathematical structure, and their <b>geometric meaning</b> is very clear.</p><p>A mathematician need not know a single detail of theoretical mechanics (such as "what is a constraint force") to solve a constrained problem.</p><p>The <b>mathematical structure</b> of Lagrange multipliers applies to a wide range of mathematical-physics problems; you will meet multipliers in convex optimization, finance, modeling competitions and many other settings, whereas it is hard to say what rigid-body mechanics has to do with finance<sup id="cite-1"><a href="#ref-1">[1]</a></sup>.</p><p>Again because of the <b>theoretical structure</b> of Lagrange multipliers, the method generalizes readily to general spaces. Multipliers still work in curved spacetime, so Lagrange multipliers even turn up in GR. And as we know... general relativity does not even have a concept of force. Still less a so-called constraint force. We may only encounter that term in theoretical mechanics or electrodynamics.</p><p>A few good examples are <a href="https://arxiv.org/abs/2202.03693" rel="noreferrer noopener">arXiv:2202.03693</a> and <a href="https://arxiv.org/abs/2110.08560" rel="noreferrer noopener">arXiv:2110.08560</a>, where the multiplier method is used to tackle problems involving black-hole potentials.</p><blockquote>Every approach has its reason for existing, even computing loop diagrams by hand.</blockquote><p>That is all.</p><p><br></p><p><br></p><p>Update, the evening of February 11:</p><p>In quantum field theory we consider a pointwise constraint, so in the path-integral formulation we can write the constraint as a pointwise product of <span class="formula" title="\delta" aria-label="\delta" role="math"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span> functions over spacetime; we take a functional Fourier transform of the path integral, which is a functional integral, and this pointwise constraint amounts to adding an undetermined multiplier to the Lagrangian.</p><p>This article gives a simple example; thanks here to the reader who recommended the reference:</p><p><a href="https://arxiv.org/abs/1210.4305" rel="noreferrer noopener"><span>https://</span><span>arxiv.org/abs/1210.4305</span><span></span></a></p><p>Also, senior Kangning Liu's notes are a useful reference:</p><p><a href="https://zhuanlan.zhihu.com/p/310355883" rel="noreferrer noopener">When is a Lagrange multiplier constant? - an article by Kangning Liu - Zhihu</a></p></div></div>
-<section class="refs"><h2>Notes &amp; references</h2><ol><li id="ref-1"><a href="#cite-1">[1]</a> Swap “rigid-body mechanics” for “gauge field theory” and it might actually work. (A small nod to Professor Ge Molin.)</li></ol></section>
-<footer><a rel="noreferrer" href="https://www.zhihu.com/question/487217974/answer/2343688813">Original Zhihu answer ↗</a><br><a href="../../?topic=Classical%20mechanics">More on classical mechanics →</a></footer></main></body></html>
+<meta name="referrer" content="no-referrer"><meta name="description" content="The same method that imposes a mechanical constraint can impose one at every point of spacetime. In the path integral the multiplier becomes a field.">
+<title>Why Lagrange multipliers travel so well · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css">
+<link rel="stylesheet" href="../../zhihu/katex/katex.min.css"><link rel="stylesheet" href="../../zhihu/edition.css"></head>
+<body><main class="paper translation" id="top"><nav><a href="../../">← Research Notes</a><time datetime="2022-02-11">2022-02-11</time></nav>
+<header class="mast"><p class="meta">Classical mechanics　/　Q&A</p><img class="plate-art" src="../../art/pendulum.webp" alt=""><h1>Why Lagrange multipliers travel so well</h1>
+<div class="source">Thomas J. Wang · Revised translation <a rel="noreferrer" href="https://www.zhihu.com/question/487217974/answer/2343688813">Source on Zhihu ↗</a></div></header>
+<div class="body">
+<aside class="question"><small>Question on Zhihu</small><p>What are the advantages of using Lagrange multipliers to find constraint forces in theoretical mechanics?</p></aside>
+
+<p class="lead">A method we learn for finding a force turns up in finance and in quantum field theory. What do those problems have in common?</p>
+
+<p>What I like about Lagrange multipliers is how much you can see from the geometry of the problem.</p>
+
+<p>A mathematician can solve a constrained problem without knowing the first thing about mechanics, even what a constraint force is.</p>
+
+<p>The mathematics carries over to a remarkable range of problems. You’ll meet multipliers in convex optimization, in finance and in mathematical modeling competitions. I’d be hard pressed to find a use for rigid-body mechanics in finance.<sup id="cite-1"><a href="#ref-1">[1]</a></sup></p>
+
+<p>The same structure adapts readily to other spaces, even curved spacetime. That is how Lagrange multipliers find their way into general relativity. Think about it. In general relativity we can describe free fall without introducing a gravitational force at all, let alone a constraint force. I associate that last term much more with mechanics and electrodynamics.</p>
+
+<p>Two examples I like are <a href="https://arxiv.org/abs/2202.03693" title="Consistency between black hole and mimetic gravity -- Case of (2+1)-dimensional gravity" rel="noreferrer noopener">arXiv:2202.03693</a> and <a href="https://arxiv.org/abs/2110.08560" title="Black holes with Lagrange multiplier and potential in mimetic-like gravitational theory: multi-horizon black holes" rel="noreferrer noopener">arXiv:2110.08560</a>. Both use multipliers in problems involving black hole potentials.</p>
+
+<blockquote>Every method has its uses. Even calculating loop diagrams by hand.</blockquote>
+
+<p>That’s all for now.</p>
+
+
+
+<p><strong>Update, evening of February 11</strong></p>
+
+<p>Here’s another example, from quantum field theory. Suppose a constraint has to hold at every point of spacetime. We can enforce it in the path integral by inserting a product of <span class="formula" title="\delta" aria-label="\delta" role="math"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span> functions, one for each point. Write this product in its functional Fourier representation. The Fourier variable is then a Lagrange multiplier field, coupled to the constraint in the Lagrangian density.</p>
+
+<p>Thanks to the Zhihu reader who suggested the following paper. It gives a simple example.</p>
+
+<p><a href="https://arxiv.org/abs/1210.4305" title="Effective field theories for topological insulators by functional bosonization" rel="noreferrer noopener">arXiv:1210.4305</a></p>
+
+<p>I also recommend these notes by Kangning Liu, a student ahead of me.</p>
+
+<p><a href="https://zhuanlan.zhihu.com/p/310355883" rel="noreferrer noopener">Kangning Liu, “When Is a Lagrange Multiplier Constant?” (Zhihu)</a></p>
+</div>
+<details class="edition"><summary>Notes on this edition</summary><ul>
+<li>The original overstates the point about force. Free fall in general relativity follows geodesics, but nongravitational forces are perfectly possible. In the path-integral example it is the constraint delta functional that is written in Fourier form.</li>
+</ul></details>
+<section class="refs"><h2>Notes and references</h2><ol>
+<li id="ref-1"><a href="#cite-1">[1]</a> I might have more luck if I replaced “rigid-body mechanics” with “gauge field theory.” A little nod here to Professor Mo-Lin Ge.</li>
+</ol></section>
+<footer><a href="../../?topic=Classical%20mechanics#archive">More on Classical mechanics →</a>　 ·　 <a href="#top">Back to top ↑</a></footer>
+</main></body></html>

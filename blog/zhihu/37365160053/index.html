@@ -1,9 +1,65 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>The spin bound for massless particles · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"><link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../edition.css"></head>
-<body><main class="paper translation"><nav><a href="../../">← Research Notes</a><time>2024-11-21</time></nav>
-<header class="mast"><p class="meta">Particle physics　/　Zhihu answer</p><img class="plate-art" src="../../art/tracks.webp" alt=""><h1>The spin bound for massless particles</h1><div class="source">Thomas J. Wang　 ·　 <a rel="noreferrer" href="https://www.zhihu.com/question/1894728780/answer/37365160053">Chinese original on Zhihu ↗</a></div></header>
-<div class="body"><div><p>For a long time I thought the action for a massless spin-2 particle was unique — in fact many textbooks say so — but that is not the case.</p><p>That statement actually relies on two extra things: one is the soft theorem, the other is minimal coupling.</p><p>When we say "the massless spin-2 particle is unique", what we are really saying is:</p><blockquote>The couplings of the massless spin-2 particle to other particles are universal, that is, there is only one way to couple.</blockquote><p>Textbook derivations are usually based on Weinberg's soft theorem: compute the soft limit of a gravitational amplitude, and if the massless spin-2 theory is to have a certain soft behavior, the only tensor it can couple to is the energy-momentum tensor, hence the graviton (for spin 1 it couples to momentum, i.e. the photon case).</p><p>The soft theorem originates from the fact that the low-energy behavior of photons and gravitons obeys Gauss's law, so the infrared structure of the theory is very nice.</p><p>But the problem lies in:</p><p><b>1. Is the soft theorem necessarily required? </b></p><p>The absence of a good infrared structure often means the theory behaves badly in the weak-field limit: no long-range interaction, or a divergent one. In principle, though, these cases can still be considered, especially when we don't need to worry about long-range interactions.</p><p>If an interaction violates the soft theorem, it is essentially demanding to be short-range, with poor infrared behavior. Hence we can find examples in nonrelativistic condensed-matter systems, such as quasiparticles whose long-range interactions are cut off by the lattice.</p><p><b>2. Is minimal coupling always necessary?</b></p><p>Although minimal coupling is natural for gravity, we can perfectly well consider non-minimal couplings analogous to derivative interactions.</p><p>One example is mentioned by Witten in Chapter 1 of his Superstring book: the Standard Model may contain a non-minimal coupling, namely the one-loop magnetic interaction between neutrinos and photons, which is clearly non-minimal; however, derivative interactions often have no long-range effect, so this still violates the soft theorem <sup id="cite-1"><a href="#ref-1">[1]</a></sup>.</p><p>Alternatively, we can add mass terms and the corresponding coupling terms to obtain massive gravity, but then we no longer have a massless spin-2 particle.</p><blockquote>First written on March 2023</blockquote><hr><p>Higher-spin particles appear widely in string theory <sup id="cite-2"><a href="#ref-2">[2]</a></sup>, supersymmetry <sup id="cite-3"><a href="#ref-3">[3]</a></sup>, and holographic duality <sup id="cite-4"><a href="#ref-4">[4]</a></sup>. Although the appearance of massless higher-spin particles in field theory is usually tightly constrained, see Vasiliev's series of works from the 90s <sup id="cite-5"><a href="#ref-5">[5]</a></sup> for discussions not involving supersymmetry.</p><a href="https://inspirehep.net/literature/616552" rel="noreferrer noopener">Nonlinear equations for symmetric massless higher spin fields in (A)dS(d)</a><blockquote>Acknowledgement: Thanks to Zhenjie for the discussions and to the comment section for the additions.</blockquote></div></div>
-<section class="refs"><h2>Notes &amp; references</h2><ol><li id="ref-1"><a href="#cite-1">[1]</a> Here I recommend reading the introduction of 1702.05756; it gives a good summary.</li><li id="ref-2"><a href="#cite-2">[2]</a> Why has gravity never been successfully quantized? <a rel="noreferrer" href="https://www.zhihu.com/question/33462435/answer/3543703201">www.zhihu.com ↗</a></li><li id="ref-3"><a href="#cite-3">[3]</a> hep-th/0404124</li><li id="ref-4"><a href="#cite-4">[4]</a> AdS7/CFT6, AdS3/CFT2</li><li id="ref-5"><a href="#cite-5">[5]</a> hep-th/9611024</li></ol></section>
-<footer><a rel="noreferrer" href="https://www.zhihu.com/question/1894728780/answer/37365160053">Original Zhihu answer ↗</a><br><a href="../../?topic=Particle%20physics">More on particle physics →</a></footer></main></body></html>
+<meta name="referrer" content="no-referrer"><meta name="description" content="Weinberg’s soft argument singles out a universal long-range coupling for spin two. How much does it tell us about the rest of the action?">
+<title>What the soft limit tells us about massless particles · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css">
+<link rel="stylesheet" href="../../zhihu/katex/katex.min.css"><link rel="stylesheet" href="../../zhihu/edition.css"></head>
+<body><main class="paper translation" id="top"><nav><a href="../../">← Research Notes</a><time datetime="2024-11-21">2024-11-21</time></nav>
+<header class="mast"><p class="meta">Particle physics　/　Q&A</p><img class="plate-art" src="../../art/tracks.webp" alt=""><h1>What the soft limit tells us about massless particles</h1>
+<div class="source">Thomas J. Wang · Revised translation <a rel="noreferrer" href="https://www.zhihu.com/question/1894728780/answer/37365160053">Source on Zhihu ↗</a></div></header>
+<div class="body">
+<aside class="question"><small>Question on Zhihu</small><p>Why can’t massless elementary particles have spin greater than two?</p></aside>
+
+<p class="lead">I used to think the action for a massless spin-two particle was unique. Looking more closely at the soft limit made me ask exactly which part of the interaction that argument fixes.</p>
+
+<p>For a long time I thought there was only one possible action for a massless spin-two particle. That’s the impression I got from many textbooks. I’ve since realized how much is hidden in that claim.</p>
+
+<p>Two ingredients deserve a closer look. One is the soft theorem. The other is minimal coupling.</p>
+
+<p>What do we actually mean when we say that a massless spin-two particle is “unique”?</p>
+
+<p>The statement at issue is the <em>universality</em> of its leading long-range coupling to other particles.</p>
+
+<p>The usual textbook argument invokes Weinberg’s soft theorem. Take an amplitude for emitting a graviton and let the graviton momentum go to zero. If we require the characteristic leading soft behavior of a massless spin-two particle, we’re led to a universal coupling to the stress–energy tensor. That’s the hallmark of the graviton. The corresponding spin-one example is the photon, which couples to the electric current.</p>
+
+<p>A useful way to think about this infrared behavior is through the Gauss laws obeyed by the long-range fields of photons and gravitons.</p>
+
+<p>I’d like to ask two questions about that line of reasoning.</p>
+
+<h3 id="s1">Do we have to demand the same soft behavior?</h3>
+
+<p>A theory with a different infrared structure may behave very differently in the weak-field regime. We might find no long-range interaction at all, or we might run into infrared divergences. In principle we can still ask about such theories, especially when long-range forces are beside the point.</p>
+
+<p>Consider an interaction that contributes nothing to the leading soft pole. We might be interested precisely in its short-range effects. In a nonrelativistic condensed-matter system, for instance, the lattice can change the long-distance behavior of the effective interactions between quasiparticles.</p>
+
+<h3 id="s2">Do we have to insist on minimal coupling?</h3>
+
+<p>Minimal coupling comes naturally in gravity. But we can also ask about nonminimal couplings, including interactions with additional derivatives.</p>
+
+<p>I recall an example from the first chapter of Witten’s discussion of superstrings. A massive neutrino can acquire a magnetic coupling to the photon at one loop. That’s a nonminimal interaction. Derivatives can suppress the soft contribution from such a coupling, so the leading long-range behavior tells us little about it.<sup id="cite-1"><a href="#ref-1">[1]</a></sup></p>
+
+<p>We could also add a mass term and suitable interactions to obtain a theory of massive gravity. Of course we’d then have changed the question. Our spin-two particle would have a mass.</p>
+
+<p><em>First written in March 2023.</em></p>
+
+<hr>
+
+<p>Higher-spin particles appear in string theory,<sup id="cite-2"><a href="#ref-2">[2]</a></sup> in supersymmetric theories<sup id="cite-3"><a href="#ref-3">[3]</a></sup> and in holographic duality.<sup id="cite-4"><a href="#ref-4">[4]</a></sup> Ordinary field theories impose stringent restrictions on <em>massless</em> higher-spin particles. For work on higher spin that doesn’t require supersymmetry, see Vasiliev’s papers from the 1990s<sup id="cite-5"><a href="#ref-5">[5]</a></sup> and the following article.</p>
+
+<a href="https://inspirehep.net/literature/616552" rel="noreferrer noopener">Nonlinear equations for symmetric massless higher spin fields in (A)dS(d)</a>
+
+<p>I’m grateful to Zhenjie for the discussion and to the readers who added further points in the comments.</p>
+</div>
+<details class="edition"><summary>Notes on this edition</summary><ul>
+<li>The leading soft argument constrains the long-range interaction. Extra derivative couplings may be subleading without violating the theorem. The photon couples to electric current, and the graviton couples universally to stress–energy.</li>
+<li>The one-loop neutrino magnetic moment example requires a massive neutrino. A diagonal magnetic moment is absent for the massless neutrinos of the minimal Standard Model.</li>
+</ul></details>
+<section class="refs"><h2>Notes and references</h2><ol>
+<li id="ref-1"><a href="#cite-1">[1]</a> I recommend the introduction to arXiv:1702.05756 for a good overview.</li>
+<li id="ref-2"><a href="#cite-2">[2]</a> “Why has it been so hard to quantize gravity?” <a rel="noreferrer" href="https://www.zhihu.com/question/33462435/answer/3543703201">www.zhihu.com ↗</a></li>
+<li id="ref-3"><a href="#cite-3">[3]</a> hep-th/0404124</li>
+<li id="ref-4"><a href="#cite-4">[4]</a> AdS₇/CFT₆ and AdS₃/CFT₂.</li>
+<li id="ref-5"><a href="#cite-5">[5]</a> hep-th/9611024</li>
+</ol></section>
+<footer><a href="../../?topic=Particle%20physics#archive">More on Particle physics →</a>　 ·　 <a href="#top">Back to top ↑</a></footer>
+</main></body></html>

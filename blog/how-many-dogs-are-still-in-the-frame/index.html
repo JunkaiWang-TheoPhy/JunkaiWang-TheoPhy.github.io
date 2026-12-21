@@ -1,1 +1,93 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How many dogs are still in the frame? · Research Notes</title><link rel="stylesheet" href="../../assets/css/reading-scale.css"><link rel="stylesheet" href="../journal.css"><body><main class="paper"><nav><a href="../">← Research Notes</a><time>2024-02-22</time></nav><p class="meta">Artificial intelligence　/　World models</p><img class="plate-art" src="../art/mountain.webp" alt=""><h1>How many dogs are still in the frame?</h1><p>A video of dogs playing can look convincing from one frame to the next. Watch it again and count the dogs. If three become four, where did the fourth enter? A single question about the history of the scene exposes a failure that a collection of plausible stills can hide.</p><p>In my reading of Xianfeng Gu’s geometric account of video generation, the most interesting cases sit near the boundaries between familiar states. A collision is brief. Occlusion removes evidence for a while. A model may have many examples of what happens before and after such an event and comparatively few of the transition itself.</p><p>One can make the test more precise. Label the objects before two paths cross, hide the crossing, then ask which continuations are compatible with the initial conditions. Several may be possible. Adding a new object in a closed scene is a different kind of mistake from choosing the wrong continuation.</p><p>That is the distinction I would like a physical test of video generation to capture. The viewer can tolerate uncertainty about a trajectory while still demanding consistency in the number of objects.</p><footer>Adapted from my <a href="https://www.zhihu.com/question/645000449/answer/3405114418">original on Zhihu ↗</a> (Chinese).<br><a href="../?topic=World%20models">More on world models →</a></footer></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="description" content="A floating chair, a four-legged ant and puppies whose numbers change as they play illustrate Xianfeng Gu’s geometric account of Sora’s mistakes.">
+<title>What Sora gets wrong about physics · Research Notes</title>
+<link rel="stylesheet" href="../../assets/css/reading-scale.css"><link rel="stylesheet" href="../journal.css">
+<link rel="stylesheet" href="../zhihu/katex/katex.min.css"><link rel="stylesheet" href="../zhihu/edition.css"></head>
+<body><main class="paper translation" id="top"><nav><a href="../">← Research Notes</a><time datetime="2024-02-22">2024-02-22</time></nav>
+<header class="mast"><p class="meta">World models　/　Notes</p><img class="plate-art" src="../art/mountain.webp" alt=""><h1>What Sora gets wrong about physics</h1>
+<div class="source">Thomas J. Wang · Revised translation <a rel="noreferrer" href="https://www.zhihu.com/question/645000449/answer/3405114418">Source on Zhihu ↗</a></div></header>
+<details class="contents"><summary>On this page</summary><ol><li><a href="#s1">How Sora works[1]</a></li><li><a href="#s2">Where Sora falls short</a></li><li><a href="#s3">Correlation and causation</a></li><li><a href="#s4">Plausible in detail, absurd as a whole</a></li><li><a href="#s5">When common sense is missing</a></li><li><a href="#s6">What smoothing can erase at a critical point</a></li></ol></details>
+<div class="body">
+<aside class="question"><small>Question on Zhihu</small><p>Does Sora understand the physical world?</p></aside>
+
+<p class="lead">A woman blows on her birthday candles. The flames never move. What would it take for a video model to get that small but decisive detail right?</p>
+
+<p>One particularly incisive mathematical analysis comes from Xianfeng Gu, a professor at Stony Brook University who specializes in computer graphics and a former student of Shing-Tung Yau.</p>
+
+<p><a href="https://mp.weixin.qq.com/s/IUN1Y6TDATtFOK9r8m8iUQ" rel="noreferrer noopener">“A Geometric Explanation of Sora’s Physical Paradoxes” — Jizhi Club</a></p>
+
+<p>Gu gives several examples of the trouble Sora has with physics. Here is how I would summarize his argument.</p>
+
+<ul><li><strong>Statistical correlations cannot capture the causal content of physical laws exactly.</strong> The contextual associations we find in natural language lack the precision of partial differential equations.</li><li><strong>Sora cannot judge whether a scene makes sense as a whole.</strong> A transformer can learn how likely it is that neighboring tokens in space and time go together. To judge the whole, though, may take a more abstract mathematical perspective or a deep, often tacit knowledge of the natural sciences or the humanities. In Gu’s view, the transformers of the day had yet to grasp that wider context.</li><li><strong>Sora misses the critical states on which a physical process can turn.</strong> For one thing, few training examples capture them. For another, in Gu’s geometric account, diffusion blurs the boundaries of the data manifolds that represent steady states. The critical states at those boundaries disappear, and the video jumps from one steady state to another.</li></ul>
+
+<hr>
+
+<h2 id="s1">How Sora works<sup id="cite-1"><a href="#ref-1" rel="noreferrer noopener">[1]</a></sup></h2>
+
+<p>In Gu’s account, each training example is a short video. Sora encodes the clip in a lower-dimensional space. It divides the resulting feature vectors into patches in this latent space and puts them in temporal order. These <strong>spacetime patches</strong> serve as <strong>spacetime tokens</strong>. Each token carries a frame number, which tells us when it occurs, and a row and column within that frame, which tell us where.</p>
+
+<figure><a href="../zhihu/images/5441d585b4a9a4b1f2c83abed156b2468e48f67ea3f9c2fea3b54b7e63e499e4.png"><img loading="lazy" src="../zhihu/images/5441d585b4a9a4b1f2c83abed156b2468e48f67ea3f9c2fea3b54b7e63e499e4.png" alt="" width="1080" height="255"></a><figcaption>Sora encodes a video in latent space and divides the result into spacetime patches, or tokens.</figcaption></figure>
+
+<p>Forward diffusion transforms the probability distribution of the data tokens into a Gaussian distribution. Running the process in reverse turns tokens of white noise in latent space into tokens that encode video data. For clips with very short titles or missing captions, Sora uses <strong>the recaptioning technique developed for DALL·E</strong>.</p>
+
+<figure><a href="../zhihu/images/00b6d8d443d083e888d7e35581cf2e6b5b3411cddadbe062bb1f754f9b95c987.png"><img loading="lazy" src="../zhihu/images/00b6d8d443d083e888d7e35581cf2e6b5b3411cddadbe062bb1f754f9b95c987.png" alt="" width="1080" height="268"></a><figcaption>Sora’s diffusion model turns white noise into spacetime tokens that encode a video.</figcaption></figure>
+
+<h2 id="s2">Where Sora falls short</h2>
+
+<p>Gu’s examples bring out several distinct difficulties.</p>
+
+<h3 id="s3"><strong>Correlation and causation</strong></h3>
+
+<p>Take the birthday candles in the clip below. Every frame looks remarkably lifelike. Yet when the elderly woman blows on the candles, the flames never so much as flicker. Look at the little patch covered by any one token and the detail is exquisite. Even the joins between patches look perfectly natural. What is missing is the causal link between two patches some distance apart. The air she blows out should disturb the flames.</p>
+
+<p>Gu draws a distinction here between the statistical correlations a transformer can represent across tokens and the exact causal laws of physics. For all a transformer’s facility with language, he argues, natural language cannot express those laws precisely. In his view, only partial differential equations can do that. He sees the unresponsive flames as a sign of the limits of a probabilistic world model.</p>
+
+<p><a href="https://www.zhihu.com/video/1744001303800557569" rel="noreferrer noopener">Watch Sora’s birthday candles as the woman blows on them</a></p>
+
+<h3 id="s4"><strong>Plausible in detail, absurd as a whole</strong></h3>
+
+<p>Even when Sora stitches neighboring tokens together convincingly, the scene can still defy belief. Try watching just a small patch at the center of the “ghost chair” video below. Everything looks reasonable. Inspect the joins between patches as closely as you like and the motion is smooth and continuous. Now take in the whole chair. It hangs in midair like an apparition.</p>
+
+<p>For Gu, a video that is <strong>plausible in detail and absurd as a whole</strong> suggests that the transformer has learned the probabilities governing local connections between tokens while missing the wider context in space and time. Here the missing context is the gravitational field. It may leave no obvious sign in the little patch you are watching, yet it acts throughout the scene.</p>
+
+<p><a href="https://www.zhihu.com/video/1744001007812505601" rel="noreferrer noopener">Watch the “ghost chair” float in Sora’s video</a></p>
+
+<h3 id="s5"><strong>When common sense is missing</strong></h3>
+
+<p>Gu argues that the transformers available at the time could learn the local context yet fail to grasp the larger one. That context might come from gravitation, ergonomics or even the classification of species. It is what Song-Chun Zhu has called the <strong>dark matter</strong> of artificial intelligence.</p>
+
+<p>Every training clip implicitly embodies some of that knowledge. In Gu’s account, breaking a clip into tokens fragments the larger picture. What survives is a limited set of probabilities linking nearby tokens. Hence the odd combination of convincing details and an absurd whole.</p>
+
+<p>Consider Sora’s video of a runner at cross-purposes with a treadmill. Concentrate on any one patch and the action seems plausible. The transitions between tokens are natural, too. But watch the runner and the machine together. Gu points out that they are going in opposite directions and argues that the scene makes no sense in terms of how the human body works on a treadmill.</p>
+
+<p><a href="https://www.zhihu.com/video/1744004110163316736" rel="noreferrer noopener">Watch the runner and the treadmill in Sora’s video</a></p>
+
+<p>Or take Sora’s four-legged ant. It moves with extraordinary ease and grace. The trouble is that no species of ant on Earth is naturally four-legged. Here it takes a fact of biology to see why the lifelike details add up to an impossible creature.</p>
+
+<p><a href="https://www.zhihu.com/video/1744003928390561794" rel="noreferrer noopener">Watch Sora’s four-legged ant in motion</a></p>
+
+<h3 id="s6">What smoothing can erase at a critical point</h3>
+
+<p>The chances of catching a physical system at the very instant of a critical event may be vanishingly small. Yet that instant can be decisive. Sora favors smooth changes and can skip over critical events and phase transitions. Think of the moment a glass tips over.</p>
+
+<p><a href="https://www.zhihu.com/video/1744000907401154560" rel="noreferrer noopener">Watch the juice spill in Sora’s video</a></p>
+
+<p>Now count the puppies playing in the next clip. One moment there are three. The next there are four. In Gu’s geometric picture, images of three puppies lie on one manifold and images of four on another. Sora’s diffusion model fails to recognize the boundary and crosses freely from one manifold to the other.</p>
+
+<p>Gu proposes that the model first learn where the boundary lies. If the physics rules out crossing it, as when three puppies spontaneously become four, the path should turn back at the boundary and stay on the original manifold.</p>
+
+<p><a href="https://www.zhihu.com/video/1744002807768977408" rel="noreferrer noopener">Count the puppies in Sora’s video as they play</a></p>
+
+<figure><a href="../zhihu/images/9a4ee6fe9512bb4049dd1cf856cb20998b5bae175678f66a837b9bd157a4a255.png"><img loading="lazy" src="../zhihu/images/9a4ee6fe9512bb4049dd1cf856cb20998b5bae175678f66a837b9bd157a4a255.png" alt="" width="1080" height="396"></a><figcaption>In Gu’s diagram the path traced by the generated video crosses a boundary in data space where it should have turned back.</figcaption></figure>
+
+</div>
+<details class="edition"><summary>Notes on this edition</summary><ul>
+<li>The claim that only partial differential equations can express physical laws precisely is too broad. Newton’s equation of motion for a point particle, for example, is an ordinary differential equation.</li>
+<li>On a conventional treadmill the belt moves backward relative to a runner facing forward. Opposite directions alone do not establish a physical inconsistency.</li>
+</ul></details>
+<section class="refs"><h2>Notes and references</h2><ol>
+<li id="ref-1"><a href="#cite-1">[1]</a> Adapted from Xianfeng Gu’s blog post, linked above.</li>
+</ol></section>
+<footer><a href="../?topic=World%20models#archive">More on World models →</a>　 ·　 <a href="#top">Back to top ↑</a></footer>
+</main></body></html>

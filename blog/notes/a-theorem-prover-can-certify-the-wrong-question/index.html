@@ -1,18 +1,5 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A theorem prover can certify the wrong question · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
-<body><main class="paper">
-<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
-<p class="meta">Artificial intelligence　/　Scientific reasoning</p>
-<img class="plate-art" src="../../art/moth.webp" alt="">
-<h1>A theorem prover can certify the wrong question</h1>
-<div>
-<p>A proof assistant accepts a theorem saying that a nonzero vector has positive squared length. Its statement uses a predicate called nonzero. A glance at that definition reveals two conditions: some coordinate differs from zero, and every coordinate equals zero.</p>
-<p>The proof can finish before it reaches the definition of length. Pick the coordinate promised by the first condition and apply the second condition to it. Contradiction. With the same premises one can prove that the squared length is negative.</p>
-<p>This gives a practical test for a generated formalization. Try replacing the conclusion by its negation. If both proofs succeed in a consistent system, the hypotheses admit no witness. If the second search fails, the result is inconclusive. A failed proof search tells us very little about satisfiability.</p>
-<p>A stronger check is to construct an example. In two-dimensional real space, ask the system to verify that (1, 0) satisfies the intended predicate. Remove the erroneous universal condition. The witness now checks, and the theorem still requires a proof: each square is nonnegative and at least one is strictly positive.</p>
-<p>I would keep that one-line example beside the theorem. It checks what the statement allows into the room before a solver starts reasoning about everything inside.</p>
-</div>
-<footer><a href="../../?topic=Scientific%20reasoning#archive">More on Scientific reasoning →</a></footer>
-</main></body></html>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../../essays/the-answer-that-always-passes/">
+<link rel="canonical" href="../../essays/the-answer-that-always-passes/"><title>The answer that always passes</title></head>
+<body><p>Continue to <a href="../../essays/the-answer-that-always-passes/">The answer that always passes</a>.</p></body></html>

@@ -1,18 +1,5 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learning a Hamiltonian up to a constant · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
-<body><main class="paper">
-<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
-<p class="meta">Artificial intelligence　/　AI for physics</p>
-<img class="plate-art" src="../../art/mountain.webp" alt="">
-<h1>Learning a Hamiltonian up to a constant</h1>
-<div>
-<p>A Hamiltonian neural network is trained to imitate a vector field. It reads a state x and outputs ẋ, learning from pairs of states and velocities. The Hamiltonian H is not given; the network learns a function whose gradient reproduces the observed flow, with the velocity given by the symplectic form applied to ∇H. One freedom is immediate: adding any constant c to H leaves every derivative unchanged.</p>
-<p>Shift invariance is exact and unavoidable. If H solves the training problem, so does H + c, and no amount of velocity data can pick between them. The gauge must be chosen by hand, and a common convention is to fix H(x₀) = 0 at a reference state x₀. With that anchor the Hamiltonian is unique within any connected region the data cover, because ∇(H + c) = ∇H forces c constant on each connected piece.</p>
-<p>Disconnected data break that argument. Suppose trajectories are observed in two separate regions of phase space that no observed path links. On each region a constant may be added independently, so H is determined only up to a separate offset per component. A network trained on both may assign different offsets and still fit the velocity data perfectly; nothing in those data reveals the mismatch.</p>
-<p>The choice of gauge therefore interacts with the geometry of the data. Anchoring H at one point settles the connected component containing it. Settling others requires either samples that connect them, a known energy difference across the gap, or an explicit assumption that the potential is continuous and that the missing region is empty.</p>
-<p>Energy conservation tests earn their name only after this is handled. A candidate H whose value jumps across an unobserved region will still show zero drift along each trajectory and be wrong elsewhere. The fix is to report the gauge: a reference point, an assumed continuity, and a list of connected components. The question was never whether a Hamiltonian could be learned, but whether the data fix which one.</p>
-</div>
-<footer><a href="../../?topic=AI%20for%20physics#archive">More on AI for physics →</a></footer>
-</main></body></html>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../../essays/the-experiment-between-frames/">
+<link rel="canonical" href="../../essays/the-experiment-between-frames/"><title>The experiment between frames</title></head>
+<body><p>Continue to <a href="../../essays/the-experiment-between-frames/">The experiment between frames</a>.</p></body></html>

@@ -1,9 +1,40 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Critical phenomena and conformal symmetry · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"><link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../edition.css"></head>
-<body><main class="paper translation"><nav><a href="../../">← Research Notes</a><time>2024-06-27</time></nav>
-<header class="mast"><p class="meta">Conformal field theory　/　Zhihu answer</p><img class="plate-art" src="../../art/waves.webp" alt=""><h1>Critical phenomena and conformal symmetry</h1><div class="source">Thomas J. Wang　 ·　 <a rel="noreferrer" href="https://www.zhihu.com/question/640541430/answer/3544273638">Chinese original on Zhihu ↗</a></div></header>
-<div class="body"><div><p>This supplements <a href="https://www.zhihu.com/people/f4249c57552d7b3ade2d5a4815420895" rel="noreferrer noopener">@ASAHI</a>'s answer. For an example of a theory that is scale-invariant but not conformally invariant, one need only consider the free Maxwell equations in spacetimes other than four dimensions.</p><blockquote>The free Maxwell theory in D≠4 dimensions provides a physical example of a unitary, scale invariant theory which is NOT conformally invariant. The easiest way to see this is that the field strength operator F_mn is neither a primary nor a descendant.</blockquote><a href="https://arxiv.org/abs/1101.5385" rel="noreferrer noopener">[1101.5385] What Maxwell Theory in D&lt;&gt;4 teaches us about scale and conformal invariance (arxiv.org)</a><p>Physics StackExchange mentions the following fact; thanks to <a href="https://www.zhihu.com/people/6df21486fa9c818dce046f2321bd4ea2" rel="noreferrer noopener">@TOAA</a> for the link provided in the comments:</p><p>Polchinski's proof for d=2: given unitarity, causality (Poincaré symmetry), a discrete spectrum of scaling operators, the existence of a scalar current and of a vacuum, and scale invariance, scale invariance can always be promoted to conformal symmetry. This is called the Zamolodchikov-Polchinski theorem.</p><p>Nakayama points out that until 2014, people had not realized that d=4 provides a counterexample<sup id="cite-1"><a href="#ref-1">[1]</a></sup>. Zohar et al. gave a perturbative proof, but a nonperturbative proof remains unfinished<sup id="cite-2"><a href="#ref-2">[2]</a></sup>.</p><a href="https://physics.stackexchange.com/questions/6384/does-dilation-scale-invariance-imply-conformal-invariance" rel="noreferrer noopener">quantum field theory - Does dilation/scale invariance imply conformal invariance? - Physics Stack Exchange</a><blockquote>I have the impression that a senior colleague once wrote exactly the same answer, but I could not find it, so I had to write it myself.</blockquote><p></p></div></div>
-<section class="refs"><h2>Notes &amp; references</h2><ol><li id="ref-1"><a href="#cite-1">[1]</a> under the assumptions of (1) unitarity, (2) Poincaré invariance (causality), (3) discrete spectrum in scaling dimension, (4) existence of scale current and (5) unbroken scale invariance in the vacuum</li><li id="ref-2"><a href="#cite-2">[2]</a> arXiv:1402.6322, chap.1</li></ol></section>
-<footer><a rel="noreferrer" href="https://www.zhihu.com/question/640541430/answer/3544273638">Original Zhihu answer ↗</a><br><a href="../../?topic=Conformal%20field%20theory">More on conformal field theory →</a></footer></main></body></html>
+<meta name="referrer" content="no-referrer"><meta name="description" content="Free Maxwell theory illustrates the gap between scale and conformal invariance. In two dimensions, a theorem tells us when we can close it.">
+<title>When does scale invariance imply conformal invariance? · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css">
+<link rel="stylesheet" href="../../zhihu/katex/katex.min.css"><link rel="stylesheet" href="../../zhihu/edition.css"></head>
+<body><main class="paper translation" id="top"><nav><a href="../../">← Research Notes</a><time datetime="2024-06-27">2024-06-27</time></nav>
+<header class="mast"><p class="meta">Conformal field theory　/　Q&A</p><img class="plate-art" src="../../art/waves.webp" alt=""><h1>When does scale invariance imply conformal invariance?</h1>
+<div class="source">Thomas J. Wang · Revised translation <a rel="noreferrer" href="https://www.zhihu.com/question/640541430/answer/3544273638">Source on Zhihu ↗</a></div></header>
+<div class="body">
+<aside class="question"><small>Question on Zhihu</small><p>Why are critical phenomena described by conformal field theory?</p></aside>
+
+<p class="lead">At a critical point, the argument for scale invariance still leaves a question. What allows us to infer the larger conformal symmetry?</p>
+
+<p>I’d like to add an example to <a href="https://www.zhihu.com/people/f4249c57552d7b3ade2d5a4815420895" rel="noreferrer noopener">@ASAHI</a>’s answer. If you want to see where the step from scale invariance to conformal invariance can fail, look at free Maxwell theory away from four spacetime dimensions. The authors of the paper below put it particularly clearly.</p>
+
+<blockquote>The free Maxwell theory in D≠4 dimensions provides a physical example of a unitary, scale invariant theory which is NOT conformally invariant. The easiest way to see this is that the field strength operator F<sub>mn</sub> is neither a primary nor a descendant.</blockquote>
+
+<a href="https://arxiv.org/abs/1101.5385" title="What Maxwell Theory in D ≠ 4 teaches us about scale and conformal invariance" rel="noreferrer noopener">[1101.5385] What Maxwell Theory in D ≠ 4 teaches us about scale and conformal invariance</a>
+
+<p>The distinction depends on the dimension and on the assumptions you make about the theory. I’m grateful to <a href="https://www.zhihu.com/people/6df21486fa9c818dce046f2321bd4ea2" rel="noreferrer noopener">@TOAA</a> for pointing me to the discussion on Physics Stack Exchange in the comments.</p>
+
+<p>In two dimensions, Polchinski showed that scale invariance implies conformal invariance under the following assumptions. The theory is unitary, causal and Poincaré invariant. Its spectrum of scaling dimensions is discrete, it has a dilatation current, and the vacuum preserves scale invariance. This is the Zamolodchikov–Polchinski theorem.</p>
+
+<p>What about four dimensions? As Nakayama pointed out in 2014, no counterexample was then known under the stated assumptions.<sup id="cite-1"><a href="#ref-1">[1]</a></sup> Zohar and his collaborators had given a perturbative argument. A general nonperturbative proof remained open in the account I was reading.<sup id="cite-2"><a href="#ref-2">[2]</a></sup></p>
+
+<a href="https://physics.stackexchange.com/questions/6384/does-dilation-scale-invariance-imply-conformal-invariance" rel="noreferrer noopener">Physics Stack Exchange · Does dilation or scale invariance imply conformal invariance?</a>
+
+<blockquote>I seem to remember someone more senior writing almost exactly this answer. I couldn’t find it again, so I’ve had a go myself.</blockquote>
+
+</div>
+<details class="edition"><summary>Notes on this edition</summary><ul>
+<li>The current in the hypotheses is the dilatation current. The four-dimensional statement concerns the absence of a known counterexample under those hypotheses as of 2014.</li>
+</ul></details>
+<section class="refs"><h2>Notes and references</h2><ol>
+<li id="ref-1"><a href="#cite-1">[1]</a> The assumptions are unitarity, Poincaré invariance and causality, a discrete spectrum of scaling dimensions, a scale current and unbroken scale invariance in the vacuum.</li>
+<li id="ref-2"><a href="#cite-2">[2]</a> arXiv:1402.6322, chapter 1.</li>
+</ol></section>
+<footer><a href="../../?topic=Conformal%20field%20theory#archive">More on Conformal field theory →</a>　 ·　 <a href="#top">Back to top ↑</a></footer>
+</main></body></html>

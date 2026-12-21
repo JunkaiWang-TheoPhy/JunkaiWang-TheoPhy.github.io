@@ -1,18 +1,5 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The missing negative control in a proof search · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"></head>
-<body><main class="paper">
-<nav><a href="../../">← Research Notes</a><time>2026-12-15</time></nav>
-<p class="meta">Artificial intelligence　/　Scientific reasoning</p>
-<img class="plate-art" src="../../art/moth.webp" alt="">
-<h1>The missing negative control in a proof search</h1>
-<div>
-<p>Drop one hypothesis from a theorem and see whether the conclusion survives. This is the cheapest falsification test in mathematics, and it doubles as a diagnostic for the difference between a proof assistant and a language model. Take a familiar inequality: for nonnegative numbers a and b, √(ab) ≤ (a + b)/2. The proof requires a, b ≥ 0, because it rests on (√a − √b)² ≥ 0. Delete the nonnegativity assumption and the statement collapses.</p>
-<p>A counterexample is immediate: a = −1, b = −1 gives √(a b) = √1 = 1 while (a + b)/2 = −1, so the claimed inequality 1 ≤ −1 is false. Even integers that keep the arithmetic elementary would do; what matters is that the left side is defined while the inequality fails. The square-root step is exactly where the missing sign condition bites, and the counterexample locates that step without inspecting the whole proof.</p>
-<p>A proof assistant such as Lean will generally reject the statement outright once the hypothesis is removed. It checks each inference against its kernel: the step from (√a − √b)² ≥ 0 to √(ab) ≤ (a + b)/2 demands a ≥ 0 and b ≥ 0 as premises, and with those absent the goal is not derivable, so the tactic fails. The assistant offers no counterexample; it certifies that the proof, as written, no longer goes through.</p>
-<p>A language model behaves differently. It has seen many versions of the inequality and tends to reproduce the standard proof, sometimes inserting the missing assumption without comment or producing a plausible-looking derivation that skips the sign check. It may indeed offer a counterexample if prompted to look for one, but nothing in its output guarantees that the counterexample is valid. It reports patterns, not verified consequences.</p>
-<p>The practical lesson is that a failed proof search is only half a result. The negative control—an explicit counterexample satisfying every remaining assumption—tells the reader what went wrong and where. An assistant supplies rigor at the step level; a model supplies fluency at the sentence level. Neither substitutes for the counterexample, which is the piece of evidence that survives both.</p>
-</div>
-<footer><a href="../../?topic=Scientific%20reasoning#archive">More on Scientific reasoning →</a></footer>
-</main></body></html>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../../essays/the-answer-that-always-passes/">
+<link rel="canonical" href="../../essays/the-answer-that-always-passes/"><title>The answer that always passes</title></head>
+<body><p>Continue to <a href="../../essays/the-answer-that-always-passes/">The answer that always passes</a>.</p></body></html>

@@ -1,9 +1,38 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Bulk–boundary correspondence and AdS/CFT · Research Notes</title>
-<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css"><link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../edition.css"></head>
-<body><main class="paper translation"><nav><a href="../../">← Research Notes</a><time>2023-12-10</time></nav>
-<header class="mast"><p class="meta">Holography　/　Zhihu answer</p><img class="plate-art" src="../../art/moth.webp" alt=""><h1>Bulk–boundary correspondence and AdS/CFT</h1><div class="source">Thomas J. Wang　 ·　 <a rel="noreferrer" href="https://www.zhihu.com/question/632291378/answer/3320721036">Chinese original on Zhihu ↗</a></div></header>
-<div class="body"><div><p>No.</p><p>Professor Xiao-Liang Qi mentioned something in an informal MIT talk yesterday: when he first started learning AdS/CFT, he found it very hard to understand, and then he worked it out. AdS/CFT does not actually mean there really lives a conformal field theory on the Anti-de Sitter boundary<sup id="cite-1"><a href="#ref-1">[1]</a></sup>; it only means that if there are nonlocal excitations inside the AdS bulk (superstrings or supergravity)<sup id="cite-2"><a href="#ref-2">[2]</a></sup>, then the behavior of the theory looks very much like local excitations in lower-dimensional spacetime. Compared with the bulk-boundary correspondence, AdS/CFT is more like the relationship between a three-dimensional material and a two-dimensional one.</p><p>As Witten correctly interpreted holography in 1998: AdS/CFT essentially reflects the dependence of supergravity in AdS spacetime on the asymptotic behavior at infinity. This picture has been verified in various settings: for instance, if we put some nonlocal excitations into a hyperbolic tensor network (Harlow et al.), then the behavior of the theory looks very much like local excitations on the boundary of the network.</p><p>For me, as a high-energy person, the bulk-boundary correspondence is largely the Atiyah-Singer index theorem<sup id="cite-3"><a href="#ref-3">[3]</a></sup>: how information on the edge reflects information in the bulk. Yet this does not mean the physics in the bulk depends essentially on the physics on the edge. The Hamiltonian on the edge imposes topological constraints on the bulk Hamiltonian; it does not determine it.</p><p><br></p><p>See also <a href="https://www.zhihu.com/people/f8f3da0cc7e315adf0aa24fe0f17b715" rel="noreferrer noopener">@Xiao-Gang Wen</a>'s answer here:</p><a href="https://www.zhihu.com/question/530144526/answer/2638636196" rel="noreferrer noopener">How is AdS/CFT related to condensed matter physics? - Xiao-Gang Wen's answer</a><p><br> </p></div></div>
-<section class="refs"><h2>Notes &amp; references</h2><ol><li id="ref-1"><a href="#cite-1">[1]</a> Above all, what is actually dual to a CFT is the collection of all asymptotically AdS spacetimes!</li><li id="ref-2"><a href="#cite-2">[2]</a> non-local in the sense of UV/IR mixing nature of bulk quantum gravity</li><li id="ref-3"><a href="#cite-3">[3]</a> A physicist-friendly reformulation of the Atiyah-Patodi-Singer index and its mathematical justification <a rel="noreferrer" href="https://arxiv.org/abs/2001.01428">arxiv.org ↗</a></li></ol></section>
-<footer><a rel="noreferrer" href="https://www.zhihu.com/question/632291378/answer/3320721036">Original Zhihu answer ↗</a><br><a href="../../?topic=Holography">More on holography →</a></footer></main></body></html>
+<meta name="referrer" content="no-referrer"><meta name="description" content="An observation by Xiao-Liang Qi helped me distinguish a topological constraint on a bulk Hamiltonian from a holographic description of the bulk.">
+<title>Two meanings of a boundary · Research Notes</title>
+<link rel="stylesheet" href="../../../assets/css/reading-scale.css"><link rel="stylesheet" href="../../journal.css">
+<link rel="stylesheet" href="../../zhihu/katex/katex.min.css"><link rel="stylesheet" href="../../zhihu/edition.css"></head>
+<body><main class="paper translation" id="top"><nav><a href="../../">← Research Notes</a><time datetime="2023-12-10">2023-12-10</time></nav>
+<header class="mast"><p class="meta">Holography　/　Q&A</p><img class="plate-art" src="../../art/moth.webp" alt=""><h1>Two meanings of a boundary</h1>
+<div class="source">Thomas J. Wang · Revised translation <a rel="noreferrer" href="https://www.zhihu.com/question/632291378/answer/3320721036">Source on Zhihu ↗</a></div></header>
+<div class="body">
+<aside class="question"><small>Question on Zhihu</small><p>Do the bulk–boundary correspondence in condensed matter physics and AdS/CFT have anything in common in spirit?</p></aside>
+
+<p class="lead">An edge can tell us something about the topology of a material. What kind of statement are we making when we say that a boundary theory describes gravity in a higher-dimensional spacetime?</p>
+
+<p>My answer is no.</p>
+
+<p>In an informal talk at MIT yesterday, Xiao-Liang Qi mentioned how puzzling he had found AdS/CFT when he first encountered it. Here is how I understood the point that finally made sense of it for him. The duality need not mean that a separate conformal field theory literally lives on the boundary of anti-de Sitter space.<sup id="cite-1"><a href="#ref-1">[1]</a></sup> Some excitations of the bulk string or supergravity theory are nonlocal in a particular sense.<sup id="cite-2"><a href="#ref-2">[2]</a></sup> Yet the behavior of the theory can look like that of local excitations in a lower-dimensional spacetime. For an analogy, he suggested thinking about the relation between a three-dimensional material and a two-dimensional one.</p>
+
+<p>What I find so illuminating about Witten’s 1998 account of holography is the role of the asymptotic data at infinity in AdS supergravity. We can see a version of that picture in the hyperbolic tensor networks studied by Harlow and collaborators. Introduce certain nonlocal excitations into the network and the result can look very much like a set of local excitations on its boundary.</p>
+
+<p>Coming from high-energy physics, I tend to think about the condensed matter bulk–boundary correspondence in terms of index theorems, above all the Atiyah–Singer theorem.<sup id="cite-3"><a href="#ref-3">[3]</a></sup> The question there is how information about the bulk shows up at the edge. That implies no fundamental dependence of the entire bulk physics on the edge. What we learn from the edge Hamiltonian constrains the topology of the bulk Hamiltonian. It leaves much of that Hamiltonian undetermined.</p>
+
+
+<p>See also the answer by <a href="https://www.zhihu.com/people/f8f3da0cc7e315adf0aa24fe0f17b715" rel="noreferrer noopener">Xiao-Gang Wen</a> to a related question.</p>
+
+<a href="https://www.zhihu.com/question/530144526/answer/2638636196" rel="noreferrer noopener">What is the connection between AdS/CFT and condensed matter physics? — Xiao-Gang Wen’s answer</a>
+
+</div>
+<details class="edition"><summary>Notes on this edition</summary><ul>
+<li>For a manifold with boundary the index theorem relevant to the example in note 3 is the Atiyah–Patodi–Singer theorem, which includes a boundary contribution.</li>
+</ul></details>
+<section class="refs"><h2>Notes and references</h2><ol>
+<li id="ref-1"><a href="#cite-1">[1]</a> The bulk dual of a CFT involves an entire family of asymptotically AdS spacetimes.</li>
+<li id="ref-2"><a href="#cite-2">[2]</a> Here I mean nonlocality in the sense of ultraviolet/infrared mixing in bulk quantum gravity.</li>
+<li id="ref-3"><a href="#cite-3">[3]</a> <a rel="noreferrer" href="https://arxiv.org/abs/2001.01428" title="A physicist-friendly reformulation of the Atiyah-Patodi-Singer index and its mathematical justification">A physicist-friendly reformulation of the Atiyah–Patodi–Singer index and its mathematical justification</a>.</li>
+</ol></section>
+<footer><a href="../../?topic=Holography#archive">More on Holography →</a>　 ·　 <a href="#top">Back to top ↑</a></footer>
+</main></body></html>

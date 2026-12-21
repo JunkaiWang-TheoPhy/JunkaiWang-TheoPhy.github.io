@@ -1,58 +1,263 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Frontierisation of Flash Model · Research Notes</title><link rel="stylesheet" href="../../assets/css/reading-scale.css"><link rel="stylesheet" href="../journal.css"><body><main class="paper"><nav><a href="../">← Research Notes</a><time>2026-09-17</time></nav><p class="meta">Artificial intelligence　/　AI systems</p><img class="plate-art" src="../art/falcon.webp" alt=""><h1>The Frontierisation of Flash Model</h1>
-<p>For seven months my friends and I waited for Gemini 3.5 Pro. Just before Chinese New Year, a younger colleague had organised a family subscription for us. By the time Gemini 3.8 Flash arrived, I had barely touched the account in six months. Even as a fallback I preferred Grok.</p>
-<p>Then I read in <a href="https://www.wsj.com/tech/ai/new-google-ai-model-said-to-narrow-gap-on-coding-ability-264c6052">The Wall Street Journal</a> that Google might skip 3.5 Pro and move on to a new architecture for Gemini 4. What struck me about the report was how little daylight there apparently was between several internal Pro candidates and Flash. Pro was better. How much better was another question.</p>
-<figure style="margin:2em 0">
-<a href="wsj.png?v=1a67f19"><img src="wsj.png?v=1a67f19" width="1580" height="772" style="display:block;width:100%;height:auto" alt="The Wall Street Journal reports that internal Gemini 3.8 Flash tests suggest Google is closing the coding gap."></a>
-<figcaption style="font:14px/1.6 system-ui;margin-top:10px">Erin Woo, <i>The Wall Street Journal</i>, 1 September 2026. The clipping from my Chinese essay describes internal coding tests. Click to enlarge.</figcaption>
-</figure>
-<p>Barely a fortnight separated Flash 3.7 and 3.8. What could account for that pace, and for the difficulty of opening up a decisive lead with Pro?</p>
-<p>My first instinct was to blame it on Search. Google had spent two decades accumulating an extraordinary corpus, YouTube included. Pretrain a sufficiently large world model on it and you can answer an astonishing range of questions in seconds, even without looking anything up. You can see the appeal for a company that serves queries on the scale of Google Search. But that would explain why Google wanted Flash. It explained very little about why Pro was having such a hard time getting away from it.</p>
-<p>And then there was DeepSeek. I had seen much the same thing with V4. Reinforcement learning and the rest of post-training had done wonders for Flash. The gain I saw in Pro, several times its size, seemed modest by comparison. V4.1 Flash strengthened that impression. GLM-5.3-Flash surprised me more than GLM-5.3 did, too.</p>
-<p>I have taken to calling this the <em>frontierisation of Flash</em>. Once, buying speed meant accepting a fairly predictable loss of intelligence. Now the cheaper model can sometimes spend its savings on the very work that closes the gap.</p>
-<h2>What a parameter buys you</h2>
-<p>Ask me a few years ago what to expect from a fast model and I would have said cheap, quick and a little dim. Leave it alone for long enough and it would drift. Give it a hard problem and it would hit a ceiling early. Even a conversation could become hard work. A small network, a short context window and a thin layer of post-training made for a fairly unforgiving combination.</p>
-<p>Back then, when we said “the model”, we meant a Transformer. Hardly anybody meant the whole apparatus we now get with Claude Code or Codex. During pretraining the network absorbed facts, turns of phrase, patterns of reasoning, the structure of programs and perhaps a few implicit algorithms. At inference time we handed it a question and put it through a succession of forward passes. It was sitting a closed-book exam.</p>
-<p>A bigger network had room for finer distinctions, for concepts that pulled in opposite directions, for more elaborate internal circuits. Hold the architecture, the quality of the data and the training recipe roughly fixed, and the regularity with which loss fell as we added parameters, data and compute was almost uncanny. The <a href="https://arxiv.org/abs/2203.15556">Chinchilla work</a> made clear how much data mattered at a given compute budget. Still, parameter count was an exceptionally convenient proxy for ability.</p>
-<p>Consider the peculiar asymmetry of that arrangement. We were willing to spend months on tens of thousands of accelerators so that, when somebody finally asked a question, the answer could arrive in seconds. A parameter is, in this sense, a little piece of <em>frozen computation</em>. Train once and all of us can draw on that expenditure over and over again.</p>
-<p>Today I can defer some of the bill until I know what the question is. I can pay for a search, a longer chain of reasoning, a few candidate programs, an experiment to tell them apart. The model can keep a record of the failures and decide what to try next. Pro comes to the table with more fixed assets. Flash can afford to go back to the laboratory more often.</p>
-<p><strong>Which computations are worth doing in advance for everybody, and which should wait until one particular person needs them?</strong></p>
-<h2>A compiler changes the contest</h2>
-<p>Take a programming task. My agent writes a patch, compiles it, reads the error and tries again. A failed unit test can tell it more precisely what went wrong than a human reward signal ever could. Provided the agent can reason about the next local move, some of the intelligence I would once have demanded of the network emerges over the course of this exchange.</p>
-<p>Here is the irony. We built long-running harnesses, memory, elaborate planning routines and tool interfaces for the strongest frontier models. I expected them to extend the reach of the best model. I had underestimated how much they would help a smaller one catch up. People even joke about putting a dog in command of Lü Bu, the legendary warrior, with GPT Luna drawing up the plan and GPT Sol carrying it out.</p>
-<p>My reading of the DeepSeek V4 report was that the distinction showed up most clearly across tasks. Flash lost ground on stored knowledge. Give it more room to reason and it could come close to Pro on a good many reasoning problems and agent tasks. On the difficult tail, especially in complicated terminal environments where one poor decision can haunt the next hundred, the larger model’s advantage became visible again.</p>
-<p>So what does Pro have to beat? In practice I can buy Flash with a generous reasoning allowance, tools, retries and a harness that will keep the job alive while I go to lunch.</p>
-<h2>How much is another attempt worth?</h2>
-<p>Suppose a standard Flash run costs a third of a Pro run. At twice the token budget, assuming proportional pricing, Flash costs two thirds. A second full run brings the bill to four thirds. How often can I afford to retry?</p>
-<p>If I retry only after a detected failure, and the first run fails a fraction <i>q</i> of the time, my expected bill in units of one Pro run is</p>
-<div class="eq">E[cost] = ⅔ × (1 + q).</div>
-<p>At a 30% failure rate I spend about 0.87 on average. At 50% I break even. If the second run independently fails at the same 30% rate, the chance of finishing rises from 70% to 91%. Those numbers are illustrative. Independence is the heroic assumption. Two runs that have both misunderstood the same specification may produce the same beautifully tested mistake.</p>
-<p>That suggests an experiment. Give each system the same repositories, tools, spending limit and deadline. Keep a set of acceptance tests hidden. Record the fraction of jobs that pass, the cost of the failed jobs as well as the successes, and how often a second attempt repairs a first failure. Then remove the notebook of failed attempts and repeat. Now we can begin to put a price on memory. If a simulation takes an hour, saving five seconds on inference may buy no additional attempt at all.</p>
-<h2>Three ways to make a faster model better</h2>
-<p><b>Gemini.</b> What I could see in 3.7 and 3.8 Flash was a rapid succession of improvements in coding, longer jobs and the willingness to reason through several steps. I saw little public evidence of a generational change in the underlying architecture. It looked to me like a team getting better at teaching an existing model when and how to act.</p>
-<p><b>DeepSeek.</b> V4.1 Flash struck me as a particularly clean illustration of how far a fresh round of post-training could take a small base model. The jump in coding and agent performance made me wonder how much ability had been sitting there all along, waiting for a better policy.</p>
-<p><b>GLM.</b> Here the story was different. GLM-5.3-Flash had a freshly trained base, changes to the architecture and a different training recipe. In terms of technical distance travelled, I found it more of a generational leap than GLM-5.3 itself. They could have called it 5.4 and I would hardly have blinked.</p>
-<p>Where does this leave the word <em>Pro</em>? I would like to see a family of difficult tasks that Pro can reliably finish and Flash consistently struggles with when both have the same reasoning budget, search, tools, retries and agent loop. A few points on an average score tell me little about whether I will pay the premium. Show me the jobs I can finally entrust to it.</p>
-<h2>The Red Queen</h2>
-<p>I once asked friends at Deep Potential and Shanghai AI Laboratory why they needed the latest imported accelerators. Given the cost and difficulty of obtaining them, why wouldn’t domestic chips, or chips a generation behind, do? They explained the complications of coordinating many devices. Then they gave me the answer I remember best. By the time you finish training, the race may already be over.</p>
-<p>Lewis Carroll’s Red Queen would have understood. You have to run as fast as you can just to stay in place. A digression for my theoretical physics readers — have you ever wondered how the word “Carrollian” found its way into field theory? Think of the limit in which light cones close up, and of the geometry of a black hole horizon.</p>
-<p>While Pro is going through months of post-training, the Flash team may have tried several mixtures of data, collected more reinforcement-learning trajectories, changed the reward, discarded a few checkpoints and shipped two or three generations. The lead Pro set out to establish was measured against a model that nobody uses any more.</p>
-<p>Inference is only half the economics of a small model. The other half is how many ideas its developers can afford to be wrong about in a month. When post-training depends on running agents through real or simulated environments, that rate of experimentation can itself become a dimension of scaling.</p>
-<h2>Why now?</h2>
-<p>In 2023 the race centred on pretraining. In 2024 and 2025 it moved towards reinforcement learning for reasoning and compute at test time. Now the interesting question is how much work a model can get out of the tools, verifiers and memory we give it. Building a harness is cheap compared with training a model. Why didn’t we do all this earlier?</p>
-<p>Imagine handing GPT-3 the tools on my desk today. Keeping track of the conversation alone would have stretched its context window. How much attention could it have spared to choose a tool, interpret the result and recover from an error? A model has to cross a threshold of competence before an elaborate environment becomes useful. Picture a 256K window with 100K already occupied by the job. There is still room for tool descriptions, observations and a working history. Better yet, once the agent knows how to look things up, it can leave a great deal of one-off detail outside the window altogether.</p>
-<p>An animal inherits its teeth and feet. An animal that can choose a tool can change what it is equipped to do in the middle of a task. I find the moment of choice particularly interesting. A human engineer used to decide which details to retrieve and when to run a test. Increasingly the agent makes that decision.</p>
-<p>Now turn the tools on the model itself. To build a better world model I can spend more on training, or I can ask a researcher to find an architecture that makes better use of the same budget. What happens when an agent begins to do some of that research? That is where I see the beginnings of AI for AI, and of recursive improvement.</p>
-<h2>What scales next?</h2>
-<p>Remember the debate about the death of scaling around the time Ilya Sutskever left OpenAI? I think we have been looking in the wrong place for the obituary. A good trajectory, a verifier one can trust, a useful reward signal and a stable environment in which to run thousands of experiments are becoming scarce resources. So is the capacity to turn an idea into a post-training experiment quickly. I call this <em>system-level scaling</em>. I would hesitate to call it a law until we know what to measure and what stays fixed.</p>
-<p>My bet for 2027 is that reliable small models will do a great deal of routine programming and writing, while the largest models retain an edge in difficult multimodal work and complicated interactions. I keep telling people that the most consequential idea in DeepSeek Harness may be that everything can be a plug-in. I expect something built on that principle to spread as quickly as OpenClaw. I wish I knew what it was going to be.</p>
-<h2>Would we recognise an Einstein?</h2>
-<p>Goodhart’s law will be familiar to anyone who has thought about China’s old systems of recommendation and selection, from the Nine-Rank system to the modern <i>gaokao</i>. Once a score decides who gets through the gate, people get very good at producing that score. If I were setting problems today, I would look closely at fine-grained tasks, multimodal perception and work in the physical world.</p>
-<p>Even a machine that does impeccable work on everything we can score leaves me wondering about Demis Hassabis’s Einstein test. I can readily imagine the commercial value of automated research. I have a much harder time imagining a benchmark that could have told us, before the concept existed, how likely a machine was to invent <em>topological order</em>.</p>
-<p>We know how to reward an answer once we know which question to ask. What mark would we have given the person who first noticed that the question was missing?</p>
-<h2>Vale et flore</h2>
-<p>I have been writing about the cost of getting a job done. Somewhere along the way I have come to think we are creating a new form of life, perhaps even a biosphere capable of revising itself.</p>
-<p>Look around you, dear reader. How many other living creatures are keeping you company? A cat or a dog, perhaps. A thousand years ago we lived among animals and plants and surrounded ourselves with what they left us, timber and hides. We built steel cars to take the place of horses, raised buildings where we once found shelter in forests and caves. Now we build thinking machines to take on the work of our brains, and humanoid robots in our own image.</p>
-<p>I picture humanity slowly taking shape within the natural world that bore it, then coming free, like a drop of water falling away from the Earth into a sea of stars.</p>
-<p>I find that prospect exhilarating. It gives me some pride in what reason and intelligence can do.</p>
-<footer>Written 3 September 2026. Translated and expanded from <a href="https://zhuanlan.zhihu.com/p/2078656493776277934">my Chinese essay on Zhihu ↗</a>. The worked example on retry costs is new to this edition.<br><a href="../?topic=AI%20systems">More on AI systems →</a></footer>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="description" content="If a cheaper model can afford more time to reason, a compiler and a second try, what must a Pro model do to earn its premium? A view from September 2026.">
+<title>Are Flash models reaching the frontier? · Research Notes</title>
+<link rel="stylesheet" href="../../assets/css/reading-scale.css"><link rel="stylesheet" href="../journal.css">
+<link rel="stylesheet" href="../zhihu/katex/katex.min.css"><link rel="stylesheet" href="../zhihu/edition.css"></head>
+<body><main class="paper translation" id="top"><nav><a href="../">← Research Notes</a><time datetime="2026-09-17">2026-09-17</time></nav>
+<header class="mast"><p class="meta">AI systems　/　Selected work</p><img class="plate-art" src="../art/falcon.webp" alt=""><h1>Are Flash models reaching the frontier?</h1>
+<div class="source">Thomas J. Wang · Revised translation <a rel="noreferrer" href="https://zhuanlan.zhihu.com/p/2078656493776277934">Source on Zhihu ↗</a></div></header>
+<div class="body">
+<p>Here, in brief, is how things look to me in September 2026.</p>
+
+<p>I used to hear “fast model” and think “quick on the draw, a bit dim.” Increasingly, the fast models look to me like frontier models in their own right. They are efficient, accurate, reliable and affordable. New versions arrive in quick succession, and the models do particularly well on tasks that call for an agent.</p>
+
+<p>By improving the system around the model and taking small, frequent steps, Flash has pulled ahead of Pro on value for money and speed of development. In everyday use I see it catching up on performance, too.</p>
+
+<ul><li>Gemini 3.8 Flash made much more of an impression on us than what we had heard about Gemini 3.5 Pro. So did DeepSeek V4.1 Flash compared with V4.0 Pro, and GLM-5.3-Flash compared with GLM-5.3.</li><li>What do these three surprises have in common?</li><li>I call it the “frontierisation” of Flash models.</li></ul>
+
+<p>Several developments have persuaded me of this.</p>
+
+<ul><li>(1) Progress in pretraining seems to be slowing.</li><li>(2) The gains from post-training have grown rapidly.</li><li>(3) As the frontier labs build larger models, they inevitably run short of compute.</li><li>(4) Better systems and tools give an agent somewhere to keep its memories outside the weights of the network. Engineers have learned how to manage an agent’s context and design its harness, the software that keeps it running. Both practices are now widespread. When agents begin to take over that engineering work from people, I see the beginnings of recursive AI.</li><li>(5) I think of this as a kind of system-level scaling law. I expect it to lead to AI for AI.</li><li>What strikes me is that over the past year most of the work on systems and harnesses seemed to go into making the very best frontier models better agents. Now those same tools give models with far fewer parameters a way to catch up.</li><li>Here is my bet for 2027.</li><li>Reliable small models will do a great deal of the programming and writing in our everyday workflows. The most powerful large models will dominate multimodal work, complex tasks and jobs that demand a lot of interaction.</li></ul>
+
+<p>There is a precedent in the carbon-based world. Imagine the Earth’s biosphere as a single planetary intelligence whose aim is to perpetuate life indefinitely, with our own species as a case in point.</p>
+
+<blockquote>Welcome to the age of post-training.<br>More exciting still, we are about to enter the age of agents.</blockquote>
+
+<hr>
+
+<p>Seeing Gemini 3.8 Flash come out today gave me a lot to think about.</p>
+
+<p>My friends and I have been waiting more than half a year for Gemini 3.5 Pro. Seven months, to be precise.<sup id="cite-1"><a href="#ref-1" rel="noreferrer noopener">[1]</a></sup> Still no sign of it.</p>
+
+<blockquote>To tell the truth, I wrote Gemini off ages ago. I doubt I’ve used it in nearly six months. Even for a backup I’d sooner have Grok.</blockquote>
+
+<p>Only today did I learn, from an exclusive in <i>The Wall Street Journal</i>,<sup id="cite-2"><a href="#ref-2" rel="noreferrer noopener">[2]</a></sup> that Google was reportedly going to scrap Gemini 3.5 Pro and go straight to a new architecture for Gemini 4. The DeepMind team had apparently tried several candidates for 3.5 Pro internally. The results were disappointing. They did beat Flash, but by precious little.</p>
+
+<figure><a href="wsj.png"><img loading="lazy" src="wsj.png" alt="" width="1580" height="772"></a><figcaption>In its exclusive, <i>The Wall Street Journal</i> reported that internal tests of Gemini 3.8 Flash suggested Google was closing the gap in coding, an area where it had trailed Anthropic and OpenAI.</figcaption></figure>
+
+<p>Over the past two months Google has moved remarkably fast on Gemini Flash. Barely a fortnight separated the releases of 3.7 Flash and 3.8 Flash. Why the long wait for Pro? My first thought was that the answer lay in Google’s long-standing approach to training large models, what I call the “Big World Model.”</p>
+
+<blockquote>Think of the wealth of data on YouTube and Google’s own services after two decades in the internet business. In the Big World Model approach, Google can put all that material to work in pretraining and get a model that answers quickly and efficiently. With Gemini built into Google Search, anyone can type in a query and see an answer pop up in seconds. That seems unremarkable. What I find unnerving is how accurate an answer the model can give even when you take it offline altogether. To my mind, this was a way of training a model expressly to serve Google’s search business.</blockquote>
+
+<p>On reflection, that explanation falls apart. It might account for Google’s interest in pretraining at scale, knowledge of the world and search. It might even explain why Gemini Flash is such a natural fit for a product that handles as many queries as Search. It leaves the central puzzle untouched. How can Flash improve so often while the much larger Pro struggles to pull a full generation ahead?</p>
+
+<p>To answer that, we have to look beyond Google’s extraordinary resources for pretraining and follow the model to the next stages of training.</p>
+
+<p>And Google was hardly alone. Around the same time I saw almost exactly the same difficulty with DeepSeek V4 Pro. Reinforcement learning and the rest of post-training had worked wonders for the release version of V4 Flash. With several times as many parameters, V4 Pro seemed to gain very little over it. The subsequent release of V4.1 Flash strengthened that impression.</p>
+
+<p>I suspect the two cases have something in common. Here is how I would put it.<br><strong>The race to build better models has entered its second half. We are in the age of post-training.</strong></p>
+
+<hr>
+
+<h3 id="s1">Is Flash just a smaller, dimmer model?</h3>
+
+<p>Most users could sum up the old stereotype in three words.</p>
+
+<p>(1) Fast. (2) Dim. (3) Cheap.</p>
+
+<p>Ask for three more traits and I’d add (4) it loses the plot on long jobs, (5) it hits a low ceiling on difficult problems and (6) it can be a pain to talk to.</p>
+
+<p>With relatively few parameters, a short context window and little post-training, small models came by that reputation honestly.</p>
+
+<p>What interests me is how poorly the description fits the Flash models I see now. We used to take for granted that a smaller, faster, cheaper model would sit a full tier below Pro in ability.</p>
+
+<p>That bargain is changing. Faster cycles of post-training, more time to reason at inference, surer use of tools and a harness that keeps the agent working over long stretches can quickly eat into the lead Pro owes to its size.</p>
+
+<p>People even joke about “a dog riding Lü Bu,” the legendary warrior. Put GPT Luna in charge of planning and have GPT Sol do the work.</p>
+
+<p>I found the pattern spelled out in the DeepSeek V4 technical report. On questions of stored knowledge alone, the smaller Flash model was well behind Pro. Give Flash more room to reason, though, and on quite a few reasoning problems it came very close. The gap narrowed to very little on many agent benchmarks, too. Pro’s extra parameters really began to tell again on demanding long jobs, in complicated terminal environments and on the small minority of especially hard problems.</p>
+
+<p>The point worth dwelling on is that parameter count is losing its monopoly on what a model can do.</p>
+
+<h3 id="s2">How parameter count lost its monopoly</h3>
+
+<p>Why did the number of parameters once tell us so much about a model’s abilities? Think back to a time when the model itself was practically the entire AI system.</p>
+
+<p>By “the model” we meant an enormous transformer network. We barely gave a thought to the inference machinery, the harness or the client software that come into the picture with Claude Code or Codex. During pretraining the network read a vast corpus and encoded in its weights a store of facts about the world, patterns of language, habits of reasoning, the structure of code and even some implicit algorithms.</p>
+
+<p>Come inference time, its options were limited. We supplied the context and the network made one forward pass after another with the weights fixed. It was sitting a closed-book exam.</p>
+
+<p>Parameter count had a special status because it determined something like the capacity of the model’s brain. How many patterns could it absorb in training? How much knowledge could it retain? How complex could its internal representations become? A larger network had a better chance of accommodating finer distinctions and more concepts that pulled in opposite directions. It also had room for more elaborate internal circuits.</p>
+
+<p>That was what made the early scaling laws seem almost magical. With the architecture, data quality and training recipe held roughly constant, loss fell with extraordinary regularity as we added parameters, data and compute. One downstream ability after another began to emerge.</p>
+
+<p>Of course, there was never any guarantee that adding parameters would make a model smarter. The Chinchilla scaling results showed the cost of adding parameters without enough data to train them. Architecture, the dataset, the optimizer and the compute budget all mattered. Still, within a fairly stable training regime, parameter count served us remarkably well as a proxy for ability.</p>
+
+<p>More important was the extraordinary asymmetry between training and inference. We were prepared to spend months pretraining on tens of thousands of accelerators, doing as much computation as we could in advance. When a user finally asked a question, we wanted an answer in seconds. That gave the engineers a very clear objective.</p>
+
+<p><strong>Do as much computation as possible up front and amortize it across future uses of the weights.</strong></p>
+
+<p>In the simplest accounting, one expensive training run bought us countless cheap inferences.</p>
+
+<p>In that sense a parameter is a piece of “frozen computation.” We compress an immense amount of work into a fixed set of weights that every user can draw on over and over. In general, the larger the model, the richer the structure we can freeze and keep.</p>
+
+<p>Little wonder we came to use “large model” and “powerful model” almost interchangeably.</p>
+
+<p>Today we can put off more and more of that work until inference. A model can search, call tools, keep a memory, write and run code, and revise what it does in light of what happens. It can generate several candidates and ask a verifier to judge them. Even some of what we used to think of as the model’s innate ability to reason can emerge at run time if we give it longer to work through a problem.</p>
+
+<p>That is how the monopoly breaks down. Alongside the weights, we have reasoning, search, memory, tools, feedback from the environment and a way to check the answer. Each can contribute to what the system can do.</p>
+
+<p>Pro may start out with more “fixed assets.” Flash has fewer, but at inference time it can afford to go back to an outside source, spend longer reasoning or make another attempt.</p>
+
+<p>For the first time we have to take a very practical question seriously.</p>
+
+<p><strong>Which computations should we do in advance and compress into the weights? Which should we leave until a user actually needs them?</strong></p>
+
+<p>Increasingly, the contest between Flash and Pro looks to me like an attempt to answer that question.</p>
+
+<h3 id="s3">How Flash can beat Pro a step at a time</h3>
+
+<p>It was easy to equate a model’s ability with that of a particular checkpoint. The measure of its intelligence was how much we had managed to pack into the weights. With agents, the checkpoint tells us less and less about the performance of the whole system. Can the model take more time to think? Can it use a shell, a browser, a compiler or a search engine? Can it revise its plans as the environment responds, try again when a plan fails and use a verifier to tell whether it got the answer right?</p>
+
+<p>Some of the work we once had to teach the weights to do can now be shared between the inference process and the environment.</p>
+
+<p>Programming is the clearest example. A model can start without knowing the answer. It writes a program, runs it, reads the error, makes a change and runs it again. If a test fails, it keeps working. A compiler and a suite of unit tests can give a clearer signal than a human handing out a reward. Give the model enough local reasoning and search ability to work out the next move and it can pick up some of the remaining “intelligence” as it goes around that loop.</p>
+
+<p>This is the part I find most counterintuitive.</p>
+
+<p>Most of us assumed that long contexts, harnesses that could keep a job going, tool use, memory and repeated rounds of planning would chiefly benefit the strongest frontier models. The reasoning seemed obvious. Start with the best model, give it finer tools and longer to work, and it will take on ever more complicated jobs.</p>
+
+<p>Yet that very infrastructure gives a much smaller model room to catch up. Once it can keep thinking, use a tool, observe the result and correct a mistake, it no longer has to bring all its problem-solving ability to bear in a single forward pass.</p>
+
+<p>Flash can threaten Pro well before their checkpoints are equally strong. What the user buys is a complete system.</p>
+
+<p>Pro used to have to beat one answer from Flash. Now it has to beat Flash with reasoning set to Max, tools, retries and a harness that can keep a long job running. That is a much higher bar.</p>
+
+<p>Take a job with a long sequence of steps. Let a small model run through the job several times and have a verifier pick the best result. Under those conditions I think the small model can hold its own against a large one. If each run is cheap enough, scaling up the system this way may cost less than going straight to Pro.</p>
+
+<p>Suppose a standard call to Flash costs a third as much as a call to Pro, or even less. Flash might spend twice as many tokens reasoning and still be competitive on total cost, even allowing for a second attempt when the first one fails. That makes it hard to turn Pro’s extra parameters into a compelling reason to pay more.</p>
+
+<p>That, as I see it, is the predicament facing Gemini 3.5 Pro and DeepSeek V4 Pro.</p>
+
+<h3 id="s4">Three cases in point</h3>
+
+<p>The recent Gemini Flash releases fit this account well. The jump from 3.7 to 3.8 took a fraction of the time I had come to expect between releases. From what was publicly visible, I saw little sign of a generational change in the underlying architecture of 3.8. The gains seemed concentrated in coding, agent tasks, sustained execution and a greater willingness to reason through several steps. It looked like a team steadily refining the policy, the way the model reasons and the way the agent acts, all on the same base.</p>
+
+<p>I took a similar lesson from DeepSeek V4.1 Flash. A fresh round of post-training on a very small Flash base seemed to produce an enormous jump on coding and agent benchmarks. I suspect an increasing share of the gains we see comes from learning a better policy for putting existing abilities to work. That can happen without retraining the base or redesigning the architecture.</p>
+
+<p>GLM-5.3-Flash surprised me for a different reason. As I understood it, the team had trained a fresh base model and made substantial changes to both the architecture and the training recipe. This went well beyond another round of post-training on the old model. Judging by the technical ground covered, I found it more of a generational leap than GLM-5.3 itself. They could have called it GLM-5.4 and I wouldn’t have blinked.</p>
+
+<h3 id="s5">What should count as Pro?</h3>
+
+<p>The question facing a genuine Pro model gets harder by the day. What makes you worth that much money?</p>
+
+<p>For that matter, how should we define a Pro model?</p>
+
+<p>Once, a flagship that led by a comfortable margin across the benchmarks earned the name almost by default. Now that small models are better at staying on a job, give them room to reason and they can do well on most complex tasks. An extra few points on an average score may give a customer little reason to pay the premium. We need a definition that makes sense in those circumstances.<br>Here is one I like.</p>
+
+<blockquote>There must be a family of tasks in the long tail that Pro can reliably finish and Flash cannot reliably finish, given the same reasoning budget, tools, search, retries and agent loop.</blockquote>
+
+<p>To see what Pro can do, we have to move beyond asking whether a model can pass a test at all and start asking what it can reliably accomplish. I think that is one reason so many agent benchmarks appeared in the middle of 2026.</p>
+
+<h3 id="s6">The Red Queen effect</h3>
+
+<p>Small models have another advantage besides cheap inference. Every experiment costs less and takes less time.</p>
+
+<p>A long time ago I put a question to friends at Deep Potential and Shanghai AI Laboratory.</p>
+
+<blockquote>I don’t quite understand why you have to have the very latest chips from abroad. They’re hard to import and expensive.<br>Wouldn’t domestic chips do? Or even chips a generation behind?</blockquote>
+
+<p>They told me about the gains from running many accelerators in parallel and the problems of keeping them in sync. Then came the point that stuck with me. Timing matters. Take too long to train a model and by the time you finish you are already out of the race.</p>
+
+<p>There is a name for having to run as fast as you can just to stay where you are. It is the Red Queen effect.</p>
+
+<blockquote>(A question for the theoretical physicists in the comments. In the Carrollian field theories studied by Bin Chen and others, where do you suppose the word “Carrollian” comes from?<sup id="cite-3"><a href="#ref-3" rel="noreferrer noopener">[3]</a></sup>)</blockquote>
+
+<p>Pro already takes longer to develop and each experiment costs more. With the smaller Flash model, a team can run more reinforcement learning rollouts, try more mixtures of training data, experiment with more reward functions and carry out more ablation studies across checkpoints. In the months it takes to finish post-training Pro, Flash may go through two or three generations. By the time Pro is ready to ship, the latest Flash may have swallowed up the entire lead the team set out to establish.</p>
+
+<p>Think what that does to the comparison. Pro has to beat a Flash model that keeps improving every few weeks through post-training, tuning for agent tasks and more computation at inference. The previous Flash release is already ancient history. Fortunately for Pro, only a handful of labs, DeepMind among them, seem keen on this game. The folks at O and A seem less enthusiastic. :-) I suspect there is a commercial strategy at work here, much as there is in the recent rush by big labs and independent enthusiasts alike to crack hard mathematics problems. It drums up excitement about the business potential and helps sustain valuations.</p>
+
+<p>For a fixed compute budget a smaller model lets you collect more trajectories, run more reinforcement learning experiments, try more rewards and vary the harness in more ways. When so much of an agent’s post-training depends on large numbers of trajectories through real or simulated environments, the rate at which you can try new ideas becomes a dimension of scaling in its own right. Call it “system scaling.”</p>
+
+<h3 id="s7">A change of era</h3>
+
+<p>Look back over the past few years of competition.</p>
+
+<ul><li>In 2023 the race was largely about the scale of pretraining.</li><li>In 2024 and 2025 it shifted toward reinforcement learning for reasoning and compute at test time.</li></ul>
+
+<p>To me the next contest is coming into focus. Who can put post-training, an agent harness, tools, a verifier and more computation at inference together in a system that actually works?</p>
+
+<h3 id="s8">Are we entering the age of agents?</h3>
+
+<p>Building a harness plainly costs less than training a model. Why didn’t we do all this years ago? My guess is that AI had a threshold to cross first.</p>
+
+<p>One good measure of an agent is its ability to use tools. Imagine handing GPT-3 the full set of tools we have today. Even the basic calls would have been a struggle. It needed practically its entire little context window to understand, remember and analyze the text in front of it, and its powers of reasoning were limited.</p>
+
+<p>I think the small Flash models have now crossed that threshold. They reason remarkably well and have context to spare for other uses. Suppose, for instance, that keeping track of the job and its working environment takes 100K tokens out of a 256K window. That leaves ample room to remember what tools are available and how to call them.</p>
+
+<p>Once the agent can call tools and store information, the tools themselves extend its abilities. It can keep the essentials in its weights and leave much of the fine detail of a text to an external store, especially details it will need only once. That saves a great many parameters.</p>
+
+<p>Now turn the question around. Suppose we had only the weights and none of the surrounding system. How would we get the model to improve from one generation to the next? We could give it better data and better training, or we could invent a better architecture. Traditionally both jobs fell to people.</p>
+
+<p>Think of large-scale training as a resource and the learned parameters as that resource in concentrated form. An AI can now reason its way to a choice of tool and call it on its own initiative. There is a parallel in biology. An animal comes equipped with a particular set of limbs and teeth. Once it is clever enough to pick up a tool, it can switch functions and take on a much wider range of jobs. Something similar is happening here. The agent makes choices that a human engineer once had to design into the system with great care.</p>
+
+<p>Take the enormous cost of training a new world model. A human researcher who comes up with a better architecture can save us a great deal of that expense or get us a better model for the same money. Now an agent can help do that work for us.</p>
+
+<h3 id="s9">Scaling is alive and well</h3>
+
+<p>Around the time Ilya Sutskever left OpenAI to start his own company, I remember hearing his position summed up in three words, “Scaling is dead.” People have challenged that verdict ever since. To my eyes, the latest results from one model maker after another keep proving it wrong. Scaling is very much alive. The action has shifted from pretraining to post-training, where reinforcement learning has found a new lease on life.</p>
+
+<p>That is increasingly how I understand this round of competition. What has changed is the thing we scale. We used to count parameters and compute spent on pretraining. Soon it may matter more how many good agent trajectories we can collect, how quickly we can run post-training experiments and how much test-time compute we can put to good use once the model is deployed.</p>
+
+<p>Follow that thought far enough and we may have to reconsider what we mean by a “frontier model.” The size of the biggest checkpoint may tell us less about the frontier than the answer to another question. Who can turn the most computation into a successfully completed job at the lowest cost? I think I see signs of this already at OpenAI and elsewhere.</p>
+
+<h3 id="s10">What comes next?</h3>
+
+<p>The dust is settling on the contest over pretraining. A number of once-promising contenders have fallen behind. The fight over post-training will eventually produce a winner of its own, though I see enormous room for improvement in the near term. Then what?</p>
+
+<p>There is always something else to scale. Take the improvements on agent tasks, the work of fitting a harness to a model and the speed of development you can buy by trading away some model capacity. All come under what I have been calling system scaling. The harness is beginning to make itself felt. I see that in the rise of AI for AI and recursive AI around the middle of 2026.</p>
+
+<p>What may grow most valuable now are high-quality trajectories, verifiers we can trust, good reward signals, stable environments for agents and the engineering skill to run a great many post-training experiments quickly.</p>
+
+<p>I keep telling everyone I meet that the release of DeepSeek Harness marks a change of era. I expect its idea that “everything is a plug-in” to give us at least one AI product in 2027 that goes viral the way OpenClaw did. I wish I knew what it would be.</p>
+
+<h3 id="s11">Is this the end of the traditional benchmark?</h3>
+
+<blockquote>I’ll skip this section.</blockquote>
+
+<p>It is hardly surprising that the traditional way of building benchmarks has come under such pressure. In the familiar formulation of Goodhart’s law, a measure loses its value as a measure once it becomes a target. Think of China’s Nine-Rank System, the earlier <i>chaju</i> system of selecting officials by local recommendation, or the modern university entrance examination, the <i>gaokao</i>. If you are interested in setting problems, I would turn to multimodal tasks, work that demands close attention to detail and tasks that require an agent to act in the physical world.</p>
+
+<p>An agent could perform impeccably on every task we know how to score and still be a long way from being able to do everything. Building a machine clever enough to top a leaderboard is an exercise in instrumental rationality. What we are doing, at bottom, is creating a new form of life.</p>
+
+<p>I am still waiting to see when AI will pass Demis Hassabis’s Einstein test.<sup id="cite-4"><a href="#ref-4" rel="noreferrer noopener">[4]</a></sup> I can see enormous commercial promise in AI for AI, automated research and recursive AI. I don’t think that wave of work will give us an Einstein. I would be astonished to see a benchmark that could put a number on the probability of an AI coming up with the very concept of topological order.</p>
+
+<h3 id="s12">Vale et flore</h3>
+
+<p>I said earlier that we are creating a new form of life. I think we are going further still, creating an entire biosphere that can remake itself, generation after generation.</p>
+
+<p>Look around you, dear reader. How many other living creatures are keeping you company? Most likely a cat or a dog, animals we have domesticated. A thousand years ago we were surrounded by animals and plants, and by what we made of them, timber and hides among other things.</p>
+
+<p>We built cars of steel to take the place of horses. We raised pavilions and towers to shelter us where forests and caves once did. Now we even build thinking machines to take the place of our biological brains, and humanoid robots to take the place of our very selves.</p>
+
+<p>Humanity is slowly coming into its own, taking shape within the natural world that bore it and then breaking free, like a drop of water falling away from the Earth to join a sea of stars.</p>
+
+<p>I think we have every reason to feel proud and exhilarated. This is the worth and the power of reason and intelligence.</p>
+
+<p>3 September 2026</p>
+
+<h3 id="s13">How much is another attempt worth?</h3>
+
+<p><i>This worked example and the proposed experiment were added in the earlier English adaptation of the essay.</i></p>
+
+<p>Take the price of one Pro run as our unit. Suppose a standard Flash run costs one third of that and the price scales in proportion to the token count. If I use twice the usual number of tokens, a full Flash run costs two thirds. If I make two such runs, I spend four thirds, more than I would have paid for Pro.</p>
+
+<p>Now suppose I can detect every first failure and pay for a second attempt only when I detect one. Let <i>q</i> be the probability of a first failure. With at most one retry, my expected bill in units of one Pro run is</p>
+
+<p><strong>E[cost] = ⅔ × (1 + <i>q</i>).</strong></p>
+
+<p>At a 30% failure rate I spend about 0.87 on average. At 50% I break even on cost. If the second attempt fails independently at the same 30% rate, the chance of finishing the job rises from 70% to 91%, since the chance of failing twice is 0.30 × 0.30 = 0.09. These numbers are illustrative. Independence is a strong assumption. Two runs can misunderstand the same specification and produce the same beautifully tested mistake.</p>
+
+<p>Here is an experiment I would like to try. Give both systems the same repositories, tools, spending limit and deadline. Hold back a set of acceptance tests. Record the fraction of jobs that pass, the cost of failures as well as successes, and how often a second attempt repairs a first failure. Then take away the agent’s notebook of failed attempts and repeat the experiment. The difference would help put a price on memory. Time matters too. If a simulation takes an hour, saving five seconds on inference may buy no extra attempt at all.</p>
+</div>
+<details class="edition"><summary>Notes on this edition</summary><ul>
+<li>The speed that tends to zero in note 3 is coordinate-dependent. For example, radial light rays approach zero coordinate speed at the horizon in Schwarzschild coordinates. A local inertial observer measures the speed of light in vacuum to be c throughout.</li>
+</ul></details>
+<section class="refs"><h2>Notes and references</h2><ol>
+<li id="ref-1"><a href="#cite-1">[1]</a> Just before the Lunar New Year a younger student at my university got us together to split a Gemini family subscription. I’ve barely touched the account in six months. :-P</li>
+<li id="ref-2"><a href="#cite-2">[2]</a> Erin Woo, <a href="https://www.wsj.com/tech/ai/new-google-ai-model-said-to-narrow-gap-on-coding-ability-264c6052" rel="noreferrer noopener">“New Google AI Model Said to Narrow Gap on Coding Ability,”</a> <i>The Wall Street Journal</i>, 1 September 2026.</li>
+<li id="ref-3"><a href="#cite-3">[3]</a> Think of the way light can appear “frozen” near a black hole horizon, its coordinate speed tending to zero. The geometry of the horizon lends itself to a Carrollian field theory description.</li>
+<li id="ref-4"><a href="#cite-4">[4]</a> Could an AI come up with general relativity using only the knowledge available in 1905 and earlier?</li>
+</ol></section>
+<footer><a href="../?topic=AI%20systems#archive">More on AI systems →</a>　 ·　 <a href="#top">Back to top ↑</a></footer>
 </main></body></html>

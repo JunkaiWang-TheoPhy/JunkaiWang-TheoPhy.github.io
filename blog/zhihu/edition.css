@@ -28,3 +28,50 @@
 .translation nav{flex-wrap:wrap}
 .translation .body{min-width:0}
 @media(max-width:580px){.translation .mast{display:block;padding-top:1.65rem}.translation .body{font-size:17px}}
+
+.translation :is(h2,h3,summary,li){scroll-margin-top:1.3rem}
+.translation .body strong{font-weight:600}
+.translation .body h2{font-size:1.53em}
+.translation .body h3{font-size:1.25em}
+.translation .body blockquote{margin-inline:0;padding-left:1.1em}
+.translation .question{margin:0 0 1.6em;padding:1em 1.35em;background:#eff3ed;border-left:3px solid var(--accent)}
+.translation .question p{font-size:1.11em;line-height:1.48;margin:.4em 0 0}
+.translation .lead{font-size:1.12em;line-height:1.52;margin-bottom:1.45em;color:#214b43}
+.translation .contents,.translation .edition{border-block:1px solid var(--line);padding:.9em 0;margin:1.6em 0;color:var(--accent);font:15px/1.65 system-ui,sans-serif}
+.translation .contents{border-top:0;margin-top:-1.7rem}
+.translation summary{cursor:pointer}
+.translation details li{margin:.65em 0}
+.translation details ul,.translation details ol{color:var(--ink);margin-bottom:.45em}
+.translation .table-wrap{overflow-x:auto;margin:2rem 0;max-width:100%}
+.translation table{width:100%;border-collapse:collapse;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.translation th,.translation td{text-align:left;padding:.7em;border-bottom:1px solid var(--line);overflow-wrap:normal}
+.translation th{font-weight:500;background:#edf3ed;color:#214b43}
+.translation caption{padding-bottom:.7em;color:var(--muted);text-align:left}
+.translation .body .continuation{font:15px/1.7 system-ui,sans-serif;color:var(--muted)}
+.translation .body>.formula:has(.katex-display){margin:0 auto 1.25rem}
+.translation .formula:has(.katex-display){overflow-x:auto;text-align:center}
+.translation .formula .katex-display{min-width:max-content}
+.translation .formula .katex-html{white-space:nowrap}
+.translation .body .formula,.translation .refs .formula{max-width:100%}
+.translation .body .plate small{display:block;margin:0 0 .8em}
+.translation .body img{object-fit:contain}
+.translation .refs li{overflow-wrap:anywhere}
+@media(max-width:580px){
+ .translation .question{padding:.8rem 1rem}
+ .translation .question p,.translation .lead{font-size:1.05em}
+ .translation .body blockquote{padding-left:.8rem}
+ .translation .body .plate{padding:.7rem 0}
+ .translation table{font-size:14px}
+ .translation .katex{font-size:1em}
+}
+.translation .source a{white-space:nowrap;margin-left:.5em;display:inline-block}
+.translation .refs>ol{list-style:none;padding:0}
+.translation .refs>ol>li{padding-left:2.6em;text-indent:-2.6em}
+.translation .refs>ol>li>a:first-child{display:inline-block;min-width:2.4em;text-indent:0}
+.translation .refs>ol>li>*{text-indent:0}
+.translation .body .katex .mord.text,.translation .body .formula{letter-spacing:normal}
+@media(max-width:580px){.translation .source a{display:table;margin:.5em 0 0}}
+.translation .formula:not(:has(.katex-display))>.katex{display:inline-block;padding-inline:.09em}
+.translation .formula{scrollbar-width:thin;scrollbar-color:#91aaa0 transparent;overscroll-behavior-inline:contain}
+.translation .body>.formula:has(.katex-display){padding:.5em 0}
+.translation .body>.assets small{display:block}
