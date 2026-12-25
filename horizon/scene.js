@@ -383,6 +383,27 @@
           (.4+1.7*rnd(i+700))*unit/800,i%4?'#ffb66799':'#92d9ff91');
         if(i%3===0)dot(fx,dx*end,dy*end,1.25,'#fff9cf');
       }
+      // Explicit Big Bang signature: a white-hot point, a hard shock front,
+      // and nested rings that outrun the particle shell before it cools.
+      fx.globalCompositeOperation='lighter';
+      const shock=Math.min(1, age/.72);
+      const shockEase=1-Math.pow(1-shock,3);
+      for(let ring=0;ring<4;ring++){
+        const rr=Math.max(2, reach*(.18+ring*.19)*shockEase);
+        fx.beginPath();
+        fx.arc(0,0,rr,0,turn);
+        fx.lineWidth=(3.6-ring*.62)*unit/800;
+        fx.strokeStyle=ring===0?'rgba(255,255,235,.98)':ring===1?'rgba(255,201,105,.78)':ring===2?'rgba(255,124,53,.52)':'rgba(143,220,255,.42)';
+        fx.shadowColor=ring<2?'#ffd17b':'#7ddcff';
+        fx.shadowBlur=(18-ring*3)*unit/800;
+        fx.stroke();
+      }
+      fx.shadowBlur=0;
+      const core=unit*(.018+flash*.16);
+      glow(fx,0,0,core*3,'255,246,210',1);
+      fx.fillStyle='rgba(255,255,245,'+Math.min(1,flash*1.7)+')';
+      fx.beginPath();fx.arc(0,0,core,0,turn);fx.fill();
+      fx.globalCompositeOperation='source-over';
       fx.globalAlpha=fade;
       glow(fx,0,0,unit*(.12+flash*.63),'255,225,175',1);
       fx.save();fx.scale(1,.065);
